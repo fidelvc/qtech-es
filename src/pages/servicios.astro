@@ -71,6 +71,67 @@ import ServicesByDevice from '../components/ServicesByDevice';
 
 	<section class="section">
 		<div class="container">
+			<div class="section__header">
+				<p class="section__eyebrow">Tarifas</p>
+				<h2 class="section__title">Lista de precios</h2>
+				<p class="section__text">
+					Tarifa horaria para servicios de diagnóstico y mantenimiento. Te confirmaremos el
+					importe antes de intervenir.
+				</p>
+			</div>
+
+			<div class="pricing">
+				<article class="pricing__price-card">
+					<p class="pricing__label">Diagnóstico y mantenimiento</p>
+					<p class="pricing__amount">
+						<span class="pricing__number">40 €</span>
+						<span class="pricing__unit">+ IVA / hora</span>
+					</p>
+					<p class="pricing__note">
+						Precio por hora de trabajo técnico. IVA no incluido.
+					</p>
+					<a class="btn btn--primary" href="/contacto">Solicitar presupuesto</a>
+				</article>
+
+				<article class="pricing__conditions-card">
+					<h3>Consideraciones</h3>
+					<p class="pricing__conditions-intro">
+						Tarifa orientativa sujeta a las siguientes condiciones y a valoración previa del
+						servicio:
+					</p>
+					<ul class="pricing__conditions">
+						<li>
+							La tarifa de 40 € + IVA/hora se aplica a servicios de diagnóstico y
+							mantenimiento.
+						</li>
+						<li>
+							El importe final se confirmará mediante presupuesto previo según el equipo y
+							la avería.
+						</li>
+						<li>
+							Las reparaciones y soluciones específicas se presupuestan por separado tras
+							el diagnóstico.
+						</li>
+						<li>
+							Los recambios, piezas y consumibles no están incluidos salvo indicación
+							expresa en el presupuesto.
+						</li>
+						<li>
+							Desplazamientos fuera de la zona habitual y tiempos de espera pueden
+							facturarse aparte.
+						</li>
+						<li>
+							El servicio está sujeto a disponibilidad del técnico y a las condiciones
+							particulares aceptadas en el presupuesto.
+						</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
 			<div class="cta-band">
 				<div>
 					<h2>¿Necesitas mantenimiento o reparación?</h2>
@@ -135,6 +196,111 @@ import ServicesByDevice from '../components/ServicesByDevice';
 		font-weight: 700;
 		color: var(--md-sys-color-on-primary-container);
 		background: var(--md-sys-color-primary-container);
+	}
+
+	.pricing {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pricing__price-card,
+	.pricing__conditions-card {
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--md-sys-color-surface-container-lowest);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.pricing__price-card {
+		justify-items: start;
+		background:
+			linear-gradient(
+				145deg,
+				color-mix(in srgb, var(--color-primary-soft) 75%, transparent),
+				transparent 65%
+			),
+			var(--color-surface);
+	}
+
+	.pricing__label {
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--color-primary);
+	}
+
+	.pricing__amount {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.35rem 0.75rem;
+	}
+
+	.pricing__number {
+		font-size: clamp(2.4rem, 5vw, 3.2rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--color-accent);
+	}
+
+	.pricing__unit {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.pricing__note {
+		font-size: 0.94rem;
+		color: var(--color-muted);
+	}
+
+	.pricing__conditions-card h3 {
+		font-size: 1.25rem;
+	}
+
+	.pricing__conditions-intro {
+		font-size: 0.94rem;
+		color: var(--color-muted);
+	}
+
+	.pricing__conditions {
+		display: grid;
+		gap: 0.55rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--color-border);
+		font-size: 0.9rem;
+		color: var(--color-text);
+	}
+
+	.pricing__conditions li {
+		position: relative;
+		padding-left: 1.15rem;
+	}
+
+	.pricing__conditions li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.5em;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: var(--color-primary);
+	}
+
+	@media (min-width: 56rem) {
+		.pricing {
+			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+			gap: 1.5rem;
+			align-items: stretch;
+		}
 	}
 
 	@media (min-width: 64rem) {
