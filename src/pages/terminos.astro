@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/legal.css';
+import { ADDRESS, BUSINESS_HOURS, WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../config/contact';
+
+const whatsappUrl = buildWhatsAppUrl('Hola, tengo una consulta sobre los términos y condiciones de Qtech.');
+---
+
+<Layout
+	title="Términos y condiciones | Qtech"
+	description="Términos y condiciones de uso de la web y de los servicios de Qtech."
+>
+	<header class="page-header">
+		<div class="container">
+			<p class="page-header__eyebrow">Legal</p>
+			<h1 class="page-header__title">Términos y condiciones</h1>
+			<p class="page-header__text">
+				Condiciones generales de uso de esta web y de la información publicada sobre productos
+				y servicios.
+			</p>
+		</div>
+	</header>
+
+	<section class="section">
+		<div class="container legal-content">
+			<p class="legal-content__updated">Última actualización: 19 de diciembre de 2026</p>
+
+			<section>
+				<h2>1. Titular de la web</h2>
+				<p>
+					Esta web pertenece a <strong>Qtech</strong>, servicio técnico especializado en
+					aparatología estética, con domicilio en {ADDRESS}. Puedes contactar con nosotros por
+					WhatsApp en el número
+					<a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a>
+					en horario de {BUSINESS_HOURS.toLowerCase()}.
+				</p>
+			</section>
+
+			<section>
+				<h2>2. Objeto y uso de la web</h2>
+				<p>
+					La web tiene carácter informativo y permite consultar productos, servicios técnicos,
+					soluciones y vías de contacto. El acceso y la navegación implican aceptar estas
+					condiciones. El usuario se compromete a hacer un uso lícito y diligente de la web y a
+					no realizar acciones que puedan dañar o sobrecargar la plataforma.
+				</p>
+			</section>
+
+			<section>
+				<h2>3. Productos y servicios</h2>
+				<p>
+					La información sobre productos, disponibilidad, modelos, referencias, servicios y
+					soluciones es orientativa y puede estar sujeta a cambios sin previo aviso. La
+					disponibilidad mostrada no constituye por sí misma una oferta vinculante; el
+					suministro o la realización del servicio se confirma en cada caso.
+				</p>
+				<p>
+					Los servicios de diagnóstico y mantenimiento se prestan con una tarifa de referencia
+					de <strong>40 € + IVA por hora</strong>. El importe final, alcance de la intervención
+					y posibles recambios o desplazamientos se confirmarán mediante presupuesto previo,
+					sujeto a las condiciones particulares que se indiquen al efecto.
+				</p>
+			</section>
+
+			<section>
+				<h2>4. Comunicaciones por WhatsApp</h2>
+				<p>
+					Al pulsar en los enlaces de WhatsApp de esta web se abrirá la aplicación o servicio
+					WhatsApp con un mensaje preparado. El envío del mensaje es voluntario y se realiza
+					desde la cuenta del usuario a través de un servicio prestado por terceros (Meta), en
+					las condiciones y con la política de privacidad de dicho servicio.
+				</p>
+			</section>
+
+			<section>
+				<h2>5. Propiedad intelectual</h2>
+				<p>
+					Los textos, logotipos, imágenes, diseño y demás contenidos de la web pertenecen a
+					Qtech o se utilizan con autorización, y no pueden reproducirse, distribuirse o
+					modificarse sin consentimiento previo, salvo para uso personal o según lo permita la
+					ley.
+				</p>
+			</section>
+
+			<section>
+				<h2>6. Enlaces a terceros y responsabilidad</h2>
+				<p>
+					La web puede incluir enlaces o contenidos incrustados de terceros, como mapas o
+					mensajería. Qtech no controla dichos servicios y no se responsabiliza de su
+					disponibilidad, contenido o funcionamiento. Qtech adoptará las medidas razonables
+					para mantener la web disponible y libre de errores, pero no garantiza la
+					inexistencia de interrupciones técnicas.
+				</p>
+			</section>
+
+			<section>
+				<h2>7. Modificaciones</h2>
+				<p>
+					Qtech se reserva el derecho a actualizar estos términos, así como la información
+					publicada en la web, en cualquier momento. La versión vigente será la publicada en
+					esta página.
+				</p>
+			</section>
+
+			<section>
+				<h2>8. Legislación aplicable</h2>
+				<p>
+					Estas condiciones se rigen por la legislación española. Para cualquier controversia
+					se aplicarán los juzgados y tribunales que correspondan según la normativa de
+					consumidores y usuarios.
+				</p>
+			</section>
+		</div>
+	</section>
+</Layout>

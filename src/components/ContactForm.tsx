@@ -1,24 +1,36 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { buildWhatsAppUrl, WHATSAPP_DISPLAY } from '../config/contact';
 import './ContactForm.css';
 
 interface FormData {
 	name: string;
-	email: string;
 	center: string;
+	equipment: string;
 	message: string;
 }
 
 const initialForm: FormData = {
 	name: '',
-	email: '',
 	center: '',
+	equipment: '',
 	message: '',
 };
 
 export default function ContactForm() {
 	const [form, setForm] = useState<FormData>(initialForm);
+	const [consent, setConsent] = useState(false);
+	const [honeypot, setHoneypot] = useState('');
+	const [challenge, setChallenge] = useState({ a: 3, b: 4 });
+	const [captchaAnswer, setCaptchaAnswer] = useState('');
 	const [error, setError] = useState('');
-	const [submitted, setSubmitted] = useState(false);
+	const [preparedUrl, setPreparedUrl] = useState('');
+
+	useEffect(() => {
+		setChallenge({
+			a: 2 + Math.floor(Math.random() * 8),
+			b: 1 + Math.floor(Math.random() * 8),
+		});
+	}, []);
 
 	const updateField = (field: keyof FormData, value: string) => {
 		setForm((current) => ({ ...current, [field]: value }));
@@ -28,44 +40,92 @@ export default function ContactForm() {
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 
-		if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-			setError('Completa tu nombre, email y mensaje.');
+		if (honeypot.trim() !== '') {
 			return;
 		}
 
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-			setError('Introduce un email válido.');
+		if (!form.name.trim() || !form.message.trim()) {
+			setError('Completa tu nombre y el mensaje.');
 			return;
 		}
 
-		// TODO: conectar con el endpoint o servicio de envío de formularios.
-		setSubmitted(true);
+		if (!consent) {
+			setError('Debes aceptar la política de privacidad para continuar.');
+			return;
+		}
+
+		if (captchaAnswer.trim() === '' || Number(captchaAnswer) !== challenge.a + challenge.b) {
+			setError('La respuesta a la comprobación anti-spam no es correcta.');
+			return;
+		}
+
+		const nameLine = form.center.trim()
+			? `Hola, soy ${form.name.trim()} de ${form.center.trim()}.`
+			: `Hola, soy ${form.name.trim()}.`;
+		const equipmentLine = form.equipment.trim()
+			? `Equipo o servicio de interés: ${form.equipment.trim()}.`
+			: '';
+		const message = [nameLine, equipmentLine, form.message.trim()].filter(Boolean).join('\n\n');
+
+		const url = buildWhatsAppUrl(message);
+		setPreparedUrl(url);
+		setError('');
+		window.open(url, '_blank', 'noopener,noreferrer');
 	};
 
-	if (submitted) {
+	const resetForm = () => {
+		setForm(initialForm);
+		setConsent(false);
+		setHoneypot('');
+		setCaptchaAnswer('');
+		setPreparedUrl('');
+		setError('');
+		setChallenge({
+			a: 2 + Math.floor(Math.random() * 8),
+			b: 1 + Math.floor(Math.random() * 8),
+		});
+	};
+
+	if (preparedUrl) {
 		return (
 			<div className="contact-form contact-form__success" role="status">
-				<h2>Gracias, {form.name.trim()}.</h2>
+				<h2>Mensaje preparado</h2>
 				<p>
-					Hemos validado tu solicitud. El envío del formulario queda pendiente de conectar con el
-					servicio de correo o backend de Qtech.
+					Se ha abierto WhatsApp con tu mensaje. Pulsa enviar en el chat para completar la
+					solicitud.
 				</p>
-				<button
-					type="button"
-					className="contact-form__submit"
-					onClick={() => {
-						setForm(initialForm);
-						setSubmitted(false);
-					}}
-				>
-					Enviar otro mensaje
-				</button>
+				<div className="contact-form__success-actions">
+					<a
+						className="contact-form__submit"
+						href={preparedUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Abrir WhatsApp de nuevo
+					</a>
+					<button
+						type="button"
+						className="contact-form__secondary"
+						onClick={resetForm}
+					>
+						Preparar otro mensaje
+					</button>
+				</div>
 			</div>
 		);
 	}
 
 	return (
 		<form className="contact-form" onSubmit={handleSubmit} noValidate>
+			<div className="contact-form__intro">
+				<p className="contact-form__eyebrow">Contacto por WhatsApp</p>
+				<h2>Prepara tu mensaje</h2>
+				<p>
+					Completa los datos y abriremos WhatsApp con el mensaje listo para enviar al{' '}
+					{WHATSAPP_DISPLAY}.
+				</p>
+			</div>
+
 			<div className="contact-form__row">
 				<label className="contact-form__field">
 					<span>Nombre y apellidos *</span>
@@ -81,28 +141,26 @@ export default function ContactForm() {
 				</label>
 
 				<label className="contact-form__field">
-					<span>Email *</span>
+					<span>Centro de estética</span>
 					<input
-						type="email"
-						name="email"
-						autoComplete="email"
-						value={form.email}
-						onChange={(event) => updateField('email', event.target.value)}
-						placeholder="tu@centro.com"
-						required
+						type="text"
+						name="center"
+						autoComplete="organization"
+						value={form.center}
+						onChange={(event) => updateField('center', event.target.value)}
+						placeholder="Nombre de tu centro"
 					/>
 				</label>
 			</div>
 
 			<label className="contact-form__field">
-				<span>Centro de estética</span>
+				<span>Equipo o servicio de interés</span>
 				<input
 					type="text"
-					name="center"
-					autoComplete="organization"
-					value={form.center}
-					onChange={(event) => updateField('center', event.target.value)}
-					placeholder="Nombre de tu centro"
+					name="equipment"
+					value={form.equipment}
+					onChange={(event) => updateField('equipment', event.target.value)}
+					placeholder="Ej. IPL, manípulo EMSculpt, mantenimiento..."
 				/>
 			</label>
 
@@ -118,6 +176,58 @@ export default function ContactForm() {
 				/>
 			</label>
 
+			<div className="contact-form__honeypot" aria-hidden="true">
+				<label>
+					No rellenes este campo
+					<input
+						type="text"
+						name="website"
+						tabIndex={-1}
+						autoComplete="off"
+						value={honeypot}
+						onChange={(event) => setHoneypot(event.target.value)}
+					/>
+				</label>
+			</div>
+
+			<label className="contact-form__captcha">
+				<span>
+					Comprobación anti-spam: ¿cuánto es {challenge.a} + {challenge.b}? *
+				</span>
+				<input
+					type="text"
+					inputMode="numeric"
+					name="captcha"
+					autoComplete="off"
+					value={captchaAnswer}
+					onChange={(event) => {
+						setCaptchaAnswer(event.target.value);
+						if (error) setError('');
+					}}
+					required
+				/>
+			</label>
+
+			<label className="contact-form__consent">
+				<input
+					type="checkbox"
+					name="privacy"
+					checked={consent}
+					onChange={(event) => {
+						setConsent(event.target.checked);
+						if (error) setError('');
+					}}
+					required
+				/>
+				<span>
+					He leído y acepto la{' '}
+					<a href="/privacidad" target="_blank" rel="noopener noreferrer">
+						política de privacidad
+					</a>{' '}
+					y el uso de WhatsApp para enviar mi mensaje.
+				</span>
+			</label>
+
 			{error && (
 				<p className="contact-form__error" role="alert">
 					{error}
@@ -125,7 +235,7 @@ export default function ContactForm() {
 			)}
 
 			<button type="submit" className="contact-form__submit">
-				Enviar solicitud
+				Enviar por WhatsApp
 			</button>
 		</form>
 	);
