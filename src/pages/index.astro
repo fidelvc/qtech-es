@@ -1,8 +1,48 @@
 ---
-import ReactDemo from '../components/ReactDemo';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ServicesList from '../components/ServicesList';
 ---
 
-<Layout>
-	<ReactDemo client:load />
+<Layout
+	title="Qtech | Mantenimiento de equipos para centros de estética"
+	description="Servicio técnico especializado en el mantenimiento y reparación de aparatología estética para centros de estética."
+>
+	<Hero
+		eyebrow="Servicio técnico especializado"
+		title="Cuidamos la aparatología de tu centro de estética"
+		text="Mantenimiento preventivo, reparación y puesta a punto de equipos para centros de estética. Un servicio técnico cercano para que tu centro funcione sin interrupciones."
+		primaryHref="/contacto"
+		primaryLabel="Solicitar mantenimiento"
+		secondaryHref="/servicios"
+		secondaryLabel="Ver servicios"
+	/>
+
+	<section class="section">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title">Servicios para tu centro</h2>
+				<p class="section__text">
+					Nos ocupamos del estado técnico de tus equipos para que puedas centrarte en tus
+					tratamientos.
+				</p>
+			</div>
+
+			<ServicesList client:visible featuredOnly />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="cta-band">
+				<div>
+					<h2>¿Tu equipo necesita una revisión?</h2>
+					<p>
+						Cuéntanos qué equipo tienes y qué necesitas y te orientamos sobre la mejor solución.
+					</p>
+				</div>
+				<a class="btn btn--primary" href="/contacto">Hablar con Qtech</a>
+			</div>
+		</div>
+	</section>
 </Layout>

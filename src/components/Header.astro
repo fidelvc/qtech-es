@@ -1,0 +1,117 @@
+---
+const navItems = [
+	{ href: '/', label: 'Inicio' },
+	{ href: '/servicios', label: 'Servicios' },
+	{ href: '/productos', label: 'Productos' },
+	{ href: '/contacto', label: 'Contacto' },
+	{ href: '/acerca-de', label: 'Acerca de' },
+];
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="container site-header__inner">
+		<a class="site-header__brand" href="/" aria-label="Qtech, ir a inicio">
+			<span class="site-header__mark" aria-hidden="true">Q</span>
+			<span>Qtech</span>
+		</a>
+
+		<nav aria-label="Navegación principal">
+			<ul class="site-header__nav">
+				{
+					navItems.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								class:list={['site-header__link', { 'is-active': pathname === item.href }]}
+								aria-current={pathname === item.href ? 'page' : undefined}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		grid-area: header;
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		border-bottom: 1px solid var(--color-border);
+		background: rgba(255, 255, 255, 0.92);
+		backdrop-filter: blur(10px);
+	}
+
+	.site-header__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		padding-block: 0.85rem;
+	}
+
+	.site-header__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: 1.2rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+		color: var(--color-accent);
+	}
+
+	.site-header__mark {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 10px;
+		background: var(--color-primary);
+		color: #ffffff;
+		font-size: 0.95rem;
+	}
+
+	.site-header__nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.35rem;
+	}
+
+	.site-header__link {
+		display: inline-block;
+		padding: 0.45rem 0.7rem;
+		border-radius: 999px;
+		font-size: 0.92rem;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--color-muted);
+		transition:
+			color 0.12s ease,
+			background-color 0.12s ease;
+	}
+
+	.site-header__link:hover,
+	.site-header__link.is-active {
+		color: var(--color-primary-dark);
+		background: rgba(14, 165, 164, 0.1);
+	}
+
+	@media (min-width: 768px) {
+		.site-header__inner {
+			padding-block: 1rem;
+		}
+
+		.site-header__link {
+			font-size: 0.95rem;
+		}
+	}
+</style>

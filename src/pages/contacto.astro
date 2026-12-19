@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm';
+---
+
+<Layout
+	title="Contacto | Qtech"
+	description="Contacta con Qtech para solicitar mantenimiento, reparación o información sobre equipos para centros de estética."
+>
+	<header class="page-header">
+		<div class="container">
+			<p class="page-header__eyebrow">Contacto</p>
+			<h1 class="page-header__title">Hablemos de tu equipo</h1>
+			<p class="page-header__text">
+				Cuéntanos qué equipo tienes y qué necesitas. Te responderemos lo antes posible.
+			</p>
+		</div>
+	</header>
+
+	<section class="section">
+		<div class="container split-layout">
+			<div class="contact-info">
+				<h2 class="section__title">Solicita una revisión o presupuesto</h2>
+				<p class="section__text">
+					Rellena el formulario con los datos de tu centro y una descripción del equipo o avería.
+					Si lo prefieres, indícanos el tipo de mantenimiento que buscas.
+				</p>
+				<ul class="contact-info__list">
+					<li>
+						<strong>Servicio técnico</strong>
+						<span>Mantenimiento y reparación de aparatología estética.</span>
+					</li>
+					<li>
+						<strong>Centros de estética</strong>
+						<span>Atendemos centros de estética y profesionales del sector.</span>
+					</li>
+					<li>
+						<strong>Respuesta</strong>
+						<span>Te contactaremos lo antes posible para valorar tu solicitud.</span>
+					</li>
+				</ul>
+			</div>
+
+			<ContactForm client:visible />
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.contact-info {
+		display: grid;
+		gap: 1.25rem;
+		align-content: start;
+	}
+
+	.contact-info__list {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.contact-info__list li {
+		display: grid;
+		gap: 0.15rem;
+		padding: 1rem 1.15rem;
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		background: var(--color-surface);
+	}
+
+	.contact-info__list strong {
+		color: var(--color-accent);
+	}
+
+	.contact-info__list span {
+		color: var(--color-muted);
+		font-size: 0.94rem;
+	}
+</style>

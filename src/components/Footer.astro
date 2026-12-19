@@ -1,0 +1,34 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container site-footer__inner">
+		<p class="site-footer__brand">Qtech · Servicio técnico para centros de estética</p>
+		<p class="site-footer__copy">© {year} Qtech. Todos los derechos reservados.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		grid-area: footer;
+		border-top: 1px solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		padding-block: 1.5rem;
+		font-size: 0.88rem;
+		color: var(--color-muted);
+	}
+
+	.site-footer__brand {
+		font-weight: 500;
+		color: var(--color-text);
+	}
+</style>

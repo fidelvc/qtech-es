@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const values = [
+	{
+		number: '01',
+		title: 'Especialización',
+		description: 'Conocemos los equipos de estética y trabajamos específicamente con este tipo de tecnología.',
+	},
+	{
+		number: '02',
+		title: 'Cercanía',
+		description: 'Atención directa y soluciones claras, sin complicaciones innecesarias.',
+	},
+	{
+		number: '03',
+		title: 'Cuidado del equipo',
+		description: 'Buscamos que tus equipos trabajen en las mejores condiciones el mayor tiempo posible.',
+	},
+];
+---
+
+<Layout
+	title="Acerca de | Qtech"
+	description="Conoce Qtech, servicio técnico especializado en el mantenimiento de equipos para centros de estética."
+>
+	<header class="page-header">
+		<div class="container">
+			<p class="page-header__eyebrow">Acerca de</p>
+			<h1 class="page-header__title">Servicio técnico experto en aparatología estética</h1>
+			<p class="page-header__text">
+				Qtech nace para dar respuesta a las necesidades de mantenimiento de los centros de estética:
+				equipos en buen estado, intervenciones claras y un trato cercano.
+			</p>
+		</div>
+	</header>
+
+	<section class="section">
+		<div class="container split-layout">
+			<div class="about-copy">
+				<h2 class="section__title">Nuestro enfoque</h2>
+			</div>
+			<div class="about-copy">
+				<p class="lead">
+					Nos especializamos en el mantenimiento de equipos para centros de estética, desde
+					revisiones preventivas hasta la reparación de averías y la sustitución de recambios.
+				</p>
+				<p class="section__text">
+					Trabajamos para que la tecnología de tu centro esté disponible cuando la necesitas,
+					ofreciendo un servicio técnico especializado y adaptado a las necesidades de cada equipo.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title">Lo que nos define</h2>
+			</div>
+			<div class="card-grid card-grid--three">
+				{values.map((value) => <ServiceCard {...value} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="cta-band">
+				<div>
+					<h2>¿Quieres conocer más sobre nuestro servicio?</h2>
+					<p>Estamos a tu disposición para resolver cualquier duda sobre el mantenimiento de tus equipos.</p>
+				</div>
+				<a class="btn btn--primary" href="/contacto">Contactar</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.about-copy {
+		display: grid;
+		gap: 1rem;
+	}
+</style>

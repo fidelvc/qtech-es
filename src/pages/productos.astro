@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductFilter from '../components/ProductFilter';
+---
+
+<Layout
+	title="Productos | Qtech"
+	description="Recambios, consumibles, accesorios y equipos de aparatología estética para centros de estética."
+>
+	<header class="page-header">
+		<div class="container">
+			<p class="page-header__eyebrow">Productos</p>
+			<h1 class="page-header__title">Productos y recambios para tu centro</h1>
+			<p class="page-header__text">
+				Explora lámparas, manípulos, pedales y recambios para centros de estética. Filtra por
+				categoría o busca por nombre.
+			</p>
+		</div>
+	</header>
+
+	<section class="section">
+		<div class="container">
+			<ProductFilter client:visible />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="cta-band">
+				<div>
+					<h2>¿No encuentras lo que buscas?</h2>
+					<p>Consúltanos por un recambio o producto concreto y te ayudamos a localizarlo.</p>
+				</div>
+				<a class="btn btn--primary" href="/contacto">Consultar disponibilidad</a>
+			</div>
+		</div>
+	</section>
+</Layout>

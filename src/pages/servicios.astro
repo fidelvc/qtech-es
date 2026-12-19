@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServicesList from '../components/ServicesList';
+---
+
+<Layout
+	title="Servicios | Qtech"
+	description="Mantenimiento preventivo, reparación y puesta a punto de aparatología estética para centros de estética."
+>
+	<header class="page-header">
+		<div class="container">
+			<p class="page-header__eyebrow">Servicios</p>
+			<h1 class="page-header__title">Mantenimiento técnico para tu centro de estética</h1>
+			<p class="page-header__text">
+				Servicio técnico especializado en el cuidado de equipos de aparatología estética. Trabajamos
+				para mantener tus equipos seguros, operativos y en buen estado.
+			</p>
+		</div>
+	</header>
+
+	<section class="section">
+		<div class="container">
+			<ServicesList client:visible />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section__header">
+				<h2 class="section__title">Cómo trabajamos</h2>
+			</div>
+			<ol class="steps">
+				<li class="steps__item">
+					<span class="steps__number">1</span>
+					<div>
+						<h3>Cuéntanos tu caso</h3>
+						<p>Indícanos el equipo, la avería o el tipo de revisión que necesitas.</p>
+					</div>
+				</li>
+				<li class="steps__item">
+					<span class="steps__number">2</span>
+					<div>
+						<h3>Diagnóstico y propuesta</h3>
+						<p>Evaluamos el estado del equipo y te proponemos la solución adecuada.</p>
+					</div>
+				</li>
+				<li class="steps__item">
+					<span class="steps__number">3</span>
+					<div>
+						<h3>Intervención y comprobación</h3>
+						<p>Realizamos el mantenimiento o la reparación y comprobamos su funcionamiento.</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="cta-band">
+				<div>
+					<h2>¿Necesitas mantenimiento o reparación?</h2>
+					<p>Escríbenos con los datos de tu equipo y te responderemos lo antes posible.</p>
+				</div>
+				<a class="btn btn--primary" href="/contacto">Solicitar información</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.steps {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.steps__item {
+		display: flex;
+		gap: 1rem;
+		align-items: flex-start;
+		padding: 1.35rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		box-shadow: var(--shadow);
+	}
+
+	.steps__item h3 {
+		margin-bottom: 0.35rem;
+		font-size: 1.1rem;
+	}
+
+	.steps__item p {
+		color: var(--color-muted);
+		font-size: 0.96rem;
+	}
+
+	.steps__number {
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 12px;
+		font-weight: 700;
+		color: var(--color-primary-dark);
+		background: rgba(14, 165, 164, 0.12);
+	}
+
+	@media (min-width: 768px) {
+		.steps {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.steps__item {
+			flex-direction: column;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.steps {
+			gap: 2rem;
+		}
+	}
+</style>
