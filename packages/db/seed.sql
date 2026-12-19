@@ -15,6 +15,7 @@ insert into public.products (
 	name,
 	category_id,
 	description,
+	model,
 	sku,
 	price,
 	availability,
@@ -26,6 +27,7 @@ select
 	v.name,
 	c.id,
 	v.description,
+	v.model,
 	v.sku,
 	v.price,
 	v.availability,
@@ -38,9 +40,10 @@ from (
 			'Lámpara IPL 400.000 disparos',
 			'lamparas',
 			'Lámpara de recambio IPL de 400.000 disparos compatible con equipos de depilación IPL.',
+			'IPL-400K',
 			'QT-LAM-IPL400',
 			null::numeric,
-			'consultar',
+			'disponible',
 			true,
 			1
 		),
@@ -49,9 +52,10 @@ from (
 			'Lámpara SHR 300.000 disparos',
 			'lamparas',
 			'Lámpara de recambio SHR de 300.000 disparos para equipos de luz pulsada intensa.',
+			'SHR-300K',
 			'QT-LAM-SHR300',
 			null::numeric,
-			'consultar',
+			'bajo-pedido',
 			false,
 			2
 		),
@@ -60,6 +64,7 @@ from (
 			'Lámpara láser de diodo 808 nm',
 			'lamparas',
 			'Lámpara de recambio para equipos de láser de diodo de 808 nm.',
+			'DIO-808NM',
 			'QT-LAM-DIO808',
 			null::numeric,
 			'consultar',
@@ -71,9 +76,10 @@ from (
 			'Manípulo IPL',
 			'manipulos',
 			'Manípulo de recambio con cable y conector para equipos IPL de centro de estética.',
+			'IPL-01',
 			'QT-MAN-IPL01',
 			null::numeric,
-			'consultar',
+			'disponible',
 			true,
 			4
 		),
@@ -82,9 +88,10 @@ from (
 			'Manípulo láser de diodo',
 			'manipulos',
 			'Manípulo completo de recambio para equipos de láser de diodo.',
+			'DIO-01',
 			'QT-MAN-DIO01',
 			null::numeric,
-			'consultar',
+			'bajo-pedido',
 			false,
 			5
 		),
@@ -93,6 +100,7 @@ from (
 			'Manípulo EMSculpt',
 			'manipulos',
 			'Manípulo de tratamiento de recambio para equipos EMSculpt.',
+			'EMSC-01',
 			'QT-MAN-EMSC01',
 			null::numeric,
 			'consultar',
@@ -104,9 +112,10 @@ from (
 			'Pedal de control neumático',
 			'pedales',
 			'Pedal de control por aire para equipos de estética, con conexión neumática.',
+			'NEU-01',
 			'QT-PED-AIR01',
 			null::numeric,
-			'consultar',
+			'disponible',
 			true,
 			7
 		),
@@ -115,24 +124,56 @@ from (
 			'Pedal de control de doble pulsador',
 			'pedales',
 			'Pedal de doble pulsador compatible con equipos de estética y aparatología.',
+			'DUAL-01',
 			'QT-PED-DUAL01',
 			null::numeric,
-			'consultar',
+			'agotado',
 			false,
 			8
 		)
-) as v(slug, name, category_slug, description, sku, price, availability, featured, sort_order)
+) as v(slug, name, category_slug, description, model, sku, price, availability, featured, sort_order)
 join public.categories c on c.slug = v.category_slug
 on conflict (slug) do update
 set name = excluded.name,
 	category_id = excluded.category_id,
 	description = excluded.description,
+	model = excluded.model,
 	sku = excluded.sku,
 	price = excluded.price,
 	availability = excluded.availability,
 	featured = excluded.featured,
 	sort_order = excluded.sort_order,
 	updated_at = now();
+
+delete from public.product_images
+where product_id in (
+	select id from public.products
+	where slug in (
+		'lampara-ipl-400k',
+		'lampara-shr-300k',
+		'lampara-laser-diodo-808nm',
+		'manipulo-ipl',
+		'manipulo-laser-diodo',
+		'manipulo-emsculpt',
+		'pedal-neumatico',
+		'pedal-doble-pulsador'
+	)
+);
+
+insert into public.product_images (product_id, url, alt, sort_order)
+select p.id, v.url, v.alt, v.sort_order
+from public.products p
+join (
+	values
+		('lampara-ipl-400k', '/images/products/lampara-ipl-400k.svg', 'Lámpara IPL 400.000 disparos', 0),
+		('lampara-shr-300k', '/images/products/lampara-shr-300k.svg', 'Lámpara SHR 300.000 disparos', 0),
+		('lampara-laser-diodo-808nm', '/images/products/lampara-laser-diodo-808nm.svg', 'Lámpara láser de diodo 808 nm', 0),
+		('manipulo-ipl', '/images/products/manipulo-ipl.svg', 'Manípulo IPL', 0),
+		('manipulo-laser-diodo', '/images/products/manipulo-laser-diodo.svg', 'Manípulo láser de diodo', 0),
+		('manipulo-emsculpt', '/images/products/manipulo-emsculpt.svg', 'Manípulo EMSculpt', 0),
+		('pedal-neumatico', '/images/products/pedal-neumatico.svg', 'Pedal de control neumático', 0),
+		('pedal-doble-pulsador', '/images/products/pedal-doble-pulsador.svg', 'Pedal de control de doble pulsador', 0)
+) as v(slug, url, alt, sort_order) on v.slug = p.slug;
 
 insert into public.services (slug, title, description, highlights, featured, sort_order)
 values

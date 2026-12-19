@@ -29,6 +29,7 @@ export const products = pgTable(
 			onDelete: 'set null',
 		}),
 		description: text('description').notNull(),
+		model: varchar('model', { length: 120 }),
 		sku: varchar('sku', { length: 80 }).unique(),
 		price: numeric('price', { precision: 10, scale: 2 }),
 		availability: varchar('availability', { length: 40 }).notNull().default('consultar'),

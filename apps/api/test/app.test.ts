@@ -8,6 +8,7 @@ const sampleProduct: Product = {
 	slug: 'recambios-de-manipulos',
 	name: 'Recambios de manípulos',
 	description: 'Piezas y manípulos de reposición para equipos de aparatología estética.',
+	model: 'REC-001',
 	sku: 'QT-REC-001',
 	price: null,
 	availability: 'consultar',

@@ -8,6 +8,13 @@
       "when": 1797690835588,
       "tag": "0000_windy_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797700215274,
+      "tag": "0001_cloudy_wallop",
+      "breakpoints": true
     }
   ]
 }

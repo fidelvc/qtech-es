@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductDetail from '../../components/ProductDetail';
+---
+
+<Layout
+	title="Detalle de producto | Qtech"
+	description="Consulta los detalles, la referencia, el modelo y la disponibilidad de nuestros productos y recambios."
+>
+	<section class="section">
+		<div class="container">
+			<ProductDetail client:load />
+		</div>
+	</section>
+</Layout>

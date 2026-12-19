@@ -7,17 +7,26 @@ interface ApiCategory {
 	name: string;
 }
 
+interface ApiProductImage {
+	id: number;
+	url: string;
+	alt: string;
+	sortOrder: number;
+}
+
 interface ApiProduct {
 	id: number;
 	slug: string;
 	name: string;
 	description: string;
+	model: string | null;
 	sku: string | null;
 	price: string | null;
 	availability: string;
 	featured: boolean;
 	sortOrder: number;
 	category: ApiCategory | null;
+	images: ApiProductImage[];
 }
 
 interface ProductsResponse {
@@ -146,19 +155,45 @@ export default function ProductFilter() {
 
 			{filteredProducts.length > 0 ? (
 				<ul className="product-filter__grid">
-					{filteredProducts.map((product) => (
-						<li key={product.id} className="product-card">
-							<p className="product-card__category">
-								{product.category?.name ?? 'Sin categoría'}
-							</p>
-							<h3>{product.name}</h3>
-							<p>{product.description}</p>
-							<p className="product-card__meta">
-								{product.sku && <span>Ref. {product.sku}</span>}
-								<span>{availabilityLabels[product.availability] ?? product.availability}</span>
-							</p>
-						</li>
-					))}
+					{filteredProducts.map((product) => {
+						const cover = product.images[0];
+
+						return (
+							<li key={product.id} className="product-card">
+								<a
+									className="product-card__link"
+									href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
+								>
+									<div className="product-card__media">
+										{cover ? (
+											<img
+												src={cover.url}
+												alt={cover.alt || product.name}
+												loading="lazy"
+											/>
+										) : (
+											<span className="product-card__placeholder">Sin imagen</span>
+										)}
+									</div>
+
+									<div className="product-card__body">
+										<p className="product-card__category">
+											{product.category?.name ?? 'Sin categoría'}
+										</p>
+										<h3>{product.name}</h3>
+										<p>{product.description}</p>
+										<p className="product-card__meta">
+											{product.sku && <span>Ref. {product.sku}</span>}
+											<span>
+												{availabilityLabels[product.availability] ??
+													product.availability}
+											</span>
+										</p>
+									</div>
+								</a>
+							</li>
+						);
+					})}
 				</ul>
 			) : (
 				<p className="product-filter__empty">

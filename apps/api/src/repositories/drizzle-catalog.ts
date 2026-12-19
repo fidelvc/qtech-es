@@ -54,6 +54,7 @@ function mapProduct(
 		slug: product.slug,
 		name: product.name,
 		description: product.description,
+		model: product.model,
 		sku: product.sku,
 		price: product.price,
 		availability: mapAvailability(product.availability),
@@ -105,6 +106,7 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 				ilike(products.name, term),
 				ilike(products.description, term),
 				ilike(products.sku, term),
+				ilike(products.model, term),
 			);
 			if (searchCondition) {
 				filters.push(searchCondition);

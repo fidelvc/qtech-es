@@ -22,12 +22,18 @@ const productsSeed = [
 		categorySlug: 'lamparas',
 		description:
 			'Lámpara de recambio IPL de 400.000 disparos compatible con equipos de depilación IPL.',
+		model: 'IPL-400K',
 		sku: 'QT-LAM-IPL400',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'disponible' as const,
 		featured: true,
 		sortOrder: 1,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/lampara-ipl-400k.svg',
+				alt: 'Lámpara IPL 400.000 disparos',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'lampara-shr-300k',
@@ -35,12 +41,18 @@ const productsSeed = [
 		categorySlug: 'lamparas',
 		description:
 			'Lámpara de recambio SHR de 300.000 disparos para equipos de luz pulsada intensa.',
+		model: 'SHR-300K',
 		sku: 'QT-LAM-SHR300',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'bajo-pedido' as const,
 		featured: false,
 		sortOrder: 2,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/lampara-shr-300k.svg',
+				alt: 'Lámpara SHR 300.000 disparos',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'lampara-laser-diodo-808nm',
@@ -48,12 +60,18 @@ const productsSeed = [
 		categorySlug: 'lamparas',
 		description:
 			'Lámpara de recambio para equipos de láser de diodo de 808 nm.',
+		model: 'DIO-808NM',
 		sku: 'QT-LAM-DIO808',
 		price: null,
 		availability: 'consultar' as const,
 		featured: true,
 		sortOrder: 3,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/lampara-laser-diodo-808nm.svg',
+				alt: 'Lámpara láser de diodo 808 nm',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'manipulo-ipl',
@@ -61,12 +79,18 @@ const productsSeed = [
 		categorySlug: 'manipulos',
 		description:
 			'Manípulo de recambio con cable y conector para equipos IPL de centro de estética.',
+		model: 'IPL-01',
 		sku: 'QT-MAN-IPL01',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'disponible' as const,
 		featured: true,
 		sortOrder: 4,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/manipulo-ipl.svg',
+				alt: 'Manípulo IPL',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'manipulo-laser-diodo',
@@ -74,12 +98,18 @@ const productsSeed = [
 		categorySlug: 'manipulos',
 		description:
 			'Manípulo completo de recambio para equipos de láser de diodo.',
+		model: 'DIO-01',
 		sku: 'QT-MAN-DIO01',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'bajo-pedido' as const,
 		featured: false,
 		sortOrder: 5,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/manipulo-laser-diodo.svg',
+				alt: 'Manípulo láser de diodo',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'manipulo-emsculpt',
@@ -87,12 +117,18 @@ const productsSeed = [
 		categorySlug: 'manipulos',
 		description:
 			'Manípulo de tratamiento de recambio para equipos EMSculpt.',
+		model: 'EMSC-01',
 		sku: 'QT-MAN-EMSC01',
 		price: null,
 		availability: 'consultar' as const,
 		featured: false,
 		sortOrder: 6,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/manipulo-emsculpt.svg',
+				alt: 'Manípulo EMSculpt',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'pedal-neumatico',
@@ -100,12 +136,18 @@ const productsSeed = [
 		categorySlug: 'pedales',
 		description:
 			'Pedal de control por aire para equipos de estética, con conexión neumática.',
+		model: 'NEU-01',
 		sku: 'QT-PED-AIR01',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'disponible' as const,
 		featured: true,
 		sortOrder: 7,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/pedal-neumatico.svg',
+				alt: 'Pedal de control neumático',
+			},
+		] as { url: string; alt: string }[],
 	},
 	{
 		slug: 'pedal-doble-pulsador',
@@ -113,12 +155,18 @@ const productsSeed = [
 		categorySlug: 'pedales',
 		description:
 			'Pedal de doble pulsador compatible con equipos de estética y aparatología.',
+		model: 'DUAL-01',
 		sku: 'QT-PED-DUAL01',
 		price: null,
-		availability: 'consultar' as const,
+		availability: 'agotado' as const,
 		featured: false,
 		sortOrder: 8,
-		images: [] as { url: string; alt: string }[],
+		images: [
+			{
+				url: '/images/products/pedal-doble-pulsador.svg',
+				alt: 'Pedal de control de doble pulsador',
+			},
+		] as { url: string; alt: string }[],
 	},
 ];
 
@@ -217,6 +265,7 @@ async function main() {
 						name: product.name,
 						categoryId,
 						description: product.description,
+						model: product.model,
 						sku: product.sku,
 						price: product.price,
 						availability: product.availability,
@@ -229,6 +278,7 @@ async function main() {
 							name: product.name,
 							categoryId,
 							description: product.description,
+							model: product.model,
 							sku: product.sku,
 							price: product.price,
 							availability: product.availability,
