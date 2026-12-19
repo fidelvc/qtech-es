@@ -29,13 +29,22 @@
 }
 
 .recent-solutions__list {
-	display: grid;
-	gap: 1rem;
+	display: flex;
+	gap: 0.85rem;
+	overflow-x: auto;
+	padding-bottom: 0.4rem;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 0.1rem;
+	overscroll-behavior-inline: contain;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
 }
 
 .recent-solutions__item {
 	display: grid;
+	flex: 0 0 clamp(15rem, 82%, 19rem);
 	grid-template-rows: auto 1fr;
+	scroll-snap-align: start;
 	overflow: hidden;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
