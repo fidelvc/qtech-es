@@ -1,3 +1,8 @@
+## Git workflow
+
+- Make one commit for each relevant change.
+- Push to the remote every time the project is deployed.
+
 ## Development
 
 When starting the dev server, use background mode:
