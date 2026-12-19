@@ -80,7 +80,8 @@ const featuredServices = siteServices.filter((service) => service.featured);
 <style>
 	.home-services__actions {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: center;
-		margin-top: 2rem;
+		margin-top: clamp(1.5rem, 4cqi, 2.5rem);
 	}
 </style>

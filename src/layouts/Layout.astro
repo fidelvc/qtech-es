@@ -31,7 +31,25 @@ const ogImage = new URL(image, site);
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
 		<meta name="robots" content="index, follow" />
-		<meta name="theme-color" content="#404fbf" />
+		<meta id="theme-color-meta" name="theme-color" content="#fbf8ff" />
+
+		<!-- Aplica el tema guardado antes del primer pintado para evitar destellos -->
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				let stored = null;
+				try {
+					stored = localStorage.getItem('qtech-theme');
+				} catch {}
+				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+				const theme =
+					stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+				root.dataset.theme = theme;
+				root.style.colorScheme = theme;
+				const meta = document.getElementById('theme-color-meta');
+				if (meta) meta.setAttribute('content', theme === 'dark' ? '#121318' : '#fbf8ff');
+			})();
+		</script>
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />

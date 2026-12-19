@@ -1,6 +1,6 @@
 .services-list {
 	display: grid;
-	gap: 1.25rem;
+	gap: clamp(1rem, 2.5cqi, 2rem);
 	grid-template-columns: minmax(0, 1fr);
 }
 
@@ -10,15 +10,15 @@
 	gap: 0.7rem;
 	align-content: start;
 	height: 100%;
-	padding: 1.5rem;
+	padding: clamp(1.25rem, 3.5cqi, 1.75rem);
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
-	background: var(--color-surface);
+	background: var(--md-sys-color-surface-container-lowest);
 	box-shadow: var(--shadow-soft);
 	transition:
-		transform 0.18s ease,
-		box-shadow 0.18s ease,
-		border-color 0.18s ease;
+		transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+		box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .services-list__card:hover {
@@ -35,17 +35,19 @@
 	border-radius: 14px 14px 3px 14px;
 	font-size: 0.85rem;
 	font-weight: 700;
-	color: var(--color-primary-dark);
-	background: var(--color-primary-soft);
+	color: var(--md-sys-color-on-primary-container);
+	background: var(--md-sys-color-primary-container);
 }
 
 .services-list__card h3 {
-	font-size: 1.18rem;
+	font-size: clamp(1.08rem, 2cqi + 0.4rem, 1.18rem);
+	text-wrap: balance;
 }
 
 .services-list__card > p {
 	color: var(--color-muted);
 	font-size: 0.96rem;
+	text-wrap: pretty;
 }
 
 .services-list__highlights {
@@ -103,39 +105,38 @@
 	display: grid;
 	gap: 0.85rem;
 	justify-items: center;
-	border-color: #fecaca;
-	background: #fef2f2;
-	color: #b91c1c;
+	border-color: var(--md-sys-color-error);
+	background: var(--md-sys-color-error-container);
+	color: var(--md-sys-color-on-error-container);
 }
 
 .services-list__retry {
+	min-height: 2.75rem;
 	padding: 0.6rem 1.1rem;
 	border: 0;
-	border-radius: 999px;
-	background: var(--color-primary);
-	color: #ffffff;
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
 	font-weight: 700;
 	cursor: pointer;
-	transition: background-color 0.12s ease;
+	transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .services-list__retry:hover {
-	background: var(--color-primary-strong);
+	background: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary));
 }
 
-@media (min-width: 768px) {
+/* La rejilla se adapta al ancho del contenedor de página (.container) */
+@container page (min-width: 40rem) {
 	.services-list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.5rem;
 	}
 }
 
-@media (min-width: 1024px) {
+@container page (min-width: 60rem) {
 	.services-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 2rem;
-	}
-
-	.services-list__card {
-		padding: 1.75rem;
 	}
 }

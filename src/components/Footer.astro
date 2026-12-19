@@ -18,9 +18,13 @@ const year = new Date().getFullYear();
 	.site-footer {
 		grid-area: footer;
 		background:
-			radial-gradient(circle at 90% 120%, rgba(64, 79, 191, 0.4), transparent 45%),
-			var(--color-accent);
-		color: #c8cce8;
+			radial-gradient(
+				circle at 90% 120%,
+				color-mix(in srgb, var(--md-sys-color-primary) 40%, transparent),
+				transparent 45%
+			),
+			var(--color-footer-bg);
+		color: var(--color-footer-text);
 	}
 
 	.site-footer__inner {
@@ -36,19 +40,20 @@ const year = new Date().getFullYear();
 	.site-footer__brand {
 		display: inline-flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 0.6rem;
 		font-weight: 500;
-		color: #ffffff;
+		color: var(--color-footer-heading);
 	}
 
 	:global(.site-footer__mark) {
 		width: 1.75rem;
 		height: 1.75rem;
 		flex: 0 0 auto;
-		color: #9aa5ff;
+		color: var(--color-footer-logo);
 	}
 
 	.site-footer__copy {
-		color: #9da3cc;
+		color: var(--color-footer-copy);
 	}
 </style>
