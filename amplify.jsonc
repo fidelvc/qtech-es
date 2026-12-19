@@ -2,7 +2,8 @@
   "name": "qtech-es",
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build",
-    "output_directory": "dist"
-  }
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint apps/api/dist/index.js --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  "backend": {}
 }
