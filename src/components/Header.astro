@@ -12,9 +12,10 @@ const pathname = Astro.url.pathname;
 
 <header class="site-header">
 	<div class="container site-header__inner">
-		<a class="site-header__brand" href="/" aria-label="Qtech, ir a inicio">
-			<span class="site-header__mark" aria-hidden="true">Q</span>
+		<a class="site-header__brand" href="/">
+			<span class="site-header__mark" aria-hidden="true"></span>
 			<span>Qtech</span>
+			<span class="sr-only">— Ir a inicio</span>
 		</a>
 
 		<nav aria-label="Navegación principal">
@@ -74,9 +75,13 @@ const pathname = Astro.url.pathname;
 		width: 2rem;
 		height: 2rem;
 		border-radius: 10px;
-		background: var(--color-primary);
+		background: var(--color-primary-dark);
 		color: #ffffff;
 		font-size: 0.95rem;
+	}
+
+	.site-header__mark::before {
+		content: 'Q';
 	}
 
 	.site-header__nav {

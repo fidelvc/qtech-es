@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ServicesList from '../components/ServicesList';
+import { siteServices } from '../data/services';
 ---
 
 <Layout
@@ -20,7 +21,7 @@ import ServicesList from '../components/ServicesList';
 
 	<section class="section">
 		<div class="container">
-			<ServicesList client:visible />
+			<ServicesList client:visible initialServices={siteServices} />
 		</div>
 	</section>
 

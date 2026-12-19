@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import ServicesList from '../components/ServicesList';
+import { siteServices } from '../data/services';
+import '../components/ServicesList.css';
+
+const featuredServices = siteServices.filter((service) => service.featured);
 ---
 
 <Layout
@@ -28,7 +31,26 @@ import ServicesList from '../components/ServicesList';
 				</p>
 			</div>
 
-			<ServicesList client:visible featuredOnly />
+			<ul class="services-list">
+				{
+					featuredServices.map((service, index) => (
+						<li class="services-list__card">
+							<span class="services-list__number">
+								{String(index + 1).padStart(2, '0')}
+							</span>
+							<h3>{service.title}</h3>
+							<p>{service.description}</p>
+							{service.highlights.length > 0 && (
+								<ul class="services-list__highlights">
+									{service.highlights.map((highlight) => (
+										<li>{highlight}</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
 

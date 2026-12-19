@@ -9,6 +9,7 @@
 :root {
 	--color-primary: #0ea5a4;
 	--color-primary-dark: #0f766e;
+	--color-primary-darker: #115e59;
 	--color-accent: #0f172a;
 	--color-text: #1e293b;
 	--color-muted: #64748b;
@@ -80,6 +81,18 @@ select {
 :focus-visible {
 	outline: 2px solid var(--color-primary);
 	outline-offset: 2px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 
 .page {
@@ -185,12 +198,12 @@ select {
 }
 
 .btn--primary {
-	background: var(--color-primary);
+	background: var(--color-primary-dark);
 	color: #ffffff;
 }
 
 .btn--primary:hover {
-	background: var(--color-primary-dark);
+	background: var(--color-primary-darker);
 }
 
 .btn--secondary {
