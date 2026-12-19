@@ -79,7 +79,11 @@ export default function RecentSolutions() {
 			)}
 
 			{!loading && !error && solutions.length > 0 && (
-				<ul className="recent-solutions__list">
+				<ul
+					className="recent-solutions__list"
+					tabIndex={0}
+					aria-label="Soluciones recientes"
+				>
 					{solutions.map((solution) => (
 						<li key={solution.id} className="recent-solutions__item">
 							<div className="recent-solutions__media">

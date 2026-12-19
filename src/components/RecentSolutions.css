@@ -32,12 +32,18 @@
 	display: flex;
 	gap: 0.85rem;
 	overflow-x: auto;
-	padding-bottom: 0.4rem;
+	overflow-y: hidden;
+	padding-bottom: 0.25rem;
 	scroll-snap-type: x mandatory;
-	scroll-padding-inline: 0.1rem;
+	scroll-padding-inline: 0.15rem;
+	scroll-behavior: smooth;
 	overscroll-behavior-inline: contain;
 	-webkit-overflow-scrolling: touch;
-	scrollbar-width: thin;
+	scrollbar-width: none;
+}
+
+.recent-solutions__list::-webkit-scrollbar {
+	display: none;
 }
 
 .recent-solutions__item {
@@ -45,6 +51,7 @@
 	flex: 0 0 clamp(15rem, 82%, 19rem);
 	grid-template-rows: auto 1fr;
 	scroll-snap-align: start;
+	scroll-snap-stop: always;
 	overflow: hidden;
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
