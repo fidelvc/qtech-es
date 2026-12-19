@@ -97,9 +97,8 @@ test('las tarjetas compartidas usan card y card--interactive', () => {
 		['src/components/ServicesList.tsx', /className="card card--interactive services-list__card"/],
 		['src/components/ServicesByDevice.tsx', /className="card card--interactive device-services__card"/],
 		['src/components/RecentSolutions.tsx', /className="card card--compact card--interactive card--lift-sm recent-solutions__item"/],
-		['src/pages/index.astro', /class="card card--interactive services-list__card"/],
+		['src/pages/index.astro', /class="card pricing__price-card"/],
 		['src/pages/servicios.astro', /class="card steps__item"/],
-		['src/pages/servicios.astro', /class="card pricing__price-card"/],
 		['src/pages/contacto.astro', /class="card contact-map"/],
 	];
 
@@ -113,7 +112,6 @@ test('formularios y listas usan las clases semánticas compartidas', () => {
 	const productFilter = read('src/components/ProductFilter.tsx');
 	const servicesList = read('src/components/ServicesList.tsx');
 	const servicesByDevice = read('src/components/ServicesByDevice.tsx');
-	const indexPage = read('src/pages/index.astro');
 
 	assert.match(contactForm, /className="form-field"/);
 	assert.match(contactForm, /className="form-control"/);
@@ -126,8 +124,6 @@ test('formularios y listas usan las clases semánticas compartidas', () => {
 	assert.match(servicesList, /className="leaf-number"/);
 	assert.match(servicesList, /className="highlight-list"/);
 	assert.match(servicesByDevice, /className="highlight-list"/);
-	assert.match(indexPage, /class="leaf-number"/);
-	assert.match(indexPage, /class="highlight-list"/);
 });
 
 test('components.css está cargado en el layout global', () => {

@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import RecentSolutions from '../components/RecentSolutions';
 import ServicesByDevice from '../components/ServicesByDevice';
 ---
 
@@ -8,8 +7,8 @@ import ServicesByDevice from '../components/ServicesByDevice';
 	title="Servicios | Qtech"
 	description="Mantenimiento preventivo, reparación y puesta a punto de aparatología estética para centros de estética."
 >
-	<header class="page-header services-header">
-		<div class="container services-header__inner">
+	<header class="page-header">
+		<div class="container">
 			<div class="services-header__intro">
 				<p class="page-header__eyebrow">Servicios</p>
 				<h1 class="page-header__title">Mantenimiento técnico para tu centro de estética</h1>
@@ -17,16 +16,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 					Servicio técnico especializado en el cuidado de equipos de aparatología estética.
 					Trabajamos para mantener tus equipos seguros, operativos y en buen estado.
 				</p>
-			</div>
-
-			<div class="card recent-solutions" aria-labelledby="recent-solutions-title">
-				<div class="recent-solutions__heading">
-					<p class="eyebrow">Soluciones</p>
-					<h2 id="recent-solutions-title" class="recent-solutions__title">
-						Soluciones recientes
-					</h2>
-				</div>
-				<RecentSolutions client:load />
 			</div>
 		</div>
 	</header>
@@ -79,67 +68,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 
 	<section class="section">
 		<div class="container">
-			<div class="section__header">
-				<p class="section__eyebrow">Tarifas</p>
-				<h2 class="section__title">Lista de precios</h2>
-				<p class="section__text">
-					Tarifa horaria para servicios de diagnóstico y mantenimiento. Te confirmaremos el
-					importe antes de intervenir.
-				</p>
-			</div>
-
-			<div class="pricing">
-				<article class="card pricing__price-card">
-					<p class="eyebrow pricing__label">Diagnóstico y mantenimiento</p>
-					<p class="pricing__amount">
-						<span class="pricing__number">40 €</span>
-						<span class="pricing__unit">+ IVA / hora</span>
-					</p>
-					<p class="pricing__note">
-						Precio por hora de trabajo técnico. IVA no incluido.
-					</p>
-					<a class="btn btn--primary" href="/contacto">Solicitar presupuesto</a>
-				</article>
-
-				<article class="card pricing__conditions-card">
-					<h3>Consideraciones</h3>
-					<p class="pricing__conditions-intro">
-						Tarifa orientativa sujeta a las siguientes condiciones y a valoración previa del
-						servicio:
-					</p>
-					<ul class="pricing__conditions">
-						<li>
-							La tarifa de 40 € + IVA/hora se aplica a servicios de diagnóstico y
-							mantenimiento.
-						</li>
-						<li>
-							El importe final se confirmará mediante presupuesto previo según el equipo y
-							la avería.
-						</li>
-						<li>
-							Las reparaciones y soluciones específicas se presupuestan por separado tras
-							el diagnóstico.
-						</li>
-						<li>
-							Los recambios, piezas y consumibles no están incluidos salvo indicación
-							expresa en el presupuesto.
-						</li>
-						<li>
-							Desplazamientos fuera de la zona habitual y tiempos de espera pueden
-							facturarse aparte.
-						</li>
-						<li>
-							El servicio está sujeto a disponibilidad del técnico y a las condiciones
-							particulares aceptadas en el presupuesto.
-						</li>
-					</ul>
-				</article>
-			</div>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container">
 			<div class="cta-band">
 				<div>
 					<h2>¿Necesitas mantenimiento o reparación?</h2>
@@ -152,13 +80,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 </Layout>
 
 <style>
-	.page-header .services-header__inner {
-		display: grid;
-		gap: 2rem;
-		align-items: center;
-		justify-items: stretch;
-	}
-
 	.services-header__intro {
 		display: grid;
 		gap: 0.75rem;
@@ -193,110 +114,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 	.steps__number {
 		--leaf-number-size: 1rem;
 		flex: 0 0 auto;
-	}
-
-	.pricing {
-		display: grid;
-		gap: 1.25rem;
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.pricing__price-card,
-	.pricing__conditions-card {
-		display: grid;
-		gap: 0.85rem;
-		align-content: start;
-		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
-	}
-
-	.pricing__price-card {
-		justify-items: start;
-		background:
-			linear-gradient(
-				145deg,
-				color-mix(in srgb, var(--color-primary-soft) 75%, transparent),
-				transparent 65%
-			),
-			var(--color-surface);
-	}
-
-	.pricing__label {
-		--eyebrow-size: 0.76rem;
-	}
-
-	.pricing__amount {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.35rem 0.75rem;
-	}
-
-	.pricing__number {
-		font-size: clamp(2.4rem, 5vw, 3.2rem);
-		font-weight: 700;
-		line-height: 1;
-		letter-spacing: -0.04em;
-		color: var(--color-accent);
-	}
-
-	.pricing__unit {
-		font-size: 1rem;
-		font-weight: 600;
-		color: var(--color-muted);
-	}
-
-	.pricing__note {
-		font-size: 0.94rem;
-		color: var(--color-muted);
-	}
-
-	.pricing__conditions-card h3 {
-		font-size: 1.25rem;
-	}
-
-	.pricing__conditions-intro {
-		font-size: 0.94rem;
-		color: var(--color-muted);
-	}
-
-	.pricing__conditions {
-		display: grid;
-		gap: 0.55rem;
-		padding-top: 0.85rem;
-		border-top: 1px solid var(--color-border);
-		font-size: 0.9rem;
-		color: var(--color-text);
-	}
-
-	.pricing__conditions li {
-		position: relative;
-		padding-left: 1.15rem;
-	}
-
-	.pricing__conditions li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0.5em;
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 999px;
-		background: var(--color-primary);
-	}
-
-	@media (min-width: 56rem) {
-		.pricing {
-			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-			gap: 1.5rem;
-			align-items: stretch;
-		}
-	}
-
-	@media (min-width: 64rem) {
-		.page-header .services-header__inner {
-			grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 0.9fr);
-			gap: 3rem;
-		}
 	}
 
 	@container page (min-width: 40rem) {

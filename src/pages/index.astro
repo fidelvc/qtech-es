@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Logo from '../components/Logo.astro';
-import '../components/ServicesList.css';
+import RecentSolutions from '../components/RecentSolutions';
 ---
 
 <Layout
@@ -78,88 +78,156 @@ import '../components/ServicesList.css';
 
 	<section class="section">
 		<div class="container">
+			<div class="card recent-solutions" aria-labelledby="recent-solutions-title">
+				<div class="recent-solutions__heading">
+					<p class="eyebrow">Soluciones</p>
+					<h2 id="recent-solutions-title" class="recent-solutions__title">
+						Soluciones recientes
+					</h2>
+				</div>
+				<RecentSolutions client:load />
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
 			<div class="section__header">
-				<p class="section__eyebrow">Servicios destacados</p>
-				<h2 class="section__title">Servicios para tu centro</h2>
+				<p class="section__eyebrow">Tarifas</p>
+				<h2 class="section__title">Lista de precios</h2>
 				<p class="section__text">
-					Nos ocupamos del estado técnico de tus equipos para que puedas centrarte en tus
-					tratamientos.
+					Tarifa horaria para servicios de diagnóstico y mantenimiento. Te confirmaremos el
+					importe antes de intervenir.
 				</p>
 			</div>
 
-			<ul class="services-list">
-				<li class="card card--interactive services-list__card">
-					<span class="leaf-number">01</span>
-					<h3>Diagnóstico de equipos EMSculpt</h3>
-					<p>
-						Revisión y diagnóstico técnico de equipos EMSculpt para identificar fallos en el
-						generador, manípulos y sistema de control.
+			<div class="pricing">
+				<article class="card pricing__price-card">
+					<p class="eyebrow pricing__label">Diagnóstico y mantenimiento</p>
+					<p class="pricing__amount">
+						<span class="pricing__number">40 €</span>
+						<span class="pricing__unit">+ IVA / hora</span>
 					</p>
-					<ul class="highlight-list">
-						<li>Comprobación de generador y potencia</li>
-						<li>Revisión de manípulos y conexiones</li>
-						<li>Informe de diagnóstico técnico</li>
-					</ul>
-				</li>
-				<li class="card card--interactive services-list__card">
-					<span class="leaf-number">02</span>
-					<h3>Diagnóstico de equipos IPL</h3>
-					<p>
-						Diagnóstico de equipos IPL: revisión de lámpara, refrigeración, fuente de
-						alimentación y sistema de disparo.
+					<p class="pricing__note">
+						Precio por hora de trabajo técnico. IVA no incluido.
 					</p>
-					<ul class="highlight-list">
-						<li>Comprobación de lámpara y disparo</li>
-						<li>Revisión del circuito de refrigeración</li>
-						<li>Diagnóstico de fuente de alimentación</li>
-					</ul>
-				</li>
-				<li class="card card--interactive services-list__card">
-					<span class="leaf-number">03</span>
-					<h3>Diagnóstico de equipos SHR</h3>
-					<p>
-						Revisión técnica de equipos SHR para localizar averías en el sistema de potencia,
-						refrigeración y control.
-					</p>
-					<ul class="highlight-list">
-						<li>Análisis del sistema de potencia</li>
-						<li>Comprobación de refrigeración</li>
-						<li>Pruebas de funcionamiento</li>
-					</ul>
-				</li>
-				<li class="card card--interactive services-list__card">
-					<span class="leaf-number">04</span>
-					<h3>Diagnóstico de equipos Láser de diodo</h3>
-					<p>
-						Diagnóstico técnico de equipos de láser de diodo: control de potencia,
-						refrigeración, fibras y electrónica.
-					</p>
-					<ul class="highlight-list">
-						<li>Control de potencia y emisión</li>
-						<li>Revisión de refrigeración</li>
-						<li>Diagnóstico electrónico</li>
-					</ul>
-				</li>
-				<li class="card card--interactive services-list__card">
-					<span class="leaf-number">05</span>
-					<h3>Reparación de cabezales de diatermia</h3>
-					<p>
-						Reparación de cabezales de diatermia con revisión de elementos activos, cableado,
-						conexiones y pruebas de funcionamiento.
-					</p>
-					<ul class="highlight-list">
-						<li>Revisión de elementos activos</li>
-						<li>Reparación de cableado y conectores</li>
-						<li>Pruebas de funcionamiento</li>
-					</ul>
-				</li>
-			</ul>
+					<a class="btn btn--primary" href="/contacto">Solicitar presupuesto</a>
+				</article>
 
-			<div class="home-services__actions">
-				<a class="btn btn--secondary" href="/servicios">
-					Ver todos los servicios
-					<span class="btn__arrow" aria-hidden="true">→</span>
-				</a>
+				<article class="card pricing__conditions-card">
+					<h3>Consideraciones</h3>
+					<p class="pricing__conditions-intro">
+						Tarifa orientativa sujeta a las siguientes condiciones y a valoración previa del
+						servicio:
+					</p>
+					<ul class="pricing__conditions">
+						<li>
+							La tarifa de 40 € + IVA/hora se aplica a servicios de diagnóstico y
+							mantenimiento.
+						</li>
+						<li>
+							El importe final se confirmará mediante presupuesto previo según el equipo y
+							la avería.
+						</li>
+						<li>
+							Las reparaciones y soluciones específicas se presupuestan por separado tras
+							el diagnóstico.
+						</li>
+						<li>
+							Los recambios, piezas y consumibles no están incluidos salvo indicación
+							expresa en el presupuesto.
+						</li>
+						<li>
+							Desplazamientos fuera de la zona habitual y tiempos de espera pueden
+							facturarse aparte.
+						</li>
+						<li>
+							Cualquier trabajo adicional que surja durante la intervención se
+							presupuestará y acordará contigo antes de realizarlo.
+						</li>
+						<li>
+							El servicio está sujeto a disponibilidad del técnico y a las condiciones
+							particulares aceptadas en el presupuesto.
+						</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container split-layout">
+			<div class="about-copy">
+				<p class="section__eyebrow">Preguntas frecuentes</p>
+				<h2 class="section__title">Resolvemos tus dudas</h2>
+				<p class="section__text">
+					Estas son las preguntas que más nos hacen sobre nuestro servicio técnico. Si no
+					encuentras la respuesta que buscas, escríbenos y te ayudamos.
+				</p>
+			</div>
+			<div class="faq-list">
+				<details class="faq-item" open>
+					<summary class="faq-item__question">
+						¿Qué tipo de equipos reparáis?
+					</summary>
+					<p class="faq-item__answer">
+						Trabajamos con aparatología estética de centros y clínicas, tanto equipos
+						multimarca como modelos habituales del sector: EMSculpt, IPL, SHR, láser de
+						diodo, radiofrecuencia, criolipólisis, cabezales de diatermia y otros
+						dispositivos. Si tienes dudas sobre un equipo concreto, consúltanos.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Ofrecéis mantenimiento preventivo?
+					</summary>
+					<p class="faq-item__answer">
+						Sí. Además de reparar averías, realizamos revisiones preventivas para mantener
+						los equipos en buen estado y reducir el riesgo de incidencias. Podemos adaptar la
+						revisión a las necesidades de tu centro y de cada equipo.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Cómo es el proceso de reparación?
+					</summary>
+					<p class="faq-item__answer">
+						Nos cuentas qué equipo tienes y qué avería has detectado. Evaluamos su estado y
+						te proponemos la solución adecuada; antes de intervenir te confirmamos el
+						presupuesto. Después realizamos el mantenimiento o la reparación y comprobamos
+						que el equipo funciona correctamente.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Suministráis los recambios necesarios?
+					</summary>
+					<p class="faq-item__answer">
+						Cuando es necesario sustituir una pieza, buscamos el recambio adecuado para tu
+						equipo y te explicamos la solución antes de intervenir, para que sepas en todo
+						momento qué necesita tu dispositivo.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Cómo se calcula el precio del servicio?
+					</summary>
+					<p class="faq-item__answer">
+						Trabajamos con una tarifa horaria de 40 € + IVA para diagnóstico y
+						mantenimiento. Te confirmaremos el importe antes de intervenir, y cualquier
+						recambio, desplazamiento o reparación específica se presupuestará aparte.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Cómo puedo solicitar una revisión o reparación?
+					</summary>
+					<p class="faq-item__answer">
+						Puedes contactarnos a través del formulario de contacto o por WhatsApp.
+						Indícanos el equipo, la incidencia y la ubicación de tu centro, y te
+						responderemos con los siguientes pasos.
+					</p>
+				</details>
 			</div>
 		</div>
 	</section>
@@ -439,10 +507,173 @@ import '../components/ServicesList.css';
 		}
 	}
 
-	.home-services__actions {
+	.about-copy {
+		display: grid;
+		gap: 1rem;
+		min-width: 0;
+	}
+
+	.pricing {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pricing__price-card,
+	.pricing__conditions-card {
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
+	}
+
+	.pricing__price-card {
+		justify-items: start;
+		background:
+			linear-gradient(
+				145deg,
+				color-mix(in srgb, var(--color-primary-soft) 75%, transparent),
+				transparent 65%
+			),
+			var(--color-surface);
+	}
+
+	.pricing__label {
+		--eyebrow-size: 0.76rem;
+	}
+
+	.pricing__amount {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
-		margin-top: clamp(1.5rem, 4cqi, 2.5rem);
+		align-items: baseline;
+		gap: 0.35rem 0.75rem;
+	}
+
+	.pricing__number {
+		font-size: clamp(2.4rem, 5vw, 3.2rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--color-accent);
+	}
+
+	.pricing__unit {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.pricing__note {
+		font-size: 0.94rem;
+		color: var(--color-muted);
+	}
+
+	.pricing__conditions-card h3 {
+		font-size: 1.25rem;
+	}
+
+	.pricing__conditions-intro {
+		font-size: 0.94rem;
+		color: var(--color-muted);
+	}
+
+	.pricing__conditions {
+		display: grid;
+		gap: 0.55rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--color-border);
+		font-size: 0.9rem;
+		color: var(--color-text);
+	}
+
+	.pricing__conditions li {
+		position: relative;
+		padding-left: 1.15rem;
+	}
+
+	.pricing__conditions li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.5em;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: var(--color-primary);
+	}
+
+	.faq-list {
+		display: grid;
+		gap: 0.85rem;
+		min-width: 0;
+	}
+
+	.faq-item {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-soft);
+		overflow: hidden;
+		transition:
+			border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+			box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item[open] {
+		border-color: var(--color-primary-soft-strong);
+	}
+
+	.faq-item__question {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.1rem 1.25rem;
+		font-weight: 700;
+		color: var(--color-text);
+		cursor: pointer;
+		list-style: none;
+		transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item__question::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-item__question::after {
+		content: '+';
+		display: inline-grid;
+		place-items: center;
+		flex: 0 0 auto;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--color-primary-soft);
+		color: var(--color-primary-dark);
+		font-size: 1.15rem;
+		line-height: 1;
+		transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item[open] .faq-item__question::after {
+		transform: rotate(45deg);
+	}
+
+	.faq-item__question:hover {
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.faq-item__answer {
+		padding: 0 1.25rem 1.25rem;
+		color: var(--color-muted);
+		font-size: 0.96rem;
+	}
+
+	@media (min-width: 56rem) {
+		.pricing {
+			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+			gap: 1.5rem;
+			align-items: stretch;
+		}
 	}
 </style>
