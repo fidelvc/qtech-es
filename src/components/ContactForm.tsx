@@ -6,6 +6,7 @@ interface FormData {
 	name: string;
 	center: string;
 	motivo: string;
+	technology: string;
 	message: string;
 }
 
@@ -13,6 +14,7 @@ const initialForm: FormData = {
 	name: '',
 	center: '',
 	motivo: '',
+	technology: '',
 	message: '',
 };
 
@@ -63,7 +65,12 @@ export default function ContactForm() {
 			? `Hola, soy ${form.name.trim()} de ${form.center.trim()}.`
 			: `Hola, soy ${form.name.trim()}.`;
 		const motivoLine = form.motivo.trim() ? `Motivo: ${form.motivo.trim()}.` : '';
-		const message = [nameLine, motivoLine, form.message.trim()].filter(Boolean).join('\n\n');
+		const technologyLine = form.technology.trim()
+			? `Tecnología relacionada: ${form.technology.trim()}.`
+			: '';
+		const message = [nameLine, motivoLine, technologyLine, form.message.trim()]
+			.filter(Boolean)
+			.join('\n\n');
 
 		const url = buildWhatsAppUrl(message);
 		setPreparedUrl(url);
@@ -153,6 +160,26 @@ export default function ContactForm() {
 					<option value="Consulta sobre productos y servicios">
 						Consulta sobre productos y servicios
 					</option>
+				</select>
+			</label>
+
+			<label className="form-field">
+				<span>Tecnología relacionada</span>
+				<select
+					className="form-control"
+					name="technology"
+					value={form.technology}
+					onChange={(event) => updateField('technology', event.target.value)}
+				>
+					<option value="">Selecciona una tecnología</option>
+					<option value="IPL">IPL</option>
+					<option value="Láser de diodo">Láser de diodo</option>
+					<option value="Q-Switched Nd:YAG">Q-Switched Nd:YAG</option>
+					<option value="Cryo">Cryo</option>
+					<option value="RF">RF</option>
+					<option value="Diatermia">Diatermia</option>
+					<option value="Emsculpt">Emsculpt</option>
+					<option value="Otros">Otros</option>
 				</select>
 			</label>
 
