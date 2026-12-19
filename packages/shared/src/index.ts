@@ -100,6 +100,8 @@ export const solutionSchema = z.object({
 	slug: z.string().min(1),
 	title: z.string().min(1),
 	description: z.string().min(1),
+	imageUrl: z.string().nullable(),
+	imageAlt: z.string(),
 	publishedAt: z.string(),
 	deviceType: deviceTypeSchema.nullable(),
 });

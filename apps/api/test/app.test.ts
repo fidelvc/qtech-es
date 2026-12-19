@@ -43,6 +43,8 @@ const sampleSolution: Solution = {
 	slug: 'solucion-ipl-sin-disparo',
 	title: 'IPL sin disparo: solución de lámpara',
 	description: 'Diagnóstico y sustitución de lámpara en equipo IPL.',
+	imageUrl: '/images/solutions/solucion-ipl-sin-disparo.svg',
+	imageAlt: 'Solución IPL sin disparo',
 	publishedAt: '2026-12-16T09:30:00.000Z',
 	deviceType: sampleDeviceType,
 };

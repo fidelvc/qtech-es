@@ -474,11 +474,21 @@ set title = excluded.title,
 	sort_order = excluded.sort_order,
 	updated_at = now();
 
-insert into public.solutions (slug, title, description, device_type_id, published_at)
+insert into public.solutions (
+	slug,
+	title,
+	description,
+	image_url,
+	image_alt,
+	device_type_id,
+	published_at
+)
 select
 	v.slug,
 	v.title,
 	v.description,
+	v.image_url,
+	v.image_alt,
 	dt.id,
 	v.published_at::timestamptz
 from (
@@ -487,6 +497,8 @@ from (
 			'solucion-ipl-potencia-irregular',
 			'IPL con potencia irregular: ajuste de disparo y lámpara',
 			'Equipo IPL que disparaba de forma intermitente. Se revisó la fuente, se sustituyó la lámpara y se calibró la potencia de salida.',
+			'/images/solutions/solucion-ipl-potencia-irregular.svg',
+			'Reparación de equipo IPL con potencia irregular',
 			'ipl',
 			'2026-12-16T09:30:00Z'
 		),
@@ -494,6 +506,8 @@ from (
 			'solucion-emsculpt-manipulo-sin-respuesta',
 			'Manípulo EMSculpt sin respuesta: conexión y control',
 			'Reparación de un manípulo EMSculpt que no respondía al tratamiento, con revisión de conectores, sensor y placa de control.',
+			'/images/solutions/solucion-emsculpt-manipulo-sin-respuesta.svg',
+			'Reparación de manípulo EMSculpt sin respuesta',
 			'emsculpt',
 			'2026-12-10T11:00:00Z'
 		),
@@ -501,6 +515,8 @@ from (
 			'solucion-laser-diodo-sobrecalentamiento',
 			'Láser de diodo con sobrecalentamiento: refrigeración',
 			'Limpieza del circuito de refrigeración, revisión de bomba y sensores y pruebas de temperatura tras la intervención.',
+			'/images/solutions/solucion-laser-diodo-sobrecalentamiento.svg',
+			'Reparación de láser de diodo con sobrecalentamiento',
 			'laser-diodo',
 			'2026-12-02T16:15:00Z'
 		),
@@ -508,6 +524,8 @@ from (
 			'solucion-cryo-perdida-vacio',
 			'Cryo con pérdida de vacío: junta y estanqueidad',
 			'Sustitución de la junta del manípulo, prueba de estanqueidad del circuito y verificación de las temperaturas de trabajo.',
+			'/images/solutions/solucion-cryo-perdida-vacio.svg',
+			'Reparación de equipo Cryo con pérdida de vacío',
 			'cryo',
 			'2026-11-24T10:00:00Z'
 		),
@@ -515,14 +533,18 @@ from (
 			'solucion-picosecond-energia-irregular',
 			'Picosecond con energía irregular: alineación óptica',
 			'Alineación de espejos, calibración de energía y pruebas de estabilidad del pulso en un equipo Picosecond.',
+			'/images/solutions/solucion-picosecond-energia-irregular.svg',
+			'Reparación de equipo Picosecond con energía irregular',
 			'picosecond',
 			'2026-11-15T12:45:00Z'
 		)
-) as v(slug, title, description, device_type_slug, published_at)
+) as v(slug, title, description, image_url, image_alt, device_type_slug, published_at)
 join public.device_types dt on dt.slug = v.device_type_slug
 on conflict (slug) do update
 set title = excluded.title,
 	description = excluded.description,
+	image_url = excluded.image_url,
+	image_alt = excluded.image_alt,
 	device_type_id = excluded.device_type_id,
 	published_at = excluded.published_at,
 	updated_at = now();

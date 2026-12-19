@@ -620,6 +620,8 @@ const solutionsSeed = [
 		title: 'IPL con potencia irregular: ajuste de disparo y lámpara',
 		description:
 			'Equipo IPL que disparaba de forma intermitente. Se revisó la fuente, se sustituyó la lámpara y se calibró la potencia de salida.',
+		imageUrl: '/images/solutions/solucion-ipl-potencia-irregular.svg',
+		imageAlt: 'Reparación de equipo IPL con potencia irregular',
 		deviceTypeSlug: 'ipl',
 		publishedAt: '2026-12-16T09:30:00.000Z',
 	},
@@ -628,6 +630,8 @@ const solutionsSeed = [
 		title: 'Manípulo EMSculpt sin respuesta: conexión y control',
 		description:
 			'Reparación de un manípulo EMSculpt que no respondía al tratamiento, con revisión de conectores, sensor y placa de control.',
+		imageUrl: '/images/solutions/solucion-emsculpt-manipulo-sin-respuesta.svg',
+		imageAlt: 'Reparación de manípulo EMSculpt sin respuesta',
 		deviceTypeSlug: 'emsculpt',
 		publishedAt: '2026-12-10T11:00:00.000Z',
 	},
@@ -636,6 +640,8 @@ const solutionsSeed = [
 		title: 'Láser de diodo con sobrecalentamiento: refrigeración',
 		description:
 			'Limpieza del circuito de refrigeración, revisión de bomba y sensores y pruebas de temperatura tras la intervención.',
+		imageUrl: '/images/solutions/solucion-laser-diodo-sobrecalentamiento.svg',
+		imageAlt: 'Reparación de láser de diodo con sobrecalentamiento',
 		deviceTypeSlug: 'laser-diodo',
 		publishedAt: '2026-12-02T16:15:00.000Z',
 	},
@@ -644,6 +650,8 @@ const solutionsSeed = [
 		title: 'Cryo con pérdida de vacío: junta y estanqueidad',
 		description:
 			'Sustitución de la junta del manípulo, prueba de estanqueidad del circuito y verificación de las temperaturas de trabajo.',
+		imageUrl: '/images/solutions/solucion-cryo-perdida-vacio.svg',
+		imageAlt: 'Reparación de equipo Cryo con pérdida de vacío',
 		deviceTypeSlug: 'cryo',
 		publishedAt: '2026-11-24T10:00:00.000Z',
 	},
@@ -652,6 +660,8 @@ const solutionsSeed = [
 		title: 'Picosecond con energía irregular: alineación óptica',
 		description:
 			'Alineación de espejos, calibración de energía y pruebas de estabilidad del pulso en un equipo Picosecond.',
+		imageUrl: '/images/solutions/solucion-picosecond-energia-irregular.svg',
+		imageAlt: 'Reparación de equipo Picosecond con energía irregular',
 		deviceTypeSlug: 'picosecond',
 		publishedAt: '2026-11-15T12:45:00.000Z',
 	},
@@ -782,6 +792,8 @@ async function main() {
 						slug: solution.slug,
 						title: solution.title,
 						description: solution.description,
+						imageUrl: solution.imageUrl,
+						imageAlt: solution.imageAlt,
 						deviceTypeId,
 						publishedAt,
 					})
@@ -790,6 +802,8 @@ async function main() {
 						set: {
 							title: solution.title,
 							description: solution.description,
+							imageUrl: solution.imageUrl,
+							imageAlt: solution.imageAlt,
 							deviceTypeId,
 							publishedAt,
 							updatedAt: new Date(),

@@ -12,22 +12,14 @@ interface ApiSolution {
 	slug: string;
 	title: string;
 	description: string;
+	imageUrl: string | null;
+	imageAlt: string;
 	publishedAt: string;
 	deviceType: ApiDeviceType | null;
 }
 
 interface SolutionsResponse {
 	data: ApiSolution[];
-}
-
-function formatDate(value: string) {
-	const date = new Date(value);
-	if (Number.isNaN(date.getTime())) return '';
-	return date.toLocaleDateString('es-ES', {
-		day: 'numeric',
-		month: 'short',
-		year: 'numeric',
-	});
 }
 
 export default function RecentSolutions() {
@@ -88,24 +80,25 @@ export default function RecentSolutions() {
 
 			{!loading && !error && solutions.length > 0 && (
 				<ul className="recent-solutions__list">
-					{solutions.map((solution) => {
-						const date = formatDate(solution.publishedAt);
-
-						return (
-							<li key={solution.id} className="recent-solutions__item">
-								<div className="recent-solutions__meta">
-									{solution.deviceType && (
-										<span className="recent-solutions__device">
-											{solution.deviceType.name}
-										</span>
-									)}
-									{date && <time dateTime={solution.publishedAt}>{date}</time>}
-								</div>
+					{solutions.map((solution) => (
+						<li key={solution.id} className="recent-solutions__item">
+							<div className="recent-solutions__media">
+								{solution.imageUrl ? (
+									<img
+										src={solution.imageUrl}
+										alt={solution.imageAlt || solution.title}
+										loading="lazy"
+									/>
+								) : (
+									<span className="recent-solutions__placeholder">Sin imagen</span>
+								)}
+							</div>
+							<div className="recent-solutions__body">
 								<h3>{solution.title}</h3>
 								<p>{solution.description}</p>
-							</li>
-						);
-					})}
+							</div>
+						</li>
+					))}
 				</ul>
 			)}
 		</aside>

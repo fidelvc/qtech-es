@@ -115,6 +115,8 @@ function mapSolution(solution: SolutionRow, deviceType: DeviceTypeRow | null): S
 		slug: solution.slug,
 		title: solution.title,
 		description: solution.description,
+		imageUrl: solution.imageUrl,
+		imageAlt: solution.imageAlt,
 		publishedAt: solution.publishedAt.toISOString(),
 		deviceType: deviceType ? mapDeviceType(deviceType) : null,
 	};

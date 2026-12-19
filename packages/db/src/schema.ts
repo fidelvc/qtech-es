@@ -96,6 +96,8 @@ export const solutions = pgTable(
 		slug: varchar('slug', { length: 160 }).notNull().unique(),
 		title: varchar('title', { length: 220 }).notNull(),
 		description: text('description').notNull(),
+		imageUrl: text('image_url'),
+		imageAlt: varchar('image_alt', { length: 255 }).notNull().default(''),
 		deviceTypeId: integer('device_type_id').references(() => deviceTypes.id, {
 			onDelete: 'set null',
 		}),
