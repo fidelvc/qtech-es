@@ -5,14 +5,14 @@ import './ContactForm.css';
 interface FormData {
 	name: string;
 	center: string;
-	equipment: string;
+	motivo: string;
 	message: string;
 }
 
 const initialForm: FormData = {
 	name: '',
 	center: '',
-	equipment: '',
+	motivo: '',
 	message: '',
 };
 
@@ -62,10 +62,8 @@ export default function ContactForm() {
 		const nameLine = form.center.trim()
 			? `Hola, soy ${form.name.trim()} de ${form.center.trim()}.`
 			: `Hola, soy ${form.name.trim()}.`;
-		const equipmentLine = form.equipment.trim()
-			? `Equipo o servicio de interés: ${form.equipment.trim()}.`
-			: '';
-		const message = [nameLine, equipmentLine, form.message.trim()].filter(Boolean).join('\n\n');
+		const motivoLine = form.motivo.trim() ? `Motivo: ${form.motivo.trim()}.` : '';
+		const message = [nameLine, motivoLine, form.message.trim()].filter(Boolean).join('\n\n');
 
 		const url = buildWhatsAppUrl(message);
 		setPreparedUrl(url);
@@ -143,15 +141,19 @@ export default function ContactForm() {
 			</div>
 
 			<label className="form-field">
-				<span>Equipo o servicio de interés</span>
-				<input
+				<span>Motivo</span>
+				<select
 					className="form-control"
-					type="text"
-					name="equipment"
-					value={form.equipment}
-					onChange={(event) => updateField('equipment', event.target.value)}
-					placeholder="Ej. IPL, manípulo EMSculpt, mantenimiento..."
-				/>
+					name="motivo"
+					value={form.motivo}
+					onChange={(event) => updateField('motivo', event.target.value)}
+				>
+					<option value="">Selecciona un motivo</option>
+					<option value="Incidencia">Incidencia</option>
+					<option value="Consulta sobre productos y servicios">
+						Consulta sobre productos y servicios
+					</option>
+				</select>
 			</label>
 
 			<label className="form-field">
