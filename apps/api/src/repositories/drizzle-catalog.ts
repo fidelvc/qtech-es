@@ -2,6 +2,7 @@ import {
 	and,
 	asc,
 	count,
+	desc,
 	eq,
 	ilike,
 	inArray,
@@ -11,21 +12,29 @@ import {
 } from 'drizzle-orm';
 import {
 	categories,
+	deviceTypes,
 	productImages,
 	products,
 	services,
+	solutions,
 	type CategoryRow,
 	type Database,
+	type DeviceTypeRow,
 	type ProductImageRow,
 	type ProductRow,
 	type ServiceRow,
+	type SolutionRow,
 } from '@qtech/db';
 import type {
+	DeviceType,
 	Product,
 	ProductAvailability,
 	ProductListQuery,
 	Service,
 	ServiceListQuery,
+	ServiceType,
+	Solution,
+	SolutionListQuery,
 } from '@qtech/shared';
 import type { CatalogRepository, ProductListResult } from './catalog.js';
 
@@ -70,15 +79,44 @@ function mapProduct(
 	};
 }
 
-function mapService(service: ServiceRow): Service {
+const serviceTypes: ReadonlySet<string> = new Set(['revision', 'mantenimiento', 'solucion']);
+
+function mapServiceType(value: string): ServiceType {
+	return serviceTypes.has(value) ? (value as ServiceType) : 'revision';
+}
+
+function mapDeviceType(deviceType: DeviceTypeRow): DeviceType {
+	return {
+		id: deviceType.id,
+		slug: deviceType.slug,
+		name: deviceType.name,
+		description: deviceType.description,
+		sortOrder: deviceType.sortOrder,
+	};
+}
+
+function mapService(service: ServiceRow, deviceType: DeviceTypeRow | null): Service {
 	return {
 		id: service.id,
 		slug: service.slug,
 		title: service.title,
 		description: service.description,
 		highlights: Array.isArray(service.highlights) ? service.highlights : [],
+		serviceType: mapServiceType(service.serviceType),
+		deviceType: deviceType ? mapDeviceType(deviceType) : null,
 		featured: service.featured,
 		sortOrder: service.sortOrder,
+	};
+}
+
+function mapSolution(solution: SolutionRow, deviceType: DeviceTypeRow | null): Solution {
+	return {
+		id: solution.id,
+		slug: solution.slug,
+		title: solution.title,
+		description: solution.description,
+		publishedAt: solution.publishedAt.toISOString(),
+		deviceType: deviceType ? mapDeviceType(deviceType) : null,
 	};
 }
 
@@ -186,11 +224,24 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 		return mapProduct(row.product, row.category, images);
 	}
 
+	async listDeviceTypes(): Promise<DeviceType[]> {
+		const rows = await this.db
+			.select()
+			.from(deviceTypes)
+			.orderBy(asc(deviceTypes.sortOrder), asc(deviceTypes.name));
+
+		return rows.map(mapDeviceType);
+	}
+
 	async listServices(query: ServiceListQuery): Promise<Service[]> {
 		const filters: SQL[] = [];
 
 		if (query.featured) {
 			filters.push(eq(services.featured, query.featured === 'true'));
+		}
+
+		if (query.deviceType) {
+			filters.push(eq(deviceTypes.slug, query.deviceType));
 		}
 
 		if (query.search) {
@@ -206,22 +257,35 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 
 		const where = filters.length > 0 ? and(...filters) : undefined;
 		const rows = await this.db
-			.select()
+			.select({ service: services, deviceType: deviceTypes })
 			.from(services)
+			.leftJoin(deviceTypes, eq(services.deviceTypeId, deviceTypes.id))
 			.where(where)
 			.orderBy(asc(services.sortOrder), asc(services.title));
 
-		return rows.map(mapService);
+		return rows.map((row) => mapService(row.service, row.deviceType));
 	}
 
 	async getServiceBySlug(slug: string): Promise<Service | null> {
 		const rows = await this.db
-			.select()
+			.select({ service: services, deviceType: deviceTypes })
 			.from(services)
+			.leftJoin(deviceTypes, eq(services.deviceTypeId, deviceTypes.id))
 			.where(eq(services.slug, slug))
 			.limit(1);
 
-		const service = rows[0];
-		return service ? mapService(service) : null;
+		const row = rows[0];
+		return row ? mapService(row.service, row.deviceType) : null;
+	}
+
+	async listSolutions(query: SolutionListQuery): Promise<Solution[]> {
+		const rows = await this.db
+			.select({ solution: solutions, deviceType: deviceTypes })
+			.from(solutions)
+			.leftJoin(deviceTypes, eq(solutions.deviceTypeId, deviceTypes.id))
+			.orderBy(desc(solutions.publishedAt), desc(solutions.id))
+			.limit(query.limit);
+
+		return rows.map((row) => mapSolution(row.solution, row.deviceType));
 	}
 }

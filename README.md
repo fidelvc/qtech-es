@@ -71,8 +71,10 @@ La web queda en http://localhost:4321.
 | GET | `/api/health` | Estado de la API y de la base de datos |
 | GET | `/api/products` | Listado paginado de productos (`search`, `category`, `featured`, `page`, `limit`) |
 | GET | `/api/products/{slug}` | Detalle de un producto |
-| GET | `/api/services` | Listado de servicios (`search`, `featured`) |
+| GET | `/api/device-types` | Tipos de equipo para agrupar los servicios |
+| GET | `/api/services` | Listado de servicios (`search`, `featured`, `deviceType`) |
 | GET | `/api/services/{slug}` | Detalle de un servicio |
+| GET | `/api/solutions` | Soluciones más recientes (`limit`) |
 
 La documentación interactiva y los esquemas de petición/respuesta están en Swagger UI (`/api/docs`).
 

@@ -3,6 +3,7 @@ import { createRoute, OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import {
+	deviceTypeListResponseSchema,
 	errorResponseSchema,
 	healthResponseSchema,
 	productListQuerySchema,
@@ -12,6 +13,9 @@ import {
 	serviceListQuerySchema,
 	serviceListResponseSchema,
 	serviceSchema,
+	solutionListQuerySchema,
+	solutionListResponseSchema,
+	solutionSchema,
 } from '@qtech/shared';
 import type { CatalogRepository } from './repositories/catalog.js';
 
@@ -27,6 +31,9 @@ const product = productSchema.openapi('Product');
 const productListResponse = productListResponseSchema.openapi('ProductListResponse');
 const service = serviceSchema.openapi('Service');
 const serviceListResponse = serviceListResponseSchema.openapi('ServiceListResponse');
+const deviceTypeListResponse = deviceTypeListResponseSchema.openapi('DeviceTypeListResponse');
+const solution = solutionSchema.openapi('Solution');
+const solutionListResponse = solutionListResponseSchema.openapi('SolutionListResponse');
 
 export function createApp({
 	catalog,
@@ -186,12 +193,32 @@ export function createApp({
 		return c.json(found, 200);
 	});
 
+	const listDeviceTypesRoute = createRoute({
+		method: 'get',
+		path: '/api/device-types',
+		tags: ['Servicios'],
+		summary: 'Lista los tipos de equipo',
+		description: 'Devuelve los tipos de aparato para agrupar los servicios por máquina.',
+		responses: {
+			200: {
+				description: 'Listado de tipos de equipo',
+				content: { 'application/json': { schema: deviceTypeListResponse } },
+			},
+		},
+	});
+
+	app.openapi(listDeviceTypesRoute, async (c) => {
+		const data = await catalog.listDeviceTypes();
+		return c.json({ data }, 200);
+	});
+
 	const listServicesRoute = createRoute({
 		method: 'get',
 		path: '/api/services',
 		tags: ['Servicios'],
 		summary: 'Lista los servicios',
-		description: 'Devuelve los servicios de Qtech con búsqueda y filtro por destacados.',
+		description:
+			'Devuelve los servicios de Qtech con búsqueda y filtros por destacados y tipo de equipo.',
 		request: {
 			query: serviceListQuerySchema,
 		},
@@ -253,6 +280,33 @@ export function createApp({
 		return c.json(found, 200);
 	});
 
+	const listSolutionsRoute = createRoute({
+		method: 'get',
+		path: '/api/solutions',
+		tags: ['Soluciones'],
+		summary: 'Lista las soluciones más recientes',
+		description: 'Devuelve las soluciones técnicas más recientes, ordenadas por fecha de publicación.',
+		request: {
+			query: solutionListQuerySchema,
+		},
+		responses: {
+			200: {
+				description: 'Listado de soluciones recientes',
+				content: { 'application/json': { schema: solutionListResponse } },
+			},
+			400: {
+				description: 'Parámetros de consulta no válidos',
+				content: { 'application/json': { schema: errorResponse } },
+			},
+		},
+	});
+
+	app.openapi(listSolutionsRoute, async (c) => {
+		const query = c.req.valid('query');
+		const data = await catalog.listSolutions(query);
+		return c.json({ data }, 200);
+	});
+
 	app.doc('/api/openapi.json', {
 		openapi: '3.0.0',
 		info: {
@@ -264,7 +318,8 @@ export function createApp({
 		tags: [
 			{ name: 'Sistema', description: 'Estado y salud del servicio.' },
 			{ name: 'Productos', description: 'Catálogo de productos y recambios.' },
-			{ name: 'Servicios', description: 'Servicios técnicos de Qtech.' },
+			{ name: 'Servicios', description: 'Servicios técnicos de Qtech por tipo de equipo.' },
+			{ name: 'Soluciones', description: 'Soluciones técnicas recientes para equipos de estética.' },
 		],
 	});
 

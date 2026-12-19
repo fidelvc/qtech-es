@@ -59,17 +59,55 @@ export const productImages = pgTable(
 	(table) => [index('product_images_product_id_idx').on(table.productId)],
 );
 
-export const services = pgTable('services', {
+export const deviceTypes = pgTable('device_types', {
 	id: serial('id').primaryKey(),
-	slug: varchar('slug', { length: 160 }).notNull().unique(),
-	title: varchar('title', { length: 200 }).notNull(),
-	description: text('description').notNull(),
-	highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
-	featured: boolean('featured').notNull().default(false),
+	slug: varchar('slug', { length: 120 }).notNull().unique(),
+	name: varchar('name', { length: 160 }).notNull(),
+	description: text('description').notNull().default(''),
 	sortOrder: integer('sort_order').notNull().default(0),
 	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const services = pgTable(
+	'services',
+	{
+		id: serial('id').primaryKey(),
+		slug: varchar('slug', { length: 160 }).notNull().unique(),
+		title: varchar('title', { length: 200 }).notNull(),
+		description: text('description').notNull(),
+		highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
+		serviceType: varchar('service_type', { length: 40 }).notNull().default('revision'),
+		deviceTypeId: integer('device_type_id').references(() => deviceTypes.id, {
+			onDelete: 'set null',
+		}),
+		featured: boolean('featured').notNull().default(false),
+		sortOrder: integer('sort_order').notNull().default(0),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+	},
+	(table) => [index('services_device_type_id_idx').on(table.deviceTypeId)],
+);
+
+export const solutions = pgTable(
+	'solutions',
+	{
+		id: serial('id').primaryKey(),
+		slug: varchar('slug', { length: 160 }).notNull().unique(),
+		title: varchar('title', { length: 220 }).notNull(),
+		description: text('description').notNull(),
+		deviceTypeId: integer('device_type_id').references(() => deviceTypes.id, {
+			onDelete: 'set null',
+		}),
+		publishedAt: timestamp('published_at', { withTimezone: true }).notNull().defaultNow(),
+		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+		updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+	},
+	(table) => [
+		index('solutions_device_type_id_idx').on(table.deviceTypeId),
+		index('solutions_published_at_idx').on(table.publishedAt),
+	],
+);
 
 export const inquiries = pgTable('inquiries', {
 	id: serial('id').primaryKey(),
@@ -85,5 +123,7 @@ export const inquiries = pgTable('inquiries', {
 export type CategoryRow = typeof categories.$inferSelect;
 export type ProductRow = typeof products.$inferSelect;
 export type ProductImageRow = typeof productImages.$inferSelect;
+export type DeviceTypeRow = typeof deviceTypes.$inferSelect;
 export type ServiceRow = typeof services.$inferSelect;
+export type SolutionRow = typeof solutions.$inferSelect;
 export type InquiryRow = typeof inquiries.$inferSelect;

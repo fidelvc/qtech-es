@@ -59,12 +59,24 @@ export const productParamsSchema = z.object({
 	slug: z.string().trim().min(1).max(160),
 });
 
+export const serviceTypeSchema = z.enum(['revision', 'mantenimiento', 'solucion']);
+
+export const deviceTypeSchema = z.object({
+	id: z.number().int().positive(),
+	slug: z.string().min(1),
+	name: z.string().min(1),
+	description: z.string(),
+	sortOrder: z.number().int(),
+});
+
 export const serviceSchema = z.object({
 	id: z.number().int().positive(),
 	slug: z.string().min(1),
 	title: z.string().min(1),
 	description: z.string().min(1),
 	highlights: z.array(z.string()),
+	serviceType: serviceTypeSchema,
+	deviceType: deviceTypeSchema.nullable(),
 	featured: z.boolean(),
 	sortOrder: z.number().int(),
 });
@@ -72,10 +84,32 @@ export const serviceSchema = z.object({
 export const serviceListQuerySchema = z.object({
 	search: z.string().trim().min(1).max(120).optional(),
 	featured: z.enum(['true', 'false']).optional(),
+	deviceType: z.string().trim().min(1).max(120).optional(),
 });
 
 export const serviceListResponseSchema = z.object({
 	data: z.array(serviceSchema),
+});
+
+export const deviceTypeListResponseSchema = z.object({
+	data: z.array(deviceTypeSchema),
+});
+
+export const solutionSchema = z.object({
+	id: z.number().int().positive(),
+	slug: z.string().min(1),
+	title: z.string().min(1),
+	description: z.string().min(1),
+	publishedAt: z.string(),
+	deviceType: deviceTypeSchema.nullable(),
+});
+
+export const solutionListQuerySchema = z.object({
+	limit: z.coerce.number().int().min(1).max(20).default(3),
+});
+
+export const solutionListResponseSchema = z.object({
+	data: z.array(solutionSchema),
 });
 
 export const errorResponseSchema = z.object({
@@ -107,8 +141,14 @@ export type ProductListQuery = z.infer<typeof productListQuerySchema>;
 export type PaginationMeta = z.infer<typeof paginationMetaSchema>;
 export type ProductListResponse = z.infer<typeof productListResponseSchema>;
 export type ProductParams = z.infer<typeof productParamsSchema>;
+export type ServiceType = z.infer<typeof serviceTypeSchema>;
+export type DeviceType = z.infer<typeof deviceTypeSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type ServiceListQuery = z.infer<typeof serviceListQuerySchema>;
 export type ServiceListResponse = z.infer<typeof serviceListResponseSchema>;
+export type DeviceTypeListResponse = z.infer<typeof deviceTypeListResponseSchema>;
+export type Solution = z.infer<typeof solutionSchema>;
+export type SolutionListQuery = z.infer<typeof solutionListQuerySchema>;
+export type SolutionListResponse = z.infer<typeof solutionListResponseSchema>;
 export type ErrorResponse = z.infer<typeof errorResponseSchema>;
 export type HealthResponse = z.infer<typeof healthResponseSchema>;

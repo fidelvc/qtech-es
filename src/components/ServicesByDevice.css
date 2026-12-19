@@ -1,0 +1,243 @@
+.device-services {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.device-services__tabs {
+	display: flex;
+	gap: 0.5rem;
+	overflow-x: auto;
+	padding-bottom: 0.25rem;
+	scrollbar-width: thin;
+	-webkit-overflow-scrolling: touch;
+}
+
+.device-services__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 0 0 auto;
+	min-height: 2.6rem;
+	padding: 0.55rem 0.95rem;
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	background: var(--color-surface);
+	color: var(--color-muted);
+	font-size: 0.9rem;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		color 0.12s ease,
+		border-color 0.12s ease,
+		background-color 0.12s ease,
+		box-shadow 0.12s ease;
+}
+
+.device-services__tab:hover {
+	border-color: var(--color-primary-soft-strong);
+	background: var(--color-primary-soft);
+	color: var(--color-primary-dark);
+}
+
+.device-services__tab.is-active,
+.device-services__tab.is-active:hover {
+	border-color: var(--color-primary);
+	background: var(--color-primary);
+	color: #ffffff;
+	box-shadow: var(--shadow-soft);
+}
+
+.device-services__tab-count {
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.35rem;
+	height: 1.35rem;
+	padding-inline: 0.3rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, currentColor 14%, transparent);
+	font-size: 0.72rem;
+	font-weight: 700;
+}
+
+.device-services__tab.is-active .device-services__tab-count {
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.device-services__panel {
+	display: grid;
+	gap: 1.25rem;
+	padding: clamp(1.15rem, 3cqi, 1.5rem);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+}
+
+.device-services__panel-header {
+	display: grid;
+	gap: 0.3rem;
+}
+
+.device-services__panel-header h3 {
+	font-size: clamp(1.35rem, 2.5cqi + 0.6rem, 1.7rem);
+}
+
+.device-services__panel-header p {
+	max-width: 70ch;
+	color: var(--color-muted);
+	font-size: 0.98rem;
+}
+
+.device-services__grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.device-services__card {
+	display: grid;
+	gap: 0.65rem;
+	align-content: start;
+	height: 100%;
+	padding: 1.4rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--md-sys-color-surface-container-lowest);
+	box-shadow: var(--shadow-soft);
+	transition:
+		transform 0.18s ease,
+		box-shadow 0.18s ease,
+		border-color 0.18s ease;
+}
+
+.device-services__card:hover {
+	transform: translateY(-3px);
+	border-color: var(--color-primary-soft-strong);
+	box-shadow: var(--shadow);
+}
+
+.device-services__badge {
+	justify-self: start;
+	padding: 0.28rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	background: var(--color-primary-soft);
+	color: var(--color-primary-dark);
+}
+
+.device-services__badge--mantenimiento {
+	background: color-mix(in srgb, #0f766e 12%, transparent);
+	color: #0f766e;
+}
+
+.device-services__badge--solucion {
+	background: var(--color-primary);
+	color: #ffffff;
+}
+
+.device-services__card h4 {
+	margin: 0;
+	font-size: 1.08rem;
+	line-height: 1.25;
+	color: var(--color-accent);
+	text-wrap: balance;
+}
+
+.device-services__description {
+	color: var(--color-muted);
+	font-size: 0.94rem;
+	text-wrap: pretty;
+}
+
+.device-services__highlights {
+	display: grid;
+	gap: 0.4rem;
+	margin-top: 0.15rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--color-border);
+	font-size: 0.86rem;
+	color: var(--color-text);
+}
+
+.device-services__highlights li {
+	position: relative;
+	padding-left: 1.15rem;
+}
+
+.device-services__highlights li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.48em;
+	width: 0.55rem;
+	height: 0.55rem;
+	background: var(--color-primary);
+	clip-path: polygon(
+		50% 0%,
+		60.7% 24.1%,
+		85.4% 14.6%,
+		75.9% 39.3%,
+		100% 50%,
+		75.9% 60.7%,
+		85.4% 85.4%,
+		60.7% 75.9%,
+		50% 100%,
+		39.3% 75.9%,
+		14.6% 85.4%,
+		24.1% 60.7%,
+		0% 50%,
+		24.1% 39.3%,
+		14.6% 14.6%,
+		39.3% 24.1%
+	);
+}
+
+.device-services__empty,
+.device-services__status {
+	padding: 1.5rem;
+	border: 1px dashed var(--color-border);
+	border-radius: var(--radius);
+	color: var(--color-muted);
+	text-align: center;
+}
+
+.device-services__status--error {
+	display: grid;
+	gap: 0.85rem;
+	justify-items: center;
+	border-color: #fecaca;
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+.device-services__retry {
+	padding: 0.6rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--color-primary);
+	color: #ffffff;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.12s ease;
+}
+
+.device-services__retry:hover {
+	background: var(--color-primary-strong);
+}
+
+@media (min-width: 768px) {
+	.device-services__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+}
+
+@media (min-width: 1100px) {
+	.device-services__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+}

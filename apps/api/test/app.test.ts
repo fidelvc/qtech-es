@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Product, Service } from '@qtech/shared';
+import type { DeviceType, Product, Service, Solution } from '@qtech/shared';
 import { createApp } from '../src/app.js';
 import type { CatalogRepository } from '../src/repositories/catalog.js';
 
@@ -18,14 +18,33 @@ const sampleProduct: Product = {
 	images: [],
 };
 
+const sampleDeviceType: DeviceType = {
+	id: 1,
+	slug: 'ipl',
+	name: 'IPL',
+	description: 'Equipos de luz pulsada intensa.',
+	sortOrder: 1,
+};
+
 const sampleService: Service = {
 	id: 1,
 	slug: 'mantenimiento-preventivo',
 	title: 'Mantenimiento preventivo',
 	description: 'Revisiones periódicas para alargar la vida útil de la aparatología.',
 	highlights: ['Revisiones programadas'],
+	serviceType: 'mantenimiento',
+	deviceType: sampleDeviceType,
 	featured: true,
 	sortOrder: 1,
+};
+
+const sampleSolution: Solution = {
+	id: 1,
+	slug: 'solucion-ipl-sin-disparo',
+	title: 'IPL sin disparo: solución de lámpara',
+	description: 'Diagnóstico y sustitución de lámpara en equipo IPL.',
+	publishedAt: '2026-12-16T09:30:00.000Z',
+	deviceType: sampleDeviceType,
 };
 
 function createFakeRepository(overrides: Partial<CatalogRepository> = {}): CatalogRepository {
@@ -55,9 +74,13 @@ function createFakeRepository(overrides: Partial<CatalogRepository> = {}): Catal
 			};
 		},
 		getProductBySlug: async (slug) => (slug === sampleProduct.slug ? sampleProduct : null),
+		listDeviceTypes: async () => [sampleDeviceType],
 		listServices: async (query) => {
 			let data = [sampleService];
 			if (query.featured && sampleService.featured !== (query.featured === 'true')) {
+				data = [];
+			}
+			if (query.deviceType && sampleService.deviceType?.slug !== query.deviceType) {
 				data = [];
 			}
 			if (query.search && !sampleService.title.toLowerCase().includes(query.search.toLowerCase())) {
@@ -66,6 +89,7 @@ function createFakeRepository(overrides: Partial<CatalogRepository> = {}): Catal
 			return data;
 		},
 		getServiceBySlug: async (slug) => (slug === sampleService.slug ? sampleService : null),
+		listSolutions: async (query) => [sampleSolution].slice(0, query.limit),
 		...overrides,
 	};
 }
@@ -153,6 +177,12 @@ describe('Qtech API', () => {
 		const list = await app.request('/api/services?featured=true');
 		expect(list.status).toBe(200);
 		expect(await list.json()).toMatchObject({
+			data: [{ slug: 'mantenimiento-preventivo', serviceType: 'mantenimiento' }],
+		});
+
+		const byDevice = await app.request('/api/services?deviceType=ipl');
+		expect(byDevice.status).toBe(200);
+		expect(await byDevice.json()).toMatchObject({
 			data: [{ slug: 'mantenimiento-preventivo' }],
 		});
 
@@ -164,6 +194,22 @@ describe('Qtech API', () => {
 		expect(missing.status).toBe(404);
 		expect(await missing.json()).toMatchObject({
 			error: { code: 'SERVICE_NOT_FOUND' },
+		});
+	});
+
+	it('lista tipos de equipo y soluciones recientes', async () => {
+		const app = createApp({ catalog: createFakeRepository(), enableLogger: false });
+
+		const deviceTypes = await app.request('/api/device-types');
+		expect(deviceTypes.status).toBe(200);
+		expect(await deviceTypes.json()).toMatchObject({
+			data: [{ slug: 'ipl', name: 'IPL' }],
+		});
+
+		const solutions = await app.request('/api/solutions?limit=3');
+		expect(solutions.status).toBe(200);
+		expect(await solutions.json()).toMatchObject({
+			data: [{ slug: 'solucion-ipl-sin-disparo' }],
 		});
 	});
 
@@ -180,8 +226,10 @@ describe('Qtech API', () => {
 				'/api/health',
 				'/api/products',
 				'/api/products/{slug}',
+				'/api/device-types',
 				'/api/services',
 				'/api/services/{slug}',
+				'/api/solutions',
 			]),
 		);
 

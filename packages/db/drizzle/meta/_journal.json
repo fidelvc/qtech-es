@@ -15,6 +15,13 @@
       "when": 1797700215274,
       "tag": "0001_cloudy_wallop",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797702485442,
+      "tag": "0002_simple_gravity",
+      "breakpoints": true
     }
   ]
 }

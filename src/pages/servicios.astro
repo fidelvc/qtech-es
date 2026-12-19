@@ -1,27 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ServicesList from '../components/ServicesList';
-import { siteServices } from '../data/services';
+import RecentSolutions from '../components/RecentSolutions';
+import ServicesByDevice from '../components/ServicesByDevice';
 ---
 
 <Layout
 	title="Servicios | Qtech"
 	description="Mantenimiento preventivo, reparación y puesta a punto de aparatología estética para centros de estética."
 >
-	<header class="page-header">
-		<div class="container">
-			<p class="page-header__eyebrow">Servicios</p>
-			<h1 class="page-header__title">Mantenimiento técnico para tu centro de estética</h1>
-			<p class="page-header__text">
-				Servicio técnico especializado en el cuidado de equipos de aparatología estética. Trabajamos
-				para mantener tus equipos seguros, operativos y en buen estado.
-			</p>
+	<header class="page-header services-header">
+		<div class="container services-header__inner">
+			<div class="services-header__intro">
+				<p class="page-header__eyebrow">Servicios</p>
+				<h1 class="page-header__title">Mantenimiento técnico para tu centro de estética</h1>
+				<p class="page-header__text">
+					Servicio técnico especializado en el cuidado de equipos de aparatología estética.
+					Trabajamos para mantener tus equipos seguros, operativos y en buen estado.
+				</p>
+			</div>
+
+			<RecentSolutions client:load />
 		</div>
 	</header>
 
 	<section class="section">
 		<div class="container">
-			<ServicesList client:visible initialServices={siteServices} />
+			<div class="section__header">
+				<p class="section__eyebrow">Servicios por aparato</p>
+				<h2 class="section__title">Elige tu tipo de equipo</h2>
+				<p class="section__text">
+					Selecciona la máquina y consulta los servicios de revisión, mantenimiento y soluciones
+					específicas disponibles para ella.
+				</p>
+			</div>
+
+			<ServicesByDevice client:load />
 		</div>
 	</section>
 
@@ -70,6 +83,19 @@ import { siteServices } from '../data/services';
 </Layout>
 
 <style>
+	.page-header .services-header__inner {
+		display: grid;
+		gap: 2rem;
+		align-items: center;
+		justify-items: stretch;
+	}
+
+	.services-header__intro {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+	}
+
 	.steps {
 		display: grid;
 		gap: clamp(1rem, 2.5cqi, 2rem);
@@ -109,6 +135,13 @@ import { siteServices } from '../data/services';
 		font-weight: 700;
 		color: var(--md-sys-color-on-primary-container);
 		background: var(--md-sys-color-primary-container);
+	}
+
+	@media (min-width: 64rem) {
+		.page-header .services-header__inner {
+			grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 0.9fr);
+			gap: 3rem;
+		}
 	}
 
 	@container page (min-width: 40rem) {
