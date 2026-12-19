@@ -82,7 +82,17 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 				</p>
 			</div>
 
-			<ContactForm client:visible />
+			<div class="card contact-form">
+				<div class="contact-form__intro">
+					<p class="eyebrow">Contacto por WhatsApp</p>
+					<h2>Prepara tu mensaje</h2>
+					<p>
+						Completa los datos y abriremos WhatsApp con el mensaje listo para enviar al{' '}
+						{WHATSAPP_DISPLAY}.
+					</p>
+				</div>
+				<ContactForm client:visible />
+			</div>
 		</div>
 	</section>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { buildWhatsAppUrl, WHATSAPP_DISPLAY } from '../config/contact';
+import { buildWhatsAppUrl } from '../config/contact';
 import './ContactForm.css';
 
 interface FormData {
@@ -88,7 +88,7 @@ export default function ContactForm() {
 
 	if (preparedUrl) {
 		return (
-			<div className="card contact-form contact-form__success" role="status">
+			<div className="contact-form__success" role="status">
 				<h2>Mensaje preparado</h2>
 				<p>
 					Se ha abierto WhatsApp con tu mensaje. Pulsa enviar en el chat para completar la
@@ -112,16 +112,7 @@ export default function ContactForm() {
 	}
 
 	return (
-		<form className="card contact-form" onSubmit={handleSubmit} noValidate>
-			<div className="contact-form__intro">
-				<p className="eyebrow">Contacto por WhatsApp</p>
-				<h2>Prepara tu mensaje</h2>
-				<p>
-					Completa los datos y abriremos WhatsApp con el mensaje listo para enviar al{' '}
-					{WHATSAPP_DISPLAY}.
-				</p>
-			</div>
-
+		<form className="contact-form__form" onSubmit={handleSubmit} noValidate>
 			<div className="contact-form__row">
 				<label className="form-field">
 					<span>Nombre y apellidos *</span>

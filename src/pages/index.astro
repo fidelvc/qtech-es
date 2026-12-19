@@ -1,25 +1,81 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import { siteServices } from '../data/services';
+import Logo from '../components/Logo.astro';
 import '../components/ServicesList.css';
-
-const featuredServices = siteServices.filter((service) => service.featured);
 ---
 
 <Layout
 	title="Qtech | Mantenimiento de equipos para centros de estética"
 	description="Servicio técnico especializado en el mantenimiento y reparación de aparatología estética para centros de estética."
 >
-	<Hero
-		eyebrow="Servicio técnico especializado"
-		title="Cuidamos la aparatología de tu centro de estética"
-		text="Mantenimiento preventivo, reparación y puesta a punto de equipos para centros de estética. Un servicio técnico cercano para que tu centro funcione sin interrupciones."
-		primaryHref="/contacto"
-		primaryLabel="Solicitar mantenimiento"
-		secondaryHref="/servicios"
-		secondaryLabel="Ver servicios"
-	/>
+	<section class="hero">
+		<div class="container hero__inner">
+			<div class="hero__content">
+				<p class="hero__eyebrow">Servicio técnico especializado</p>
+				<h1 class="hero__title">Cuidamos la aparatología de tu centro de estética</h1>
+				<p class="hero__text">
+					Mantenimiento preventivo, reparación y puesta a punto de equipos para centros de
+					estética. Un servicio técnico cercano para que tu centro funcione sin interrupciones.
+				</p>
+				<div class="hero__actions">
+					<a class="btn btn--primary" href="/contacto">
+						Solicitar mantenimiento
+						<span class="btn__arrow" aria-hidden="true">→</span>
+					</a>
+					<a class="btn btn--secondary" href="/servicios">Ver servicios</a>
+				</div>
+				<ul class="hero__highlights">
+					<li>Diagnóstico y reparación</li>
+					<li>Mantenimiento preventivo</li>
+					<li>Recambios y puesta a punto</li>
+				</ul>
+			</div>
+
+			<div class="hero__visual" aria-hidden="true">
+				<span class="hero__glow"></span>
+				<span class="hero__ring"></span>
+				<Logo class="hero__mark" />
+				<div class="hero__chip hero__chip--top">
+					<span class="hero__chip-icon">
+						<svg
+							viewBox="0 0 256 256"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="currentColor"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path
+								d="M98.699,148.192L94.879,154.94C93.357,157.628 93.816,161.002 96,163.186C98.184,165.37 101.557,165.829 104.245,164.307L110.994,160.486L118.633,188.061C119.8,192.271 123.632,195.186 128,195.186C132.368,195.186 136.2,192.271 137.367,188.061L145.006,160.486L151.755,164.307C154.443,165.829 157.816,165.37 160,163.186C162.184,161.002 162.643,157.628 161.121,154.94L157.301,148.192L184.876,140.552C189.085,139.386 192,135.554 192,131.186C192,126.817 189.085,122.986 184.876,121.819L157.301,114.18L161.121,107.431C162.643,104.743 162.184,101.37 160,99.186C157.816,97.002 154.443,96.543 151.755,98.065L145.006,101.885L137.367,74.31C136.2,70.1 132.368,67.186 128,67.186C123.632,67.186 119.8,70.1 118.633,74.31L110.994,101.885L104.245,98.065C101.557,96.543 98.184,97.002 96,99.186C93.816,101.37 93.357,104.743 94.879,107.431L98.699,114.18L71.124,121.819C66.915,122.986 64,126.817 64,131.186C64,135.554 66.915,139.386 71.124,140.552L98.699,148.192Z"
+							/>
+						</svg>
+					</span>
+					<span class="hero__chip-copy">
+						<strong>Diagnóstico técnico</strong>
+						<small>Informe claro y detallado</small>
+					</span>
+				</div>
+				<div class="hero__chip hero__chip--bottom">
+					<span class="hero__chip-icon">
+						<svg
+							viewBox="0 0 256 256"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="currentColor"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path
+								d="M98.699,148.192L94.879,154.94C93.357,157.628 93.816,161.002 96,163.186C98.184,165.37 101.557,165.829 104.245,164.307L110.994,160.486L118.633,188.061C119.8,192.271 123.632,195.186 128,195.186C132.368,195.186 136.2,192.271 137.367,188.061L145.006,160.486L151.755,164.307C154.443,165.829 157.816,165.37 160,163.186C162.184,161.002 162.643,157.628 161.121,154.94L157.301,148.192L184.876,140.552C189.085,139.386 192,135.554 192,131.186C192,126.817 189.085,122.986 184.876,121.819L157.301,114.18L161.121,107.431C162.643,104.743 162.184,101.37 160,99.186C157.816,97.002 154.443,96.543 151.755,98.065L145.006,101.885L137.367,74.31C136.2,70.1 132.368,67.186 128,67.186C123.632,67.186 119.8,70.1 118.633,74.31L110.994,101.885L104.245,98.065C101.557,96.543 98.184,97.002 96,99.186C93.816,101.37 93.357,104.743 94.879,107.431L98.699,114.18L71.124,121.819C66.915,122.986 64,126.817 64,131.186C64,135.554 66.915,139.386 71.124,140.552L98.699,148.192Z"
+							/>
+						</svg>
+					</span>
+					<span class="hero__chip-copy">
+						<strong>Equipos estéticos</strong>
+						<small>EMSCulpt · IPL · SHR · Láser</small>
+					</span>
+				</div>
+			</div>
+		</div>
+	</section>
 
 	<section class="section">
 		<div class="container">
@@ -33,24 +89,71 @@ const featuredServices = siteServices.filter((service) => service.featured);
 			</div>
 
 			<ul class="services-list">
-				{
-					featuredServices.map((service, index) => (
-						<li class="card card--interactive services-list__card">
-							<span class="leaf-number">
-								{String(index + 1).padStart(2, '0')}
-							</span>
-							<h3>{service.title}</h3>
-							<p>{service.description}</p>
-							{service.highlights.length > 0 && (
-								<ul class="highlight-list">
-									{service.highlights.map((highlight) => (
-										<li>{highlight}</li>
-									))}
-								</ul>
-							)}
-						</li>
-					))
-				}
+				<li class="card card--interactive services-list__card">
+					<span class="leaf-number">01</span>
+					<h3>Diagnóstico de equipos EMSculpt</h3>
+					<p>
+						Revisión y diagnóstico técnico de equipos EMSculpt para identificar fallos en el
+						generador, manípulos y sistema de control.
+					</p>
+					<ul class="highlight-list">
+						<li>Comprobación de generador y potencia</li>
+						<li>Revisión de manípulos y conexiones</li>
+						<li>Informe de diagnóstico técnico</li>
+					</ul>
+				</li>
+				<li class="card card--interactive services-list__card">
+					<span class="leaf-number">02</span>
+					<h3>Diagnóstico de equipos IPL</h3>
+					<p>
+						Diagnóstico de equipos IPL: revisión de lámpara, refrigeración, fuente de
+						alimentación y sistema de disparo.
+					</p>
+					<ul class="highlight-list">
+						<li>Comprobación de lámpara y disparo</li>
+						<li>Revisión del circuito de refrigeración</li>
+						<li>Diagnóstico de fuente de alimentación</li>
+					</ul>
+				</li>
+				<li class="card card--interactive services-list__card">
+					<span class="leaf-number">03</span>
+					<h3>Diagnóstico de equipos SHR</h3>
+					<p>
+						Revisión técnica de equipos SHR para localizar averías en el sistema de potencia,
+						refrigeración y control.
+					</p>
+					<ul class="highlight-list">
+						<li>Análisis del sistema de potencia</li>
+						<li>Comprobación de refrigeración</li>
+						<li>Pruebas de funcionamiento</li>
+					</ul>
+				</li>
+				<li class="card card--interactive services-list__card">
+					<span class="leaf-number">04</span>
+					<h3>Diagnóstico de equipos Láser de diodo</h3>
+					<p>
+						Diagnóstico técnico de equipos de láser de diodo: control de potencia,
+						refrigeración, fibras y electrónica.
+					</p>
+					<ul class="highlight-list">
+						<li>Control de potencia y emisión</li>
+						<li>Revisión de refrigeración</li>
+						<li>Diagnóstico electrónico</li>
+					</ul>
+				</li>
+				<li class="card card--interactive services-list__card">
+					<span class="leaf-number">05</span>
+					<h3>Reparación de cabezales de diatermia</h3>
+					<p>
+						Reparación de cabezales de diatermia con revisión de elementos activos, cableado,
+						conexiones y pruebas de funcionamiento.
+					</p>
+					<ul class="highlight-list">
+						<li>Revisión de elementos activos</li>
+						<li>Reparación de cableado y conectores</li>
+						<li>Pruebas de funcionamiento</li>
+					</ul>
+				</li>
 			</ul>
 
 			<div class="home-services__actions">
@@ -78,6 +181,265 @@ const featuredServices = siteServices.filter((service) => service.featured);
 </Layout>
 
 <style>
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(2.25rem, 7cqi, 5rem) clamp(2.75rem, 8cqi, 5.5rem);
+		container-type: inline-size;
+		container-name: hero;
+		background:
+			radial-gradient(
+				circle at 6% 4%,
+				color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent),
+				transparent 38%
+			),
+			radial-gradient(
+				circle at 96% 78%,
+				color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent),
+				transparent 40%
+			),
+			linear-gradient(180deg, var(--md-sys-color-surface) 0%, var(--color-bg) 100%);
+	}
+
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image: radial-gradient(
+			color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent) 1px,
+			transparent 1px
+		);
+		background-size: 22px 22px;
+		mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 65%);
+	}
+
+	.hero__inner {
+		position: relative;
+		display: grid;
+		align-items: center;
+		gap: clamp(2rem, 5cqi, 3rem);
+	}
+
+	.hero__content {
+		display: grid;
+		gap: 1.15rem;
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.hero__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.35rem 0.8rem;
+		border: 1px solid var(--color-primary-soft-strong);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: color-mix(in srgb, var(--md-sys-color-surface) 75%, transparent);
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-primary-dark);
+	}
+
+	.hero__eyebrow::before {
+		content: '';
+		width: 0.65rem;
+		height: 0.65rem;
+		flex: 0 0 auto;
+		background: currentColor;
+		clip-path: var(--clip-star);
+	}
+
+	.hero__title {
+		max-width: 17ch;
+		font-size: clamp(2.15rem, 10cqi - 0.5rem, 4.2rem);
+		line-height: 1.06;
+		text-wrap: balance;
+	}
+
+	.hero__text {
+		max-width: 56ch;
+		font-size: clamp(1rem, 1.5cqi + 0.85rem, 1.12rem);
+		color: var(--color-muted);
+		text-wrap: pretty;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 0.5rem;
+	}
+
+	.hero__highlights {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem 1.25rem;
+		margin-top: 0.65rem;
+		font-size: 0.88rem;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.hero__highlights li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.hero__highlights li::before {
+		content: '';
+		width: 0.7rem;
+		height: 0.7rem;
+		flex: 0 0 auto;
+		background: var(--color-primary);
+		clip-path: var(--clip-star);
+	}
+
+	.hero__visual {
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-width: 0;
+		min-height: clamp(300px, 70cqi, 460px);
+	}
+
+	.hero__glow {
+		position: absolute;
+		width: min(90%, 460px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent) 0%,
+			color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent) 45%,
+			transparent 70%
+		);
+		filter: blur(6px);
+	}
+
+	.hero__ring {
+		position: absolute;
+		width: min(86%, 430px);
+		aspect-ratio: 1;
+		border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
+		border-radius: 50%;
+	}
+
+	:global(.hero__mark) {
+		position: relative;
+		z-index: 1;
+		width: min(64%, 320px);
+		height: auto;
+		color: var(--color-primary);
+		filter: drop-shadow(
+			0 30px 38px light-dark(rgba(27, 34, 97, 0.28), rgba(0, 0, 0, 0.6))
+		);
+		animation: hero-float 7s ease-in-out infinite;
+	}
+
+	.hero__chip {
+		position: absolute;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		max-width: min(82%, 16rem);
+		padding: 0.65rem 0.8rem;
+		border: 1px solid var(--color-border);
+		border-radius: 18px 18px 4px 18px;
+		background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 94%, transparent);
+		box-shadow: 0 18px 36px -22px light-dark(rgba(27, 34, 97, 0.5), rgba(0, 0, 0, 0.75));
+		backdrop-filter: blur(8px);
+	}
+
+	.hero__chip--top {
+		top: 4%;
+		right: 0;
+	}
+
+	.hero__chip--bottom {
+		bottom: 4%;
+		left: 0;
+	}
+
+	.hero__chip-icon {
+		display: grid;
+		place-items: center;
+		width: 2.15rem;
+		height: 2.15rem;
+		flex: 0 0 auto;
+		border-radius: 12px 12px 3px 12px;
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+	}
+
+	.hero__chip-icon :global(svg) {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	.hero__chip-copy {
+		display: grid;
+		gap: 0.05rem;
+		min-width: 0;
+		line-height: 1.25;
+	}
+
+	.hero__chip-copy strong {
+		font-size: 0.82rem;
+		color: var(--color-accent);
+	}
+
+	.hero__chip-copy small {
+		font-size: 0.72rem;
+		color: var(--color-muted);
+	}
+
+	@keyframes hero-float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(.hero__mark) {
+			animation: none;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.hero__visual {
+			min-height: 430px;
+		}
+
+		.hero__chip {
+			padding: 0.7rem 0.9rem;
+		}
+	}
+
+	/* La disposición en dos columnas responde al ancho real del contenedor */
+	@container hero (min-width: 62rem) {
+		.hero__inner {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			gap: 3rem;
+		}
+
+		.hero__visual {
+			min-height: 500px;
+		}
+
+		:global(.hero__mark) {
+			width: min(68%, 360px);
+		}
+	}
+
 	.home-services__actions {
 		display: flex;
 		flex-wrap: wrap;

@@ -19,7 +19,15 @@ import ServicesByDevice from '../components/ServicesByDevice';
 				</p>
 			</div>
 
-			<RecentSolutions client:load />
+			<div class="card recent-solutions" aria-labelledby="recent-solutions-title">
+				<div class="recent-solutions__heading">
+					<p class="eyebrow">Soluciones</p>
+					<h2 id="recent-solutions-title" class="recent-solutions__title">
+						Soluciones recientes
+					</h2>
+				</div>
+				<RecentSolutions client:load />
+			</div>
 		</div>
 	</header>
 

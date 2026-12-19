@@ -118,7 +118,8 @@ test('formularios y listas usan las clases semánticas compartidas', () => {
 	assert.match(contactForm, /className="form-field"/);
 	assert.match(contactForm, /className="form-control"/);
 	assert.match(contactForm, /className="btn btn--primary"/);
-	assert.match(contactForm, /className="eyebrow"/);
+	assert.match(read('src/pages/contacto.astro'), /class="contact-form__intro"/);
+	assert.match(read('src/pages/contacto.astro'), /class="eyebrow"/);
 	assert.match(productFilter, /className="form-field"/);
 	assert.match(productFilter, /className="form-control"/);
 	assert.match(productFilter, /className="eyebrow product-card__category"/);
@@ -144,7 +145,7 @@ test('la estrella decorativa se define una sola vez mediante --clip-star', () =>
 	const files = [
 		'src/styles/global.css',
 		'src/styles/components.css',
-		'src/components/Hero.astro',
+		'src/pages/index.astro',
 		'src/components/ServicesByDevice.css',
 		'src/components/ServicesList.css',
 	];

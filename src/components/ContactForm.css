@@ -8,6 +8,12 @@
 	container-name: contact-form;
 }
 
+.contact-form__form {
+	display: grid;
+	gap: 1.15rem;
+	align-content: start;
+}
+
 .contact-form__intro {
 	display: grid;
 	gap: 0.35rem;
