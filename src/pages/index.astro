@@ -24,6 +24,7 @@ const featuredServices = siteServices.filter((service) => service.featured);
 	<section class="section">
 		<div class="container">
 			<div class="section__header">
+				<p class="section__eyebrow">Servicios destacados</p>
 				<h2 class="section__title">Servicios para tu centro</h2>
 				<p class="section__text">
 					Nos ocupamos del estado técnico de tus equipos para que puedas centrarte en tus
@@ -51,6 +52,13 @@ const featuredServices = siteServices.filter((service) => service.featured);
 					))
 				}
 			</ul>
+
+			<div class="home-services__actions">
+				<a class="btn btn--secondary" href="/servicios">
+					Ver todos los servicios
+					<span class="btn__arrow" aria-hidden="true">→</span>
+				</a>
+			</div>
 		</div>
 	</section>
 
@@ -68,3 +76,11 @@ const featuredServices = siteServices.filter((service) => service.featured);
 		</div>
 	</section>
 </Layout>
+
+<style>
+	.home-services__actions {
+		display: flex;
+		justify-content: center;
+		margin-top: 2rem;
+	}
+</style>
