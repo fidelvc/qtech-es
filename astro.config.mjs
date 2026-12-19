@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 
@@ -7,6 +7,24 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://qtech.es',
   integrations: [react()],
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Rubik',
+      cssVariable: '--font-rubik',
+      display: 'swap',
+      fallbacks: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/Rubik-Regular.woff2'],
+            weight: 400,
+            style: 'normal',
+          },
+        ],
+      },
+    },
+  ],
   vite: {
     server: {
       proxy: {
