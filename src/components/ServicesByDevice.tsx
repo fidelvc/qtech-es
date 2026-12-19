@@ -106,7 +106,7 @@ export default function ServicesByDevice() {
 
 	if (loading) {
 		return (
-			<p className="device-services__status" role="status">
+			<p className="status-panel" role="status">
 				Cargando servicios...
 			</p>
 		);
@@ -114,9 +114,9 @@ export default function ServicesByDevice() {
 
 	if (error) {
 		return (
-			<div className="device-services__status device-services__status--error" role="alert">
+			<div className="status-panel status-panel--error" role="alert">
 				<p>{error}</p>
-				<button type="button" className="device-services__retry" onClick={() => void loadData()}>
+				<button type="button" className="retry-button" onClick={() => void loadData()}>
 					Reintentar
 				</button>
 			</div>
@@ -124,7 +124,7 @@ export default function ServicesByDevice() {
 	}
 
 	if (deviceTypes.length === 0) {
-		return <p className="device-services__status">No hay tipos de equipo disponibles por ahora.</p>;
+		return <p className="status-panel">No hay tipos de equipo disponibles por ahora.</p>;
 	}
 
 	return (
@@ -161,7 +161,7 @@ export default function ServicesByDevice() {
 					{visibleServices.length > 0 ? (
 						<ul className="device-services__grid">
 							{visibleServices.map((service) => (
-								<li key={service.id} className="device-services__card">
+								<li key={service.id} className="card card--interactive device-services__card">
 									<span
 										className={`device-services__badge device-services__badge--${service.serviceType}`}
 									>
@@ -170,7 +170,7 @@ export default function ServicesByDevice() {
 									<h4>{service.title}</h4>
 									<p className="device-services__description">{service.description}</p>
 									{service.highlights.length > 0 && (
-										<ul className="device-services__highlights">
+										<ul className="highlight-list">
 											{service.highlights.map((highlight) => (
 												<li key={highlight}>{highlight}</li>
 											))}
@@ -180,7 +180,7 @@ export default function ServicesByDevice() {
 							))}
 						</ul>
 					) : (
-						<p className="device-services__empty">
+						<p className="status-panel">
 							Todavía no hay servicios publicados para este tipo de equipo. Consúltanos tu caso.
 						</p>
 					)}

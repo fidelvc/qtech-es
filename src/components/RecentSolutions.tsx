@@ -51,31 +51,36 @@ export default function RecentSolutions() {
 	}, [loadSolutions]);
 
 	return (
-		<aside className="recent-solutions" aria-labelledby="recent-solutions-title">
+		<aside className="card recent-solutions" aria-labelledby="recent-solutions-title">
 			<div className="recent-solutions__header">
-				<p className="recent-solutions__eyebrow">Soluciones</p>
+				<p className="eyebrow">Soluciones</p>
 				<h2 id="recent-solutions-title" className="recent-solutions__title">
 					Soluciones recientes
 				</h2>
 			</div>
 
 			{loading && (
-				<p className="recent-solutions__status" role="status">
+				<p className="status-panel status-panel--compact" role="status">
 					Cargando soluciones...
 				</p>
 			)}
 
 			{!loading && error && (
-				<div className="recent-solutions__status recent-solutions__status--error" role="alert">
+				<div
+					className="status-panel status-panel--compact status-panel--error status-panel--start"
+					role="alert"
+				>
 					<p>{error}</p>
-					<button type="button" onClick={() => void loadSolutions()}>
+					<button type="button" className="retry-button" onClick={() => void loadSolutions()}>
 						Reintentar
 					</button>
 				</div>
 			)}
 
 			{!loading && !error && solutions.length === 0 && (
-				<p className="recent-solutions__status">Pronto publicaremos nuevas soluciones técnicas.</p>
+				<p className="status-panel status-panel--compact">
+					Pronto publicaremos nuevas soluciones técnicas.
+				</p>
 			)}
 
 			{!loading && !error && solutions.length > 0 && (
@@ -85,7 +90,10 @@ export default function RecentSolutions() {
 					aria-label="Soluciones recientes"
 				>
 					{solutions.map((solution) => (
-						<li key={solution.id} className="recent-solutions__item">
+						<li
+							key={solution.id}
+							className="card card--compact card--interactive card--lift-sm recent-solutions__item"
+						>
 							<div className="recent-solutions__media">
 								{solution.imageUrl ? (
 									<img

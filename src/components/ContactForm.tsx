@@ -88,7 +88,7 @@ export default function ContactForm() {
 
 	if (preparedUrl) {
 		return (
-			<div className="contact-form contact-form__success" role="status">
+			<div className="card contact-form contact-form__success" role="status">
 				<h2>Mensaje preparado</h2>
 				<p>
 					Se ha abierto WhatsApp con tu mensaje. Pulsa enviar en el chat para completar la
@@ -96,18 +96,14 @@ export default function ContactForm() {
 				</p>
 				<div className="contact-form__success-actions">
 					<a
-						className="contact-form__submit"
+						className="btn btn--primary"
 						href={preparedUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
 						Abrir WhatsApp de nuevo
 					</a>
-					<button
-						type="button"
-						className="contact-form__secondary"
-						onClick={resetForm}
-					>
+					<button type="button" className="btn btn--secondary" onClick={resetForm}>
 						Preparar otro mensaje
 					</button>
 				</div>
@@ -116,9 +112,9 @@ export default function ContactForm() {
 	}
 
 	return (
-		<form className="contact-form" onSubmit={handleSubmit} noValidate>
+		<form className="card contact-form" onSubmit={handleSubmit} noValidate>
 			<div className="contact-form__intro">
-				<p className="contact-form__eyebrow">Contacto por WhatsApp</p>
+				<p className="eyebrow">Contacto por WhatsApp</p>
 				<h2>Prepara tu mensaje</h2>
 				<p>
 					Completa los datos y abriremos WhatsApp con el mensaje listo para enviar al{' '}
@@ -127,9 +123,10 @@ export default function ContactForm() {
 			</div>
 
 			<div className="contact-form__row">
-				<label className="contact-form__field">
+				<label className="form-field">
 					<span>Nombre y apellidos *</span>
 					<input
+						className="form-control"
 						type="text"
 						name="name"
 						autoComplete="name"
@@ -140,9 +137,10 @@ export default function ContactForm() {
 					/>
 				</label>
 
-				<label className="contact-form__field">
+				<label className="form-field">
 					<span>Centro de estética</span>
 					<input
+						className="form-control"
 						type="text"
 						name="center"
 						autoComplete="organization"
@@ -153,9 +151,10 @@ export default function ContactForm() {
 				</label>
 			</div>
 
-			<label className="contact-form__field">
+			<label className="form-field">
 				<span>Equipo o servicio de interés</span>
 				<input
+					className="form-control"
 					type="text"
 					name="equipment"
 					value={form.equipment}
@@ -164,9 +163,10 @@ export default function ContactForm() {
 				/>
 			</label>
 
-			<label className="contact-form__field">
+			<label className="form-field">
 				<span>Mensaje *</span>
 				<textarea
+					className="form-control"
 					name="message"
 					rows={5}
 					value={form.message}
@@ -190,11 +190,12 @@ export default function ContactForm() {
 				</label>
 			</div>
 
-			<label className="contact-form__captcha">
+			<label className="form-field contact-form__captcha">
 				<span>
 					Comprobación anti-spam: ¿cuánto es {challenge.a} + {challenge.b}? *
 				</span>
 				<input
+					className="form-control"
 					type="text"
 					inputMode="numeric"
 					name="captcha"
@@ -234,7 +235,7 @@ export default function ContactForm() {
 				</p>
 			)}
 
-			<button type="submit" className="contact-form__submit">
+			<button type="submit" className="btn btn--primary">
 				Enviar por WhatsApp
 			</button>
 		</form>

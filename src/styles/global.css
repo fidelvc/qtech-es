@@ -28,6 +28,26 @@
 	--md-sys-shape-corner-extra-large: 28px;
 	--md-sys-shape-corner-full: 999px;
 
+	/* --- Formas decorativas reutilizables --- */
+	--clip-star: polygon(
+		50% 0%,
+		60.7% 24.1%,
+		85.4% 14.6%,
+		75.9% 39.3%,
+		100% 50%,
+		75.9% 60.7%,
+		85.4% 85.4%,
+		60.7% 75.9%,
+		50% 100%,
+		39.3% 75.9%,
+		14.6% 85.4%,
+		24.1% 60.7%,
+		0% 50%,
+		24.1% 39.3%,
+		14.6% 14.6%,
+		39.3% 24.1%
+	);
+
 	/* --- Movimiento --- */
 	--md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 	--md-sys-motion-duration-short: 200ms;
@@ -378,24 +398,7 @@ select {
 	height: 0.6rem;
 	flex: 0 0 auto;
 	background: currentColor;
-	clip-path: polygon(
-		50% 0%,
-		60.7% 24.1%,
-		85.4% 14.6%,
-		75.9% 39.3%,
-		100% 50%,
-		75.9% 60.7%,
-		85.4% 85.4%,
-		60.7% 75.9%,
-		50% 100%,
-		39.3% 75.9%,
-		14.6% 85.4%,
-		24.1% 60.7%,
-		0% 50%,
-		24.1% 39.3%,
-		14.6% 14.6%,
-		39.3% 24.1%
-	);
+	clip-path: var(--clip-star);
 }
 
 .section__title {
@@ -552,24 +555,7 @@ select {
 	width: 15rem;
 	height: 15rem;
 	background: rgba(255, 255, 255, 0.1);
-	clip-path: polygon(
-		50% 0%,
-		60.7% 24.1%,
-		85.4% 14.6%,
-		75.9% 39.3%,
-		100% 50%,
-		75.9% 60.7%,
-		85.4% 85.4%,
-		60.7% 75.9%,
-		50% 100%,
-		39.3% 75.9%,
-		14.6% 85.4%,
-		24.1% 60.7%,
-		0% 50%,
-		24.1% 39.3%,
-		14.6% 14.6%,
-		39.3% 24.1%
-	);
+	clip-path: var(--clip-star);
 }
 
 .cta-band h2 {

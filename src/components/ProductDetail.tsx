@@ -90,7 +90,7 @@ export default function ProductDetail() {
 
 	if (loading) {
 		return (
-			<p className="product-detail__status" role="status">
+			<p className="status-panel status-panel--roomy" role="status">
 				Cargando producto...
 			</p>
 		);
@@ -98,7 +98,7 @@ export default function ProductDetail() {
 
 	if (error || !product) {
 		return (
-			<div className="product-detail__status product-detail__status--error" role="alert">
+			<div className="status-panel status-panel--roomy status-panel--error" role="alert">
 				<p>{error || 'Producto no encontrado.'}</p>
 				<a className="btn btn--primary" href="/productos">
 					Volver a productos
@@ -143,7 +143,7 @@ export default function ProductDetail() {
 				</div>
 
 				<div className="product-detail__content">
-					<p className="product-detail__category">
+					<p className="eyebrow product-detail__category">
 						{product.category?.name ?? 'Sin categoría'}
 					</p>
 					<h1>{product.name}</h1>

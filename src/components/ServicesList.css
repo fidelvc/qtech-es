@@ -12,32 +12,6 @@
 	grid-template-rows: subgrid;
 	row-gap: 0.7rem;
 	padding: clamp(1.25rem, 3.5cqi, 1.75rem);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
-	background: var(--md-sys-color-surface-container-lowest);
-	box-shadow: var(--shadow-soft);
-	transition:
-		transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-		box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-		border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.services-list__card:hover {
-	transform: translateY(-3px);
-	border-color: var(--color-primary-soft-strong);
-	box-shadow: var(--shadow);
-}
-
-.services-list__number {
-	display: inline-grid;
-	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 14px 14px 3px 14px;
-	font-size: 0.85rem;
-	font-weight: 700;
-	color: var(--md-sys-color-on-primary-container);
-	background: var(--md-sys-color-primary-container);
 }
 
 .services-list__card h3 {
@@ -49,81 +23,6 @@
 	color: var(--color-muted);
 	font-size: 0.96rem;
 	text-wrap: pretty;
-}
-
-.services-list__highlights {
-	display: grid;
-	gap: 0.4rem;
-	padding-top: 0.85rem;
-	border-top: 1px solid var(--color-border);
-	font-size: 0.87rem;
-	color: var(--color-text);
-}
-
-.services-list__highlights li {
-	position: relative;
-	padding-left: 1.15rem;
-}
-
-.services-list__highlights li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0.48em;
-	width: 0.55rem;
-	height: 0.55rem;
-	background: var(--color-primary);
-	clip-path: polygon(
-		50% 0%,
-		60.7% 24.1%,
-		85.4% 14.6%,
-		75.9% 39.3%,
-		100% 50%,
-		75.9% 60.7%,
-		85.4% 85.4%,
-		60.7% 75.9%,
-		50% 100%,
-		39.3% 75.9%,
-		14.6% 85.4%,
-		24.1% 60.7%,
-		0% 50%,
-		24.1% 39.3%,
-		14.6% 14.6%,
-		39.3% 24.1%
-	);
-}
-
-.services-list__status {
-	padding: 1.5rem;
-	border: 1px dashed var(--color-border);
-	border-radius: var(--radius);
-	color: var(--color-muted);
-	text-align: center;
-}
-
-.services-list__status--error {
-	display: grid;
-	gap: 0.85rem;
-	justify-items: center;
-	border-color: var(--md-sys-color-error);
-	background: var(--md-sys-color-error-container);
-	color: var(--md-sys-color-on-error-container);
-}
-
-.services-list__retry {
-	min-height: 2.75rem;
-	padding: 0.6rem 1.1rem;
-	border: 0;
-	border-radius: var(--md-sys-shape-corner-full);
-	background: var(--md-sys-color-primary);
-	color: var(--md-sys-color-on-primary);
-	font-weight: 700;
-	cursor: pointer;
-	transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.services-list__retry:hover {
-	background: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary));
 }
 
 /* La rejilla se adapta al ancho del contenedor de página (.container) */

@@ -35,14 +35,14 @@ const featuredServices = siteServices.filter((service) => service.featured);
 			<ul class="services-list">
 				{
 					featuredServices.map((service, index) => (
-						<li class="services-list__card">
-							<span class="services-list__number">
+						<li class="card card--interactive services-list__card">
+							<span class="leaf-number">
 								{String(index + 1).padStart(2, '0')}
 							</span>
 							<h3>{service.title}</h3>
 							<p>{service.description}</p>
 							{service.highlights.length > 0 && (
-								<ul class="services-list__highlights">
+								<ul class="highlight-list">
 									{service.highlights.map((highlight) => (
 										<li>{highlight}</li>
 									))}

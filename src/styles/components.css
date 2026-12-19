@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Componentes semánticos compartidos
+   - Patrones reutilizados por varios componentes de la aplicación
+   - Colores mediante tokens MD3 (light-dark) para soporte claro/oscuro
+   ========================================================================== */
+
+/* Card - Superficie base para tarjetas y paneles
+   Uso: <li class="card card--interactive">...</li>
+   Variantes: --interactive (hover con elevación), --compact (radio y fondo reducidos),
+   --lift-sm (elevación de 2px en hover) */
+.card {
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--md-sys-color-surface-container-lowest);
+	box-shadow: var(--shadow-soft);
+}
+
+.card--compact {
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+}
+
+.card--interactive {
+	transition:
+		transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+		box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.card--interactive:hover {
+	transform: translateY(-3px);
+	border-color: var(--color-primary-soft-strong);
+	box-shadow: var(--shadow);
+}
+
+.card--interactive.card--lift-sm:hover {
+	transform: translateY(-2px);
+}
+
+/* Status panel - Estados de carga, vacío y error
+   Uso: <p class="status-panel" role="status">Cargando...</p>
+   Error: <div class="status-panel status-panel--error" role="alert">...</div>
+   Variantes: --roomy (más padding), --compact (panel pequeño), --start (alineación izquierda) */
+.status-panel {
+	padding: 1.5rem;
+	border: 1px dashed var(--color-border);
+	border-radius: var(--radius);
+	color: var(--color-muted);
+	text-align: center;
+}
+
+.status-panel--roomy {
+	padding: 1.75rem;
+}
+
+.status-panel--compact {
+	padding: 1rem;
+	border-radius: var(--radius-sm);
+	font-size: 0.88rem;
+}
+
+.status-panel--error {
+	display: grid;
+	gap: 0.85rem;
+	justify-items: center;
+	border-color: var(--md-sys-color-error);
+	background: var(--md-sys-color-error-container);
+	color: var(--md-sys-color-on-error-container);
+}
+
+.status-panel--start {
+	gap: 0.65rem;
+	justify-items: start;
+}
+
+/* Retry button - Acción primaria compacta para reintentar cargas fallidas
+   Uso: <button class="retry-button" type="button">Reintentar</button> */
+.retry-button {
+	min-height: 2.75rem;
+	padding: 0.6rem 1.1rem;
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.retry-button:hover {
+	background: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-on-primary));
+}
+
+/* Eyebrow - Etiqueta superior en mayúsculas
+   Uso: <p class="eyebrow">Servicios</p>
+   Ajustable por componente con --eyebrow-size y --eyebrow-tracking */
+.eyebrow {
+	font-size: var(--eyebrow-size, 0.72rem);
+	font-weight: 700;
+	letter-spacing: var(--eyebrow-tracking, 0.09em);
+	text-transform: uppercase;
+	color: var(--color-primary);
+}
+
+/* Highlight list - Lista de puntos con marca en estrella
+   Uso: <ul class="highlight-list"><li>...</li></ul> */
+.highlight-list {
+	display: grid;
+	gap: 0.4rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--color-border);
+	font-size: 0.86rem;
+	color: var(--color-text);
+}
+
+.highlight-list li {
+	position: relative;
+	padding-left: 1.15rem;
+}
+
+.highlight-list li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.48em;
+	width: 0.55rem;
+	height: 0.55rem;
+	background: var(--color-primary);
+	clip-path: var(--clip-star);
+}
+
+/* Leaf number - Insignia numérica con forma de hoja
+   Uso: <span class="leaf-number">01</span>
+   Ajustable por componente con --leaf-number-size */
+.leaf-number {
+	display: inline-grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 14px 14px 3px 14px;
+	font-size: var(--leaf-number-size, 0.85rem);
+	font-weight: 700;
+	color: var(--md-sys-color-on-primary-container);
+	background: var(--md-sys-color-primary-container);
+}
+
+/* Form field & control - Campos de formulario con tokens del tema
+   Uso: <label class="form-field"><span>...</span><input class="form-control" /></label> */
+.form-field {
+	display: grid;
+	gap: 0.4rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--color-muted);
+}
+
+.form-control {
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.8rem 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background: var(--md-sys-color-surface-container-low);
+	color: var(--color-text);
+	font-size: 1rem;
+	font-weight: 400;
+	transition:
+		border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+		background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.form-control::placeholder {
+	color: var(--color-muted);
+	opacity: 0.72;
+}
+
+.form-control:focus {
+	outline: 2px solid color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
+	outline-offset: 1px;
+	border-color: var(--md-sys-color-primary);
+	background: var(--md-sys-color-surface-container-lowest);
+}

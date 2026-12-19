@@ -44,22 +44,22 @@ import ServicesByDevice from '../components/ServicesByDevice';
 				<h2 class="section__title">Cómo trabajamos</h2>
 			</div>
 			<ol class="steps">
-				<li class="steps__item">
-					<span class="steps__number">1</span>
+				<li class="card steps__item">
+					<span class="leaf-number steps__number">1</span>
 					<div>
 						<h3>Cuéntanos tu caso</h3>
 						<p>Indícanos el equipo, la avería o el tipo de revisión que necesitas.</p>
 					</div>
 				</li>
-				<li class="steps__item">
-					<span class="steps__number">2</span>
+				<li class="card steps__item">
+					<span class="leaf-number steps__number">2</span>
 					<div>
 						<h3>Diagnóstico y propuesta</h3>
 						<p>Evaluamos el estado del equipo y te proponemos la solución adecuada.</p>
 					</div>
 				</li>
-				<li class="steps__item">
-					<span class="steps__number">3</span>
+				<li class="card steps__item">
+					<span class="leaf-number steps__number">3</span>
 					<div>
 						<h3>Intervención y comprobación</h3>
 						<p>Realizamos el mantenimiento o la reparación y comprobamos su funcionamiento.</p>
@@ -81,8 +81,8 @@ import ServicesByDevice from '../components/ServicesByDevice';
 			</div>
 
 			<div class="pricing">
-				<article class="pricing__price-card">
-					<p class="pricing__label">Diagnóstico y mantenimiento</p>
+				<article class="card pricing__price-card">
+					<p class="eyebrow pricing__label">Diagnóstico y mantenimiento</p>
 					<p class="pricing__amount">
 						<span class="pricing__number">40 €</span>
 						<span class="pricing__unit">+ IVA / hora</span>
@@ -93,7 +93,7 @@ import ServicesByDevice from '../components/ServicesByDevice';
 					<a class="btn btn--primary" href="/contacto">Solicitar presupuesto</a>
 				</article>
 
-				<article class="pricing__conditions-card">
+				<article class="card pricing__conditions-card">
 					<h3>Consideraciones</h3>
 					<p class="pricing__conditions-intro">
 						Tarifa orientativa sujeta a las siguientes condiciones y a valoración previa del
@@ -168,10 +168,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 		gap: 1rem;
 		align-items: flex-start;
 		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--md-sys-color-surface-container-lowest);
-		box-shadow: var(--shadow-soft);
 	}
 
 	.steps__item h3 {
@@ -187,15 +183,8 @@ import ServicesByDevice from '../components/ServicesByDevice';
 	}
 
 	.steps__number {
-		display: grid;
-		place-items: center;
+		--leaf-number-size: 1rem;
 		flex: 0 0 auto;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: 14px 14px 3px 14px;
-		font-weight: 700;
-		color: var(--md-sys-color-on-primary-container);
-		background: var(--md-sys-color-primary-container);
 	}
 
 	.pricing {
@@ -210,10 +199,6 @@ import ServicesByDevice from '../components/ServicesByDevice';
 		gap: 0.85rem;
 		align-content: start;
 		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--md-sys-color-surface-container-lowest);
-		box-shadow: var(--shadow-soft);
 	}
 
 	.pricing__price-card {
@@ -228,11 +213,7 @@ import ServicesByDevice from '../components/ServicesByDevice';
 	}
 
 	.pricing__label {
-		font-size: 0.76rem;
-		font-weight: 700;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-		color: var(--color-primary);
+		--eyebrow-size: 0.76rem;
 	}
 
 	.pricing__amount {

@@ -44,7 +44,7 @@
 .device-services__tab.is-active:hover {
 	border-color: var(--color-primary);
 	background: var(--color-primary);
-	color: #ffffff;
+	color: var(--md-sys-color-on-primary);
 	box-shadow: var(--shadow-soft);
 }
 
@@ -61,7 +61,7 @@
 }
 
 .device-services__tab.is-active .device-services__tab-count {
-	background: rgba(255, 255, 255, 0.22);
+	background: color-mix(in srgb, var(--md-sys-color-on-primary) 22%, transparent);
 }
 
 .device-services__panel {
@@ -101,20 +101,6 @@
 	grid-template-rows: subgrid;
 	row-gap: 0.65rem;
 	padding: 1.4rem;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius);
-	background: var(--md-sys-color-surface-container-lowest);
-	box-shadow: var(--shadow-soft);
-	transition:
-		transform 0.18s ease,
-		box-shadow 0.18s ease,
-		border-color 0.18s ease;
-}
-
-.device-services__card:hover {
-	transform: translateY(-3px);
-	border-color: var(--color-primary-soft-strong);
-	box-shadow: var(--shadow);
 }
 
 .device-services__badge {
@@ -130,13 +116,14 @@
 }
 
 .device-services__badge--mantenimiento {
-	background: color-mix(in srgb, #0f766e 12%, transparent);
-	color: #0f766e;
+	--badge-accent: light-dark(#0f766e, #5eead4);
+	background: color-mix(in srgb, var(--badge-accent) 12%, transparent);
+	color: var(--badge-accent);
 }
 
 .device-services__badge--solucion {
 	background: var(--color-primary);
-	color: #ffffff;
+	color: var(--md-sys-color-on-primary);
 }
 
 .device-services__card h4 {
@@ -151,81 +138,6 @@
 	color: var(--color-muted);
 	font-size: 0.94rem;
 	text-wrap: pretty;
-}
-
-.device-services__highlights {
-	display: grid;
-	gap: 0.4rem;
-	padding-top: 0.85rem;
-	border-top: 1px solid var(--color-border);
-	font-size: 0.86rem;
-	color: var(--color-text);
-}
-
-.device-services__highlights li {
-	position: relative;
-	padding-left: 1.15rem;
-}
-
-.device-services__highlights li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0.48em;
-	width: 0.55rem;
-	height: 0.55rem;
-	background: var(--color-primary);
-	clip-path: polygon(
-		50% 0%,
-		60.7% 24.1%,
-		85.4% 14.6%,
-		75.9% 39.3%,
-		100% 50%,
-		75.9% 60.7%,
-		85.4% 85.4%,
-		60.7% 75.9%,
-		50% 100%,
-		39.3% 75.9%,
-		14.6% 85.4%,
-		24.1% 60.7%,
-		0% 50%,
-		24.1% 39.3%,
-		14.6% 14.6%,
-		39.3% 24.1%
-	);
-}
-
-.device-services__empty,
-.device-services__status {
-	padding: 1.5rem;
-	border: 1px dashed var(--color-border);
-	border-radius: var(--radius);
-	color: var(--color-muted);
-	text-align: center;
-}
-
-.device-services__status--error {
-	display: grid;
-	gap: 0.85rem;
-	justify-items: center;
-	border-color: #fecaca;
-	background: #fef2f2;
-	color: #b91c1c;
-}
-
-.device-services__retry {
-	padding: 0.6rem 1.1rem;
-	border: 0;
-	border-radius: 999px;
-	background: var(--color-primary);
-	color: #ffffff;
-	font-weight: 700;
-	cursor: pointer;
-	transition: background-color 0.12s ease;
-}
-
-.device-services__retry:hover {
-	background: var(--color-primary-strong);
 }
 
 @media (min-width: 768px) {

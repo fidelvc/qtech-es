@@ -104,7 +104,7 @@ export default function ProductFilter() {
 
 	if (loading) {
 		return (
-			<p className="product-filter__status" role="status">
+			<p className="status-panel status-panel--roomy" role="status">
 				Cargando productos...
 			</p>
 		);
@@ -112,9 +112,9 @@ export default function ProductFilter() {
 
 	if (error) {
 		return (
-			<div className="product-filter__status product-filter__status--error" role="alert">
+			<div className="status-panel status-panel--roomy status-panel--error" role="alert">
 				<p>{error}</p>
-				<button type="button" className="product-filter__retry" onClick={() => void loadProducts()}>
+				<button type="button" className="retry-button" onClick={() => void loadProducts()}>
 					Reintentar
 				</button>
 			</div>
@@ -123,10 +123,11 @@ export default function ProductFilter() {
 
 	return (
 		<div className="product-filter">
-			<div className="product-filter__controls">
-				<label className="product-filter__search">
+			<div className="card product-filter__controls">
+				<label className="form-field">
 					<span>Buscar producto</span>
 					<input
+						className="form-control"
 						type="search"
 						value={query}
 						onChange={(event) => setQuery(event.target.value)}
@@ -159,7 +160,7 @@ export default function ProductFilter() {
 						const cover = product.images[0];
 
 						return (
-							<li key={product.id} className="product-card">
+							<li key={product.id} className="card card--interactive product-card">
 								<a
 									className="product-card__link"
 									href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
@@ -176,7 +177,7 @@ export default function ProductFilter() {
 										)}
 									</div>
 
-									<p className="product-card__category">
+									<p className="eyebrow product-card__category">
 										{product.category?.name ?? 'Sin categoría'}
 									</p>
 									<h3>{product.name}</h3>
@@ -194,7 +195,7 @@ export default function ProductFilter() {
 					})}
 				</ul>
 			) : (
-				<p className="product-filter__empty">
+				<p className="status-panel status-panel--roomy">
 					No hay productos que coincidan con tu búsqueda. Prueba con otra categoría o término.
 				</p>
 			)}

@@ -21,6 +21,8 @@
     "api:start": "npm run start -w @qtech/api",
     "api:test": "npm run build:packages && npm run test -w @qtech/api",
     "api:typecheck": "npm run build:packages && npm run typecheck -w @qtech/api",
+    "test": "npm run test:css",
+    "test:css": "node --test src/styles/__tests__/components.test.ts",
     "db:generate": "npm run generate -w @qtech/db",
     "db:migrate": "npm run migrate -w @qtech/db",
     "db:seed": "npm run seed -w @qtech/db",

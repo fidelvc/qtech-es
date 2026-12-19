@@ -39,25 +39,25 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 				</p>
 
 				<ul class="contact-info__list">
-					<li>
+					<li class="card">
 						<strong>Servicio técnico</strong>
 						<span>Mantenimiento y reparación de aparatología estética.</span>
 					</li>
-					<li>
+					<li class="card">
 						<strong>Centros de estética</strong>
 						<span>Atendemos centros de estética y profesionales del sector.</span>
 					</li>
-					<li>
+					<li class="card">
 						<strong>Horario de atención</strong>
 						<span>{BUSINESS_HOURS}.</span>
 					</li>
-					<li>
+					<li class="card">
 						<strong>Dirección</strong>
 						<span>
 							<a href={mapsUrl} target="_blank" rel="noopener noreferrer">{ADDRESS}</a>
 						</span>
 					</li>
-					<li>
+					<li class="card">
 						<strong>WhatsApp</strong>
 						<span>
 							<a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -94,7 +94,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 				<p class="section__text">{ADDRESS}</p>
 			</div>
 
-			<div class="contact-map">
+			<div class="card contact-map">
 				<iframe
 					class="contact-map__frame"
 					src={mapEmbedUrl}
@@ -145,10 +145,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 		display: grid;
 		gap: 0.15rem;
 		padding: 1.1rem 1.25rem;
-		border: 1px solid var(--color-border);
 		border-radius: 18px 18px 4px 18px;
-		background: var(--md-sys-color-surface-container-lowest);
-		box-shadow: var(--shadow-soft);
 	}
 
 	.contact-info__list strong {
@@ -188,10 +185,6 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 		display: grid;
 		gap: 1.25rem;
 		padding: 1rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--md-sys-color-surface-container-lowest);
-		box-shadow: var(--shadow-soft);
 	}
 
 	.contact-map__frame {

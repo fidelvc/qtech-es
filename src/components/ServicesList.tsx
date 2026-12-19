@@ -66,7 +66,7 @@ export default function ServicesList({
 
 	if (loading) {
 		return (
-			<p className="services-list__status" role="status">
+			<p className="status-panel" role="status">
 				Cargando servicios...
 			</p>
 		);
@@ -74,9 +74,9 @@ export default function ServicesList({
 
 	if (error) {
 		return (
-			<div className="services-list__status services-list__status--error" role="alert">
+			<div className="status-panel status-panel--error" role="alert">
 				<p>{error}</p>
-				<button type="button" className="services-list__retry" onClick={() => void loadServices()}>
+				<button type="button" className="retry-button" onClick={() => void loadServices()}>
 					Reintentar
 				</button>
 			</div>
@@ -84,18 +84,18 @@ export default function ServicesList({
 	}
 
 	if (services.length === 0) {
-		return <p className="services-list__status">No hay servicios disponibles por ahora.</p>;
+		return <p className="status-panel">No hay servicios disponibles por ahora.</p>;
 	}
 
 	return (
 		<ul className="services-list">
 			{services.map((service, index) => (
-				<li key={service.id} className="services-list__card">
-					<span className="services-list__number">{String(index + 1).padStart(2, '0')}</span>
+				<li key={service.id} className="card card--interactive services-list__card">
+					<span className="leaf-number">{String(index + 1).padStart(2, '0')}</span>
 					<h3>{service.title}</h3>
 					<p>{service.description}</p>
 					{service.highlights.length > 0 && (
-						<ul className="services-list__highlights">
+						<ul className="highlight-list">
 							{service.highlights.map((highlight) => (
 								<li key={highlight}>{highlight}</li>
 							))}
