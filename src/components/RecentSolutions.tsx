@@ -36,7 +36,7 @@ export default function RecentSolutions() {
 		setError('');
 
 		try {
-			const response = await fetch('/api/solutions?limit=3');
+			const response = await fetch('/api/solutions?limit=5');
 			if (!response.ok) {
 				throw new Error(`HTTP ${response.status}`);
 			}
