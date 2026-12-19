@@ -176,20 +176,18 @@ export default function ProductFilter() {
 										)}
 									</div>
 
-									<div className="product-card__body">
-										<p className="product-card__category">
-											{product.category?.name ?? 'Sin categoría'}
-										</p>
-										<h3>{product.name}</h3>
-										<p>{product.description}</p>
-										<p className="product-card__meta">
-											{product.sku && <span>Ref. {product.sku}</span>}
-											<span>
-												{availabilityLabels[product.availability] ??
-													product.availability}
-											</span>
-										</p>
-									</div>
+									<p className="product-card__category">
+										{product.category?.name ?? 'Sin categoría'}
+									</p>
+									<h3>{product.name}</h3>
+									<p className="product-card__description">{product.description}</p>
+									<p className="product-card__meta">
+										{product.sku && <span>Ref. {product.sku}</span>}
+										<span>
+											{availabilityLabels[product.availability] ??
+												product.availability}
+										</span>
+									</p>
 								</a>
 							</li>
 						);

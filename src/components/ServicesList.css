@@ -1,15 +1,16 @@
 .services-list {
 	display: grid;
-	gap: clamp(1rem, 2.5cqi, 2rem);
+	column-gap: clamp(1rem, 2.5cqi, 2rem);
+	row-gap: clamp(1.35rem, 2.5cqi, 1.85rem);
 	grid-template-columns: minmax(0, 1fr);
 }
 
 .services-list__card {
 	position: relative;
 	display: grid;
-	gap: 0.7rem;
-	align-content: start;
-	height: 100%;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	row-gap: 0.7rem;
 	padding: clamp(1.25rem, 3.5cqi, 1.75rem);
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
@@ -53,7 +54,6 @@
 .services-list__highlights {
 	display: grid;
 	gap: 0.4rem;
-	margin-top: 0.3rem;
 	padding-top: 0.85rem;
 	border-top: 1px solid var(--color-border);
 	font-size: 0.87rem;
@@ -130,13 +130,13 @@
 @container page (min-width: 40rem) {
 	.services-list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		column-gap: 1.5rem;
 	}
 }
 
 @container page (min-width: 60rem) {
 	.services-list {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 2rem;
+		column-gap: 2rem;
 	}
 }
