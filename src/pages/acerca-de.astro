@@ -69,6 +69,72 @@ import Layout from '../layouts/Layout.astro';
 	</section>
 
 	<section class="section">
+		<div class="container split-layout">
+			<div class="about-copy">
+				<p class="section__eyebrow">Preguntas frecuentes</p>
+				<h2 class="section__title">Resolvemos tus dudas</h2>
+				<p class="section__text">
+					Estas son las preguntas que más nos hacen sobre nuestro servicio técnico. Si no
+					encuentras la respuesta que buscas, escríbenos y te ayudamos.
+				</p>
+			</div>
+			<div class="faq-list">
+				<details class="faq-item" open>
+					<summary class="faq-item__question">
+						¿Qué tipo de equipos reparáis?
+					</summary>
+					<p class="faq-item__answer">
+						Trabajamos con aparatología estética de centros y clínicas: equipos de luz
+						pulsada intensa, láser de diodo, radiofrecuencia, criolipólisis y otros
+						dispositivos habituales del sector. Si tienes dudas sobre un equipo concreto,
+						consúltanos.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Ofrecéis mantenimiento preventivo?
+					</summary>
+					<p class="faq-item__answer">
+						Sí. Además de reparar averías, realizamos revisiones preventivas para mantener
+						los equipos en buen estado y reducir el riesgo de incidencias. Podemos adaptar la
+						revisión a las necesidades de tu centro y de cada equipo.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Suministráis los recambios necesarios?
+					</summary>
+					<p class="faq-item__answer">
+						Cuando es necesario sustituir una pieza, buscamos el recambio adecuado para tu
+						equipo y te explicamos la solución antes de intervenir, para que sepas en todo
+						momento qué necesita tu dispositivo.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Cómo se calcula el precio del servicio?
+					</summary>
+					<p class="faq-item__answer">
+						Trabajamos con una tarifa horaria para diagnóstico y mantenimiento. Te
+						confirmaremos el importe antes de intervenir, y cualquier recambio o
+						desplazamiento se acordará previamente mediante presupuesto.
+					</p>
+				</details>
+				<details class="faq-item">
+					<summary class="faq-item__question">
+						¿Cómo puedo solicitar una revisión o reparación?
+					</summary>
+					<p class="faq-item__answer">
+						Puedes contactarnos a través del formulario de contacto o por teléfono. Nos
+						indicarás el equipo, la incidencia y la ubicación de tu centro, y te
+						responderemos con los siguientes pasos.
+					</p>
+				</details>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
 		<div class="container">
 			<div class="cta-band">
 				<div>
@@ -127,6 +193,73 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.service-card__text {
+		color: var(--color-muted);
+		font-size: 0.96rem;
+	}
+
+	.faq-list {
+		display: grid;
+		gap: 0.85rem;
+		min-width: 0;
+	}
+
+	.faq-item {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-soft);
+		overflow: hidden;
+		transition:
+			border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+			box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item[open] {
+		border-color: var(--color-primary-soft-strong);
+	}
+
+	.faq-item__question {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.1rem 1.25rem;
+		font-weight: 700;
+		color: var(--color-text);
+		cursor: pointer;
+		list-style: none;
+		transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item__question::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-item__question::after {
+		content: '+';
+		display: inline-grid;
+		place-items: center;
+		flex: 0 0 auto;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--color-primary-soft);
+		color: var(--color-primary-dark);
+		font-size: 1.15rem;
+		line-height: 1;
+		transition: transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+	}
+
+	.faq-item[open] .faq-item__question::after {
+		transform: rotate(45deg);
+	}
+
+	.faq-item__question:hover {
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.faq-item__answer {
+		padding: 0 1.25rem 1.25rem;
 		color: var(--color-muted);
 		font-size: 0.96rem;
 	}
