@@ -1,17 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm';
-import {
-	ADDRESS,
-	ADDRESS_SHORT,
-	BUSINESS_HOURS,
-	WHATSAPP_DISPLAY,
-	buildWhatsAppUrl,
-} from '../config/contact';
+import { ADDRESS, BUSINESS_HOURS, WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../config/contact';
 
 const whatsappUrl = buildWhatsAppUrl();
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
-const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`;
 ---
 
 <Layout
@@ -29,12 +22,12 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 		</div>
 	</header>
 
-	<section class="section">
+	<section class="section" aria-labelledby="contact-form-title">
 		<div class="container">
 			<div class="card contact-form">
 				<div class="contact-form__intro">
 					<p class="eyebrow">Contacto por WhatsApp</p>
-					<h2>Prepara tu mensaje</h2>
+					<h2 id="contact-form-title">Prepara tu mensaje</h2>
 					<p>
 						Completa los datos y abriremos WhatsApp con el mensaje listo para enviar al{' '}
 						{WHATSAPP_DISPLAY}.
@@ -45,41 +38,46 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section" aria-labelledby="location-title">
 		<div class="container">
-			<div class="section__header">
-				<p class="section__eyebrow">Ubicación</p>
-				<h2 class="section__title">Dónde estamos</h2>
-				<p class="section__text">{ADDRESS}</p>
-			</div>
+			<div class="card contact-location">
+				<div class="contact-location__heading">
+					<p class="eyebrow">Ubicación</p>
+					<h2 id="location-title">Dónde estamos</h2>
+					<p>
+						Consulta la dirección y el horario de atención de Qtech, o escríbenos si
+						necesitas indicaciones para llegar.
+					</p>
+				</div>
 
-			<div class="card contact-map">
-				<iframe
-					class="contact-map__frame"
-					src={mapEmbedUrl}
-					title={`Mapa de ubicación de Qtech en ${ADDRESS_SHORT}`}
-					loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade"
-					allowfullscreen
-				></iframe>
-
-				<div class="contact-map__info">
-					<h3>Qtech</h3>
-					<p>{ADDRESS}</p>
-					<p>{BUSINESS_HOURS}</p>
-					<div class="contact-map__actions">
-						<a class="btn btn--secondary" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-							Abrir en Google Maps
-						</a>
-						<a
-							class="btn btn--primary"
-							href={whatsappUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							WhatsApp {WHATSAPP_DISPLAY}
-						</a>
+				<dl class="contact-location__details">
+					<div class="contact-location__item">
+						<dt>Dirección</dt>
+						<dd><address>{ADDRESS}</address></dd>
 					</div>
+					<div class="contact-location__item">
+						<dt>Horario de atención</dt>
+						<dd>{BUSINESS_HOURS}</dd>
+					</div>
+				</dl>
+
+				<div class="contact-location__actions">
+					<a
+						class="btn btn--secondary"
+						href={mapsUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Abrir en Google Maps
+					</a>
+					<a
+						class="btn btn--primary"
+						href={whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						WhatsApp {WHATSAPP_DISPLAY}
+					</a>
 				</div>
 			</div>
 		</div>
@@ -87,64 +85,82 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 </Layout>
 
 <style>
-	.contact-form {
+	.contact-form,
+	.contact-location {
 		width: 100%;
 		max-width: 46rem;
 		margin-inline: auto;
 	}
 
-	.contact-map {
+	.contact-location {
 		display: grid;
 		gap: 1.25rem;
-		padding: 1rem;
+		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
+		background:
+			linear-gradient(
+				145deg,
+				color-mix(in srgb, var(--color-primary-soft) 75%, transparent),
+				transparent 65%
+			),
+			var(--color-surface);
 	}
 
-	.contact-map__frame {
-		width: 100%;
-		height: 320px;
-		border: 0;
-		border-radius: var(--radius-sm);
-		background: var(--color-primary-soft);
-	}
-
-	.contact-map__info {
+	.contact-location__heading {
 		display: grid;
-		gap: 0.4rem;
-		align-content: start;
-		padding: 0.5rem 0.5rem 0.75rem;
+		gap: 0.35rem;
 	}
 
-	.contact-map__info h3 {
-		font-size: 1.25rem;
+	.contact-location__heading h2 {
+		font-size: clamp(1.35rem, 2.5cqi + 0.6rem, 1.65rem);
 	}
 
-	.contact-map__info p {
+	.contact-location__heading > p:last-child {
 		font-size: 0.94rem;
 		color: var(--color-muted);
 	}
 
-	.contact-map__actions {
+	.contact-location__details {
+		display: grid;
+		gap: 1rem;
+		margin: 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.contact-location__item {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.contact-location__item dt {
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-primary-dark);
+	}
+
+	.contact-location__item dd {
+		margin: 0;
+		font-size: 0.96rem;
+		color: var(--color-text);
+	}
+
+	.contact-location__item address {
+		font-style: normal;
+	}
+
+	.contact-location__actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-top: 0.65rem;
+		margin-top: 0.25rem;
 	}
 
-	@media (min-width: 56rem) {
-		.contact-map {
-			grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-			align-items: stretch;
-			padding: 1.25rem;
-			gap: 1.75rem;
-		}
-
-		.contact-map__frame {
-			height: 360px;
-		}
-
-		.contact-map__info {
-			align-content: center;
-			padding: 0.5rem;
+	@media (min-width: 40rem) {
+		.contact-location__details {
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+			gap: 1.5rem;
 		}
 	}
 </style>

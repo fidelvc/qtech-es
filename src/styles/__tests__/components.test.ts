@@ -99,7 +99,7 @@ test('las tarjetas compartidas usan card y card--interactive', () => {
 		['src/components/RecentSolutions.tsx', /className="card card--compact card--interactive card--lift-sm recent-solutions__item"/],
 		['src/pages/index.astro', /class="card pricing__price-card"/],
 		['src/pages/servicios.astro', /class="card steps__item"/],
-		['src/pages/contacto.astro', /class="card contact-map"/],
+		['src/pages/contacto.astro', /class="card contact-location"/],
 	];
 
 	for (const [file, pattern] of expectations) {
