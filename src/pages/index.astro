@@ -452,7 +452,6 @@ import RecentSolutions from '../components/RecentSolutions';
 		offset-anchor: center;
 		offset-rotate: 0deg;
 		offset-distance: var(--orbit-start, 0%);
-		animation: hero-orbit 28s linear infinite;
 	}
 
 	.hero__chip-inner {
@@ -505,18 +504,8 @@ import RecentSolutions from '../components/RecentSolutions';
 		}
 	}
 
-	@keyframes hero-orbit {
-		from {
-			offset-distance: var(--orbit-start, 0%);
-		}
-		to {
-			offset-distance: calc(var(--orbit-start, 0%) + 100%);
-		}
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		:global(.hero__mark),
-		.hero__chip {
+		:global(.hero__mark) {
 			animation: none;
 		}
 	}
