@@ -1,5 +1,10 @@
 # build output
 dist/
+/.amplify/
+
+# amplify local state/secrets
+.secrets/
+amplify.local.json
 
 # generated types
 .astro/
@@ -15,7 +20,12 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.*
+!.env.example
 .env.production
+
+# typescript
+*.tsbuildinfo
 
 # macOS-specific files
 .DS_Store

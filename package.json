@@ -2,14 +2,31 @@
   "name": "qtech-es",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run api:build && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "build:packages": "npm run build -w @qtech/shared && npm run build -w @qtech/db",
+    "api:dev": "npm run build:packages && npm run dev -w @qtech/api",
+    "api:build": "npm run build:packages && npm run build -w @qtech/api",
+    "api:start": "npm run start -w @qtech/api",
+    "api:test": "npm run build:packages && npm run test -w @qtech/api",
+    "api:typecheck": "npm run build:packages && npm run typecheck -w @qtech/api",
+    "db:generate": "npm run generate -w @qtech/db",
+    "db:migrate": "npm run migrate -w @qtech/db",
+    "db:seed": "npm run seed -w @qtech/db",
+    "db:studio": "npm run studio -w @qtech/db",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -18,5 +35,8 @@
     "astro": "^7.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@aws-amplifygen3/adapter-nodejs": "^1.0.0"
   }
 }
