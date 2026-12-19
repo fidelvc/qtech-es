@@ -30,58 +30,7 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 	</header>
 
 	<section class="section">
-		<div class="container split-layout">
-			<div class="contact-info">
-				<h2 class="section__title">Solicita una revisión o presupuesto</h2>
-				<p class="section__text">
-					Escríbenos por WhatsApp con los datos de tu centro y una descripción del equipo o
-					avería. Puedes preparar el mensaje desde el formulario o escribirnos directamente.
-				</p>
-
-				<ul class="contact-info__list">
-					<li class="card">
-						<strong>Servicio técnico</strong>
-						<span>Mantenimiento y reparación de aparatología estética.</span>
-					</li>
-					<li class="card">
-						<strong>Centros de estética</strong>
-						<span>Atendemos centros de estética y profesionales del sector.</span>
-					</li>
-					<li class="card">
-						<strong>Horario de atención</strong>
-						<span>{BUSINESS_HOURS}.</span>
-					</li>
-					<li class="card">
-						<strong>Dirección</strong>
-						<span>
-							<a href={mapsUrl} target="_blank" rel="noopener noreferrer">{ADDRESS}</a>
-						</span>
-					</li>
-					<li class="card">
-						<strong>WhatsApp</strong>
-						<span>
-							<a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-								{WHATSAPP_DISPLAY}
-							</a>
-						</span>
-					</li>
-				</ul>
-
-				<a
-					class="btn btn--primary contact-info__direct"
-					href={whatsappUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Escribir directamente por WhatsApp
-				</a>
-				<p class="contact-info__note">
-					Se abrirá WhatsApp con un mensaje preparado. Consulta nuestros{' '}
-					<a href="/terminos">términos y condiciones</a> y nuestra{' '}
-					<a href="/privacidad">política de privacidad</a>.
-				</p>
-			</div>
-
+		<div class="container">
 			<div class="card contact-form">
 				<div class="contact-form__intro">
 					<p class="eyebrow">Contacto por WhatsApp</p>
@@ -138,57 +87,10 @@ const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS
 </Layout>
 
 <style>
-	.contact-info {
-		display: grid;
-		gap: 1.25rem;
-		align-content: start;
-		justify-items: start;
-	}
-
-	.contact-info__list {
-		display: grid;
-		gap: 1rem;
+	.contact-form {
 		width: 100%;
-	}
-
-	.contact-info__list li {
-		display: grid;
-		gap: 0.15rem;
-		padding: 1.1rem 1.25rem;
-		border-radius: 18px 18px 4px 18px;
-	}
-
-	.contact-info__list strong {
-		color: var(--color-accent);
-	}
-
-	.contact-info__list span {
-		color: var(--color-muted);
-		font-size: 0.94rem;
-	}
-
-	.contact-info__list a {
-		color: var(--color-primary);
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.contact-info__list a:hover {
-		text-decoration: underline;
-	}
-
-	.contact-info__direct {
-		justify-self: start;
-	}
-
-	.contact-info__note {
-		font-size: 0.84rem;
-		color: var(--color-muted);
-	}
-
-	.contact-info__note a {
-		color: var(--color-primary);
-		font-weight: 600;
+		max-width: 46rem;
+		margin-inline: auto;
 	}
 
 	.contact-map {
