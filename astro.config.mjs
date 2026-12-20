@@ -6,6 +6,10 @@ import react from '@astrojs/react';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://qtech.es',
+  server: {
+    host: true,
+    port: 4321,
+  },
   integrations: [react()],
   fonts: [
     {
