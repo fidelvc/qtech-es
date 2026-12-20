@@ -118,34 +118,32 @@ export default function ContactForm() {
 
 	return (
 		<form className="contact-form__form" onSubmit={handleSubmit} noValidate>
-			<div className="contact-form__row">
-				<label className="form-field">
-					<span>Nombre y apellidos *</span>
-					<input
-						className="form-control"
-						type="text"
-						name="name"
-						autoComplete="name"
-						value={form.name}
-						onChange={(event) => updateField('name', event.target.value)}
-						placeholder="Tu nombre"
-						required
-					/>
-				</label>
+			<label className="form-field">
+				<span>Nombre y apellidos *</span>
+				<input
+					className="form-control"
+					type="text"
+					name="name"
+					autoComplete="name"
+					value={form.name}
+					onChange={(event) => updateField('name', event.target.value)}
+					placeholder="Tu nombre"
+					required
+				/>
+			</label>
 
-				<label className="form-field">
-					<span>Centro de estética</span>
-					<input
-						className="form-control"
-						type="text"
-						name="center"
-						autoComplete="organization"
-						value={form.center}
-						onChange={(event) => updateField('center', event.target.value)}
-						placeholder="Nombre de tu centro"
-					/>
-				</label>
-			</div>
+			<label className="form-field">
+				<span>Centro de estética</span>
+				<input
+					className="form-control"
+					type="text"
+					name="center"
+					autoComplete="organization"
+					value={form.center}
+					onChange={(event) => updateField('center', event.target.value)}
+					placeholder="Nombre de tu centro"
+				/>
+			</label>
 
 			<label className="form-field">
 				<span>Motivo</span>
