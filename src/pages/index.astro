@@ -34,16 +34,49 @@ import RecentSolutions from '../components/RecentSolutions';
 				<span class="hero__glow"></span>
 				<Logo class="hero__mark" />
 				<div class="hero__orbit">
-					<span class="hero__ring hero__ring--outer"></span>
-					<span class="hero__ring hero__ring--outermost"></span>
-					<span class="hero__ring"></span>
+					<span class="hero__ring hero__ring--outer">
+						<svg class="hero__ring-svg" viewBox="0 0 100 72" aria-hidden="true" focusable="false">
+							<ellipse
+								class="hero__ring-line"
+								cx="50"
+								cy="36"
+								rx="49.5"
+								ry="35.64"
+								pathLength="100"
+							/>
+						</svg>
+					</span>
+					<span class="hero__ring hero__ring--outermost">
+						<svg class="hero__ring-svg" viewBox="0 0 100 72" aria-hidden="true" focusable="false">
+							<ellipse
+								class="hero__ring-line"
+								cx="50"
+								cy="36"
+								rx="49.5"
+								ry="35.64"
+								pathLength="100"
+							/>
+						</svg>
+					</span>
+					<span class="hero__ring">
+						<svg class="hero__ring-svg" viewBox="0 0 100 72" aria-hidden="true" focusable="false">
+							<ellipse
+								class="hero__ring-line"
+								cx="50"
+								cy="36"
+								rx="49.5"
+								ry="35.64"
+								pathLength="100"
+							/>
+						</svg>
+					</span>
 					<div class="hero__chip" style="--orbit-start: 0%; --orbit-factor: 1">
 						<span>Centros médicos</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 33.333%; --orbit-factor: 0.58">
+					<div class="hero__chip" style="--orbit-start: 33.333%; --orbit-factor: 0.5">
 						<span>Centros de estética</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 66.667%; --orbit-factor: 0.2">
+					<div class="hero__chip" style="--orbit-start: 66.667%; --orbit-factor: 0.04">
 						<span>Esteticistas</span>
 					</div>
 				</div>
@@ -342,7 +375,7 @@ import RecentSolutions from '../components/RecentSolutions';
 
 	.hero__visual {
 		--orbit-squash: 0.72;
-		--orbit-edge: 3.5rem;
+		--orbit-edge: 3.75rem;
 		position: relative;
 		display: grid;
 		place-items: center;
@@ -367,19 +400,33 @@ import RecentSolutions from '../components/RecentSolutions';
 	.hero__ring {
 		position: absolute;
 		inset: calc(var(--orbit-edge) * var(--orbit-squash)) var(--orbit-edge);
-		border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
-		border-radius: 50%;
+		color: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent);
 	}
 
 	.hero__ring--outer {
-		inset: calc(var(--orbit-edge) * 0.58 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.58);
-		border-color: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+		inset: calc(var(--orbit-edge) * 0.5 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.5);
+		color: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
 	}
 
 	.hero__ring--outermost {
-		inset: calc(var(--orbit-edge) * 0.2 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.2);
-		border-style: solid;
-		border-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+		inset: calc(var(--orbit-edge) * 0.04 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.04);
+		color: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+	}
+
+	.hero__ring-svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	.hero__ring-line {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-dasharray: 0.01 4.8;
+		vector-effect: non-scaling-stroke;
 	}
 
 	:global(.hero__mark) {
@@ -457,10 +504,6 @@ import RecentSolutions from '../components/RecentSolutions';
 		.hero__inner {
 			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 			gap: 3rem;
-		}
-
-		.hero__visual {
-			--orbit-edge: 3rem;
 		}
 
 		:global(.hero__mark) {
