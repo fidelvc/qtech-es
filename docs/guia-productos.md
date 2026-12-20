@@ -894,7 +894,7 @@ Según las normas del repositorio, haz un commit por cambio relevante. Para desp
 Después del despliegue, ejecuta el seed de producción y empuja el commit al remoto:
 
 ```sh
-aws amplifygen3 deploy --app qtech-es -e production --region us-east-1 --profile qtech-es
-aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region us-east-1 --profile qtech-es
+aws amplifygen3 deploy --app qtech-es -e production --region eu-west-1 --profile qtech-es
+aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region eu-west-1 --profile qtech-es
 git push
 ```
