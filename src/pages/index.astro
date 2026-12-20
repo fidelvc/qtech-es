@@ -36,62 +36,13 @@ import RecentSolutions from '../components/RecentSolutions';
 				<div class="hero__orbit">
 					<span class="hero__ring"></span>
 					<div class="hero__chip" style="--orbit-start: 0%">
-						<div class="hero__chip-inner">
-							<span class="hero__chip-icon">
-								<svg
-									viewBox="0 0 256 256"
-									xmlns="http://www.w3.org/2000/svg"
-									fill="currentColor"
-									aria-hidden="true"
-									focusable="false"
-								>
-									<path d="M104 40h48v64h64v48h-64v64h-48v-64H40v-48h64V40Z" />
-								</svg>
-							</span>
-							<span class="hero__chip-copy">
-								<strong>Centros médicos</strong>
-							</span>
-						</div>
+						<strong>Centros médicos</strong>
 					</div>
 					<div class="hero__chip" style="--orbit-start: 33.333%">
-						<div class="hero__chip-inner">
-							<span class="hero__chip-icon">
-								<svg
-									viewBox="0 0 256 256"
-									xmlns="http://www.w3.org/2000/svg"
-									fill="currentColor"
-									aria-hidden="true"
-									focusable="false"
-								>
-									<path
-										d="M98.699,148.192L94.879,154.94C93.357,157.628 93.816,161.002 96,163.186C98.184,165.37 101.557,165.829 104.245,164.307L110.994,160.486L118.633,188.061C119.8,192.271 123.632,195.186 128,195.186C132.368,195.186 136.2,192.271 137.367,188.061L145.006,160.486L151.755,164.307C154.443,165.829 157.816,165.37 160,163.186C162.184,161.002 162.643,157.628 161.121,154.94L157.301,148.192L184.876,140.552C189.085,139.386 192,135.554 192,131.186C192,126.817 189.085,122.986 184.876,121.819L157.301,114.18L161.121,107.431C162.643,104.743 162.184,101.37 160,99.186C157.816,97.002 154.443,96.543 151.755,98.065L145.006,101.885L137.367,74.31C136.2,70.1 132.368,67.186 128,67.186C123.632,67.186 119.8,70.1 118.633,74.31L110.994,101.885L104.245,98.065C101.557,96.543 98.184,97.002 96,99.186C93.816,101.37 93.357,104.743 94.879,107.431L98.699,114.18L71.124,121.819C66.915,122.986 64,126.817 64,131.186C64,135.554 66.915,139.386 71.124,140.552L98.699,148.192Z"
-									/>
-								</svg>
-							</span>
-							<span class="hero__chip-copy">
-								<strong>Centros de estética</strong>
-							</span>
-						</div>
+						<strong>Centros de estética</strong>
 					</div>
 					<div class="hero__chip" style="--orbit-start: 66.667%">
-						<div class="hero__chip-inner">
-							<span class="hero__chip-icon">
-								<svg
-									viewBox="0 0 256 256"
-									xmlns="http://www.w3.org/2000/svg"
-									fill="currentColor"
-									aria-hidden="true"
-									focusable="false"
-								>
-									<path
-										d="M128 128a48 48 0 1 0 0-96a48 48 0 0 0 0 96Zm0 20c-45.8 0-84 26.7-84 60v8a8 8 0 0 0 8 8h152a8 8 0 0 0 8-8v-8c0-33.3-38.2-60-84-60Z"
-									/>
-								</svg>
-							</span>
-							<span class="hero__chip-copy">
-								<strong>Esteticistas</strong>
-							</span>
-						</div>
+						<strong>Esteticistas</strong>
 					</div>
 				</div>
 			</div>
@@ -452,45 +403,10 @@ import RecentSolutions from '../components/RecentSolutions';
 		offset-anchor: center;
 		offset-rotate: 0deg;
 		offset-distance: var(--orbit-start, 0%);
-	}
-
-	.hero__chip-inner {
-		display: flex;
-		align-items: center;
-		gap: 0.38rem;
-		padding: 0.42rem 0.55rem;
-		border: 1px solid var(--color-border);
-		border-radius: 14px;
-		background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 94%, transparent);
-		box-shadow: 0 18px 36px -22px light-dark(rgba(27, 34, 97, 0.5), rgba(0, 0, 0, 0.75));
-		backdrop-filter: blur(8px);
-	}
-
-	.hero__chip-icon {
-		display: grid;
-		place-items: center;
-		width: 1.55rem;
-		height: 1.55rem;
-		flex: 0 0 auto;
-		border-radius: 8px;
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
-	}
-
-	.hero__chip-icon :global(svg) {
-		width: 0.85rem;
-		height: 0.85rem;
-	}
-
-	.hero__chip-copy {
-		display: grid;
-		min-width: 0;
+		font-size: 0.75rem;
 		line-height: 1.2;
-	}
-
-	.hero__chip-copy strong {
-		font-size: 0.68rem;
 		color: var(--color-accent);
+		opacity: 0.55;
 		white-space: nowrap;
 	}
 
@@ -517,25 +433,8 @@ import RecentSolutions from '../components/RecentSolutions';
 	}
 
 	@media (min-width: 768px) {
-		.hero__chip-inner {
-			gap: 0.65rem;
-			padding: 0.65rem 0.85rem;
-			border-radius: 18px 18px 4px 18px;
-		}
-
-		.hero__chip-icon {
-			width: 2.15rem;
-			height: 2.15rem;
-			border-radius: 12px 12px 3px 12px;
-		}
-
-		.hero__chip-icon :global(svg) {
-			width: 1.15rem;
-			height: 1.15rem;
-		}
-
-		.hero__chip-copy strong {
-			font-size: 0.82rem;
+		.hero__chip {
+			font-size: 0.85rem;
 		}
 	}
 
