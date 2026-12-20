@@ -34,6 +34,8 @@ import RecentSolutions from '../components/RecentSolutions';
 				<span class="hero__glow"></span>
 				<Logo class="hero__mark" />
 				<div class="hero__orbit">
+					<span class="hero__ring hero__ring--outer"></span>
+					<span class="hero__ring hero__ring--outermost"></span>
 					<span class="hero__ring"></span>
 					<div class="hero__chip" style="--orbit-start: 0%">
 						<strong>Centros médicos</strong>
@@ -367,6 +369,17 @@ import RecentSolutions from '../components/RecentSolutions';
 		inset: calc(var(--orbit-edge) * var(--orbit-squash)) var(--orbit-edge);
 		border: 1px dashed color-mix(in srgb, var(--md-sys-color-primary) 32%, transparent);
 		border-radius: 50%;
+	}
+
+	.hero__ring--outer {
+		inset: calc(var(--orbit-edge) * 0.58 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.58);
+		border-color: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+	}
+
+	.hero__ring--outermost {
+		inset: calc(var(--orbit-edge) * 0.2 * var(--orbit-squash)) calc(var(--orbit-edge) * 0.2);
+		border-style: solid;
+		border-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
 	}
 
 	:global(.hero__mark) {
