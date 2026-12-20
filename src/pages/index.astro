@@ -37,14 +37,14 @@ import RecentSolutions from '../components/RecentSolutions';
 					<span class="hero__ring hero__ring--outer"></span>
 					<span class="hero__ring hero__ring--outermost"></span>
 					<span class="hero__ring"></span>
-					<div class="hero__chip" style="--orbit-start: 0%">
-						<strong>Centros médicos</strong>
+					<div class="hero__chip" style="--orbit-start: 0%; --orbit-factor: 1">
+						<span>Centros médicos</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 33.333%">
-						<strong>Centros de estética</strong>
+					<div class="hero__chip" style="--orbit-start: 33.333%; --orbit-factor: 0.58">
+						<span>Centros de estética</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 66.667%">
-						<strong>Esteticistas</strong>
+					<div class="hero__chip" style="--orbit-start: 66.667%; --orbit-factor: 0.2">
+						<span>Esteticistas</span>
 					</div>
 				</div>
 			</div>
@@ -409,14 +409,15 @@ import RecentSolutions from '../components/RecentSolutions';
 		left: 0;
 		width: max-content;
 		offset-path: ellipse(
-			calc(50% - var(--orbit-edge))
-			calc(50% - var(--orbit-edge) * var(--orbit-squash))
+			calc(50% - var(--orbit-edge) * var(--orbit-factor, 1))
+			calc(50% - var(--orbit-edge) * var(--orbit-factor, 1) * var(--orbit-squash))
 			at 50% 50%
 		);
 		offset-anchor: center;
 		offset-rotate: 0deg;
 		offset-distance: var(--orbit-start, 0%);
 		font-size: 0.75rem;
+		font-weight: 400;
 		line-height: 1.2;
 		color: var(--color-accent);
 		opacity: 0.55;
