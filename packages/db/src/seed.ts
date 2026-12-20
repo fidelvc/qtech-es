@@ -18,7 +18,9 @@ const databaseUrl =
 
 const categoriesSeed = [
 	{ slug: 'lamparas', name: 'Lámparas' },
-	{ slug: 'manipulos', name: 'Manípulos' },
+	{ slug: 'filtros', name: 'Filtros' },
+	{ slug: 'embudos', name: 'Embudos' },
+	{ slug: 'manipulos', name: 'Manípulos enchufables' },
 	{ slug: 'pedales', name: 'Pedales' },
 ];
 
@@ -78,6 +80,7 @@ const productsSeed = [
 		slug: 'lampara-ipl-400k',
 		name: 'Lámpara IPL 400.000 disparos',
 		categorySlug: 'lamparas',
+		deviceTypeSlug: 'ipl',
 		description:
 			'Lámpara de recambio IPL de 400.000 disparos compatible con equipos de depilación IPL.',
 		model: 'IPL-400K',
@@ -97,6 +100,7 @@ const productsSeed = [
 		slug: 'lampara-shr-300k',
 		name: 'Lámpara SHR 300.000 disparos',
 		categorySlug: 'lamparas',
+		deviceTypeSlug: 'ipl',
 		description:
 			'Lámpara de recambio SHR de 300.000 disparos para equipos de luz pulsada intensa.',
 		model: 'SHR-300K',
@@ -116,6 +120,7 @@ const productsSeed = [
 		slug: 'lampara-laser-diodo-808nm',
 		name: 'Lámpara láser de diodo 808 nm',
 		categorySlug: 'lamparas',
+		deviceTypeSlug: 'laser-diodo',
 		description:
 			'Lámpara de recambio para equipos de láser de diodo de 808 nm.',
 		model: 'DIO-808NM',
@@ -133,10 +138,11 @@ const productsSeed = [
 	},
 	{
 		slug: 'manipulo-ipl',
-		name: 'Manípulo IPL',
+		name: 'Manípulo enchufable IPL',
 		categorySlug: 'manipulos',
+		deviceTypeSlug: 'ipl',
 		description:
-			'Manípulo de recambio con cable y conector para equipos IPL de centro de estética.',
+			'Manípulo enchufable de recambio con cable y conector para equipos IPL de centro de estética.',
 		model: 'IPL-01',
 		sku: 'QT-MAN-IPL01',
 		price: null,
@@ -146,7 +152,7 @@ const productsSeed = [
 		images: [
 			{
 				url: '/images/products/manipulo-ipl.svg',
-				alt: 'Manípulo IPL',
+				alt: 'Manípulo enchufable IPL',
 			},
 		] as { url: string; alt: string }[],
 	},
@@ -154,6 +160,7 @@ const productsSeed = [
 		slug: 'manipulo-laser-diodo',
 		name: 'Manípulo láser de diodo',
 		categorySlug: 'manipulos',
+		deviceTypeSlug: 'laser-diodo',
 		description:
 			'Manípulo completo de recambio para equipos de láser de diodo.',
 		model: 'DIO-01',
@@ -173,6 +180,7 @@ const productsSeed = [
 		slug: 'manipulo-emsculpt',
 		name: 'Manípulo EMSculpt',
 		categorySlug: 'manipulos',
+		deviceTypeSlug: 'emsculpt',
 		description:
 			'Manípulo de tratamiento de recambio para equipos EMSculpt.',
 		model: 'EMSC-01',
@@ -192,6 +200,7 @@ const productsSeed = [
 		slug: 'pedal-neumatico',
 		name: 'Pedal de control neumático',
 		categorySlug: 'pedales',
+		deviceTypeSlug: 'otros',
 		description:
 			'Pedal de control por aire para equipos de estética, con conexión neumática.',
 		model: 'NEU-01',
@@ -211,6 +220,7 @@ const productsSeed = [
 		slug: 'pedal-doble-pulsador',
 		name: 'Pedal de control de doble pulsador',
 		categorySlug: 'pedales',
+		deviceTypeSlug: 'otros',
 		description:
 			'Pedal de doble pulsador compatible con equipos de estética y aparatología.',
 		model: 'DUAL-01',
@@ -223,6 +233,66 @@ const productsSeed = [
 			{
 				url: '/images/products/pedal-doble-pulsador.svg',
 				alt: 'Pedal de control de doble pulsador',
+			},
+		] as { url: string; alt: string }[],
+	},
+	{
+		slug: 'filtro-agua-ipl',
+		name: 'Filtro de agua IPL',
+		categorySlug: 'filtros',
+		deviceTypeSlug: 'ipl',
+		description:
+			'Filtro de agua para el circuito de refrigeración de equipos IPL, con conexiones estándar.',
+		model: 'FIL-IPL-01',
+		sku: 'QT-FIL-AGUA01',
+		price: null,
+		availability: 'disponible' as const,
+		featured: false,
+		sortOrder: 9,
+		images: [
+			{
+				url: '/images/products/filtro-agua-ipl.svg',
+				alt: 'Filtro de agua IPL',
+			},
+		] as { url: string; alt: string }[],
+	},
+	{
+		slug: 'filtro-optico-ipl',
+		name: 'Filtro óptico IPL',
+		categorySlug: 'filtros',
+		deviceTypeSlug: 'ipl',
+		description:
+			'Filtro óptico de recambio para manípulos IPL, pensado para proteger la lámpara y mantener la calidad del haz.',
+		model: 'FIL-IPL-OPT',
+		sku: 'QT-FIL-OPT01',
+		price: null,
+		availability: 'consultar' as const,
+		featured: false,
+		sortOrder: 10,
+		images: [
+			{
+				url: '/images/products/filtro-optico-ipl.svg',
+				alt: 'Filtro óptico IPL',
+			},
+		] as { url: string; alt: string }[],
+	},
+	{
+		slug: 'embudo-ipl',
+		name: 'Embudo de refrigeración IPL',
+		categorySlug: 'embudos',
+		deviceTypeSlug: 'ipl',
+		description:
+			'Embudo de llenado y reposición de agua para el depósito de equipos IPL.',
+		model: 'EMB-IPL-01',
+		sku: 'QT-EMB-IPL01',
+		price: null,
+		availability: 'bajo-pedido' as const,
+		featured: false,
+		sortOrder: 11,
+		images: [
+			{
+				url: '/images/products/embudo-ipl.svg',
+				alt: 'Embudo de refrigeración IPL',
 			},
 		] as { url: string; alt: string }[],
 	},
@@ -705,12 +775,14 @@ async function main() {
 
 			for (const product of productsSeed) {
 				const categoryId = categoryIdBySlug.get(product.categorySlug) ?? null;
+				const deviceTypeId = deviceTypeIdBySlug.get(product.deviceTypeSlug) ?? null;
 				const [saved] = await tx
 					.insert(products)
 					.values({
 						slug: product.slug,
 						name: product.name,
 						categoryId,
+						deviceTypeId,
 						description: product.description,
 						model: product.model,
 						sku: product.sku,
@@ -724,6 +796,7 @@ async function main() {
 						set: {
 							name: product.name,
 							categoryId,
+							deviceTypeId,
 							description: product.description,
 							model: product.model,
 							sku: product.sku,

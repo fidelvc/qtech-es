@@ -7,6 +7,14 @@ interface ApiCategory {
 	name: string;
 }
 
+interface ApiDeviceType {
+	id: number;
+	slug: string;
+	name: string;
+	description: string;
+	sortOrder: number;
+}
+
 interface ApiProductImage {
 	id: number;
 	url: string;
@@ -26,6 +34,7 @@ interface ApiProduct {
 	featured: boolean;
 	sortOrder: number;
 	category: ApiCategory | null;
+	deviceType: ApiDeviceType | null;
 	images: ApiProductImage[];
 }
 
@@ -150,6 +159,12 @@ export default function ProductDetail() {
 					<p className="product-detail__description">{product.description}</p>
 
 					<dl className="product-detail__facts">
+						{product.deviceType && (
+							<div>
+								<dt>Tecnología</dt>
+								<dd>{product.deviceType.name}</dd>
+							</div>
+						)}
 						{product.model && (
 							<div>
 								<dt>Modelo</dt>

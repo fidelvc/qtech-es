@@ -7,6 +7,14 @@ interface ApiCategory {
 	name: string;
 }
 
+interface ApiDeviceType {
+	id: number;
+	slug: string;
+	name: string;
+	description: string;
+	sortOrder: number;
+}
+
 interface ApiProductImage {
 	id: number;
 	url: string;
@@ -26,6 +34,7 @@ interface ApiProduct {
 	featured: boolean;
 	sortOrder: number;
 	category: ApiCategory | null;
+	deviceType: ApiDeviceType | null;
 	images: ApiProductImage[];
 }
 
@@ -39,6 +48,10 @@ interface ProductsResponse {
 	};
 }
 
+interface DeviceTypesResponse {
+	data: ApiDeviceType[];
+}
+
 const availabilityLabels: Record<string, string> = {
 	disponible: 'Disponible',
 	'bajo-pedido': 'Bajo pedido',
@@ -48,59 +61,117 @@ const availabilityLabels: Record<string, string> = {
 
 export default function ProductFilter() {
 	const [products, setProducts] = useState<ApiProduct[]>([]);
+	const [deviceTypes, setDeviceTypes] = useState<ApiDeviceType[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState('');
 	const [query, setQuery] = useState('');
-	const [category, setCategory] = useState('todos');
+	const [category, setCategory] = useState('todas');
+	const [selectedSlug, setSelectedSlug] = useState('');
 
-	const loadProducts = useCallback(async () => {
+	const loadData = useCallback(async () => {
 		setLoading(true);
 		setError('');
 
 		try {
-			const response = await fetch('/api/products?limit=100');
-			if (!response.ok) {
-				throw new Error(`HTTP ${response.status}`);
+			const [productsResponse, deviceTypesResponse] = await Promise.all([
+				fetch('/api/products?limit=100'),
+				fetch('/api/device-types'),
+			]);
+
+			if (!productsResponse.ok || !deviceTypesResponse.ok) {
+				throw new Error('HTTP error');
 			}
-			const payload = (await response.json()) as ProductsResponse;
-			setProducts(Array.isArray(payload.data) ? payload.data : []);
+
+			const productsPayload = (await productsResponse.json()) as ProductsResponse;
+			const deviceTypesPayload = (await deviceTypesResponse.json()) as DeviceTypesResponse;
+			const nextProducts = Array.isArray(productsPayload.data) ? productsPayload.data : [];
+			const nextDeviceTypes = Array.isArray(deviceTypesPayload.data)
+				? deviceTypesPayload.data
+				: [];
+
+			setProducts(nextProducts);
+			setDeviceTypes(nextDeviceTypes);
+			setSelectedSlug((current) => {
+				if (current && nextDeviceTypes.some((item) => item.slug === current)) {
+					return current;
+				}
+				const requested = new URLSearchParams(window.location.search).get('tecnologia')?.trim();
+				if (requested && nextDeviceTypes.some((item) => item.slug === requested)) {
+					return requested;
+				}
+				return nextDeviceTypes[0]?.slug ?? '';
+			});
 		} catch {
 			setError('No se pudieron cargar los productos. Inténtalo de nuevo en unos instantes.');
 			setProducts([]);
+			setDeviceTypes([]);
 		} finally {
 			setLoading(false);
 		}
 	}, []);
 
 	useEffect(() => {
-		void loadProducts();
-	}, [loadProducts]);
+		void loadData();
+	}, [loadData]);
+
+	const activeDevice = useMemo(
+		() => deviceTypes.find((item) => item.slug === selectedSlug) ?? deviceTypes[0] ?? null,
+		[deviceTypes, selectedSlug],
+	);
+
+	const productCountByDevice = useMemo(() => {
+		const counts = new Map<string, number>();
+		for (const product of products) {
+			if (!product.deviceType) continue;
+			const slug = product.deviceType.slug;
+			counts.set(slug, (counts.get(slug) ?? 0) + 1);
+		}
+		return counts;
+	}, [products]);
+
+	const techProducts = useMemo(() => {
+		if (!activeDevice) return [];
+		return products.filter((product) => product.deviceType?.slug === activeDevice.slug);
+	}, [products, activeDevice]);
 
 	const categories = useMemo(() => {
 		const map = new Map<string, string>();
-		for (const product of products) {
+		for (const product of techProducts) {
 			if (product.category) {
 				map.set(product.category.slug, product.category.name);
 			}
 		}
-		return [{ slug: 'todos', name: 'Todos' }, ...Array.from(map, ([slug, name]) => ({ slug, name }))];
-	}, [products]);
+		return [{ slug: 'todas', name: 'Todos' }, ...Array.from(map, ([slug, name]) => ({ slug, name }))];
+	}, [techProducts]);
 
 	const filteredProducts = useMemo(() => {
 		const normalizedQuery = query.trim().toLowerCase();
 
-		return products.filter((product) => {
+		return techProducts.filter((product) => {
 			const matchesCategory =
-				category === 'todos' || product.category?.slug === category;
+				category === 'todas' || product.category?.slug === category;
 			const matchesQuery =
 				normalizedQuery === '' ||
 				product.name.toLowerCase().includes(normalizedQuery) ||
 				product.description.toLowerCase().includes(normalizedQuery) ||
+				(product.model ?? '').toLowerCase().includes(normalizedQuery) ||
 				(product.sku ?? '').toLowerCase().includes(normalizedQuery);
 
 			return matchesCategory && matchesQuery;
 		});
-	}, [products, query, category]);
+	}, [techProducts, query, category]);
+
+	const selectTechnology = (slug: string) => {
+		setSelectedSlug(slug);
+		setCategory('todas');
+		setQuery('');
+
+		try {
+			const url = new URL(window.location.href);
+			url.searchParams.set('tecnologia', slug);
+			window.history.replaceState(null, '', url);
+		} catch {}
+	};
 
 	if (loading) {
 		return (
@@ -114,90 +185,164 @@ export default function ProductFilter() {
 		return (
 			<div className="status-panel status-panel--roomy status-panel--error" role="alert">
 				<p>{error}</p>
-				<button type="button" className="retry-button" onClick={() => void loadProducts()}>
+				<button type="button" className="retry-button" onClick={() => void loadData()}>
 					Reintentar
 				</button>
 			</div>
 		);
 	}
 
+	if (deviceTypes.length === 0) {
+		return (
+			<p className="status-panel status-panel--roomy">
+				No hay tecnologías disponibles por ahora.
+			</p>
+		);
+	}
+
 	return (
 		<div className="product-filter">
-			<div className="card product-filter__controls">
-				<label className="form-field">
-					<span>Buscar producto</span>
-					<input
-						className="form-control"
-						type="search"
-						value={query}
-						onChange={(event) => setQuery(event.target.value)}
-						placeholder="Ej. lámparas, manípulos, pedales..."
-					/>
-				</label>
-
-				<div className="product-filter__categories" role="group" aria-label="Filtrar por categoría">
-					{categories.map((option) => (
-						<button
-							key={option.slug}
-							type="button"
-							className={`product-filter__category ${category === option.slug ? 'is-active' : ''}`}
-							aria-pressed={category === option.slug}
-							onClick={() => setCategory(option.slug)}
-						>
-							{option.name}
-						</button>
-					))}
+			<section className="product-filter__step" aria-labelledby="product-tech-title">
+				<div className="product-filter__step-head">
+					<p className="eyebrow">Paso 1</p>
+					<h2 id="product-tech-title">Elige la tecnología</h2>
+					<p>
+						Selecciona el tipo de equipo para ver los recambios y consumibles disponibles
+						para él.
+					</p>
 				</div>
-			</div>
 
-			<p className="product-filter__count" aria-live="polite">
-				{filteredProducts.length} {filteredProducts.length === 1 ? 'producto' : 'productos'}
-			</p>
-
-			{filteredProducts.length > 0 ? (
-				<ul className="product-filter__grid">
-					{filteredProducts.map((product) => {
-						const cover = product.images[0];
+				<div className="product-filter__tech-grid" role="group" aria-label="Elegir tecnología">
+					{deviceTypes.map((device) => {
+						const isActive = device.slug === activeDevice?.slug;
+						const count = productCountByDevice.get(device.slug) ?? 0;
 
 						return (
-							<li key={product.id} className="card card--interactive product-card">
-								<a
-									className="product-card__link"
-									href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
-								>
-									<div className="product-card__media">
-										{cover ? (
-											<img
-												src={cover.url}
-												alt={cover.alt || product.name}
-												loading="lazy"
-											/>
-										) : (
-											<span className="product-card__placeholder">Sin imagen</span>
-										)}
-									</div>
-
-									<p className="eyebrow product-card__category">
-										{product.category?.name ?? 'Sin categoría'}
-									</p>
-									<h3>{product.name}</h3>
-									<p className="product-card__description">{product.description}</p>
-									<p className="product-card__meta">
-										{product.sku && <span>Ref. {product.sku}</span>}
-										<span>
-											{availabilityLabels[product.availability] ??
-												product.availability}
-										</span>
-									</p>
-								</a>
-							</li>
+							<button
+								key={device.slug}
+								type="button"
+								className={`product-filter__tech-card ${isActive ? 'is-active' : ''}`}
+								aria-pressed={isActive}
+								onClick={() => selectTechnology(device.slug)}
+							>
+								<span className="product-filter__tech-name">{device.name}</span>
+								<span className="product-filter__tech-count">
+									{count} {count === 1 ? 'recambio' : 'recambios'}
+								</span>
+							</button>
 						);
 					})}
-				</ul>
-			) : (
-				<p className="status-panel status-panel--roomy">
-					No hay productos que coincidan con tu búsqueda. Prueba con otra categoría o término.
-				</p>
+				</div>
+			</section>
+
+			{activeDevice && (
+				<section
+					className="product-filter__panel"
+					role="region"
+					aria-live="polite"
+					aria-labelledby="product-tech-panel-title"
+				>
+					<div className="product-filter__panel-header">
+						<div className="product-filter__panel-copy">
+							<p className="eyebrow">Tecnología seleccionada</p>
+							<h2 id="product-tech-panel-title">{activeDevice.name}</h2>
+							<p>{activeDevice.description}</p>
+						</div>
+					</div>
+
+					{techProducts.length > 0 ? (
+						<>
+							<div className="card product-filter__controls">
+								<label className="form-field">
+									<span>Buscar producto</span>
+									<input
+										className="form-control"
+										type="search"
+										value={query}
+										onChange={(event) => setQuery(event.target.value)}
+										placeholder="Ej. lámpara, filtro, embudo..."
+									/>
+								</label>
+
+								<div
+									className="product-filter__categories"
+									role="group"
+									aria-label="Filtrar por tipo de producto"
+								>
+									{categories.map((option) => (
+										<button
+											key={option.slug}
+											type="button"
+											className={`product-filter__category ${category === option.slug ? 'is-active' : ''}`}
+											aria-pressed={category === option.slug}
+											onClick={() => setCategory(option.slug)}
+										>
+											{option.name}
+										</button>
+									))}
+								</div>
+							</div>
+
+							<p className="product-filter__count" aria-live="polite">
+								{filteredProducts.length}{' '}
+								{filteredProducts.length === 1 ? 'producto' : 'productos'} en{' '}
+								{activeDevice.name}
+							</p>
+
+							{filteredProducts.length > 0 ? (
+								<ul className="product-filter__grid">
+									{filteredProducts.map((product) => {
+										const cover = product.images[0];
+
+										return (
+											<li key={product.id} className="card card--interactive product-card">
+												<a
+													className="product-card__link"
+													href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
+												>
+													<div className="product-card__media">
+														{cover ? (
+															<img
+																src={cover.url}
+																alt={cover.alt || product.name}
+																loading="lazy"
+															/>
+														) : (
+															<span className="product-card__placeholder">Sin imagen</span>
+														)}
+													</div>
+
+													<p className="eyebrow product-card__category">
+														{product.category?.name ?? 'Sin categoría'}
+													</p>
+													<h3>{product.name}</h3>
+													<p className="product-card__description">{product.description}</p>
+													<p className="product-card__meta">
+														{product.sku && <span>Ref. {product.sku}</span>}
+														<span>
+															{availabilityLabels[product.availability] ??
+																product.availability}
+														</span>
+													</p>
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+							) : (
+								<p className="status-panel status-panel--roomy">
+									No hay productos que coincidan con tu búsqueda. Prueba con otro tipo
+									de producto o término.
+								</p>
+							)}
+						</>
+					) : (
+						<p className="status-panel status-panel--roomy">
+							Todavía no hay productos publicados para {activeDevice.name}. Consúltanos y
+							te ayudamos a localizar el recambio que necesitas.
+						</p>
+					)}
+				</section>
 			)}
 		</div>
 	);

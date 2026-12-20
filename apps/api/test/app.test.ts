@@ -3,6 +3,14 @@ import type { DeviceType, Product, Service, Solution } from '@qtech/shared';
 import { createApp } from '../src/app.js';
 import type { CatalogRepository } from '../src/repositories/catalog.js';
 
+const sampleDeviceType: DeviceType = {
+	id: 1,
+	slug: 'ipl',
+	name: 'IPL',
+	description: 'Equipos de luz pulsada intensa.',
+	sortOrder: 1,
+};
+
 const sampleProduct: Product = {
 	id: 1,
 	slug: 'recambios-de-manipulos',
@@ -15,15 +23,8 @@ const sampleProduct: Product = {
 	featured: true,
 	sortOrder: 1,
 	category: { id: 1, slug: 'recambios', name: 'Recambios' },
+	deviceType: sampleDeviceType,
 	images: [],
-};
-
-const sampleDeviceType: DeviceType = {
-	id: 1,
-	slug: 'ipl',
-	name: 'IPL',
-	description: 'Equipos de luz pulsada intensa.',
-	sortOrder: 1,
 };
 
 const sampleService: Service = {
@@ -56,6 +57,9 @@ function createFakeRepository(overrides: Partial<CatalogRepository> = {}): Catal
 			let data = [sampleProduct];
 
 			if (query.category && query.category !== sampleProduct.category?.slug) {
+				data = [];
+			}
+			if (query.deviceType && query.deviceType !== sampleProduct.deviceType?.slug) {
 				data = [];
 			}
 			if (query.featured && sampleProduct.featured !== (query.featured === 'true')) {
@@ -140,7 +144,12 @@ describe('Qtech API', () => {
 		const body = await response.json();
 		expect(body.data).toHaveLength(1);
 		expect(body.data[0].slug).toBe('recambios-de-manipulos');
+		expect(body.data[0].deviceType).toMatchObject({ slug: 'ipl', name: 'IPL' });
 		expect(body.meta).toMatchObject({ page: 1, limit: 10, total: 1, totalPages: 1 });
+
+		const byDeviceType = await app.request('/api/products?deviceType=ipl');
+		expect(byDeviceType.status).toBe(200);
+		expect((await byDeviceType.json()).data).toHaveLength(1);
 
 		const empty = await app.request('/api/products?category=inexistente');
 		expect(empty.status).toBe(200);
