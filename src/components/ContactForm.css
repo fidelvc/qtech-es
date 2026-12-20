@@ -163,15 +163,6 @@
 	overflow: hidden;
 }
 
-.contact-form__form .contact-form__captcha {
-	grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-}
-
-.contact-form__form .contact-form__captcha input {
-	max-width: 8rem;
-	justify-self: end;
-}
-
 .contact-form__consent {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
@@ -294,9 +285,5 @@
 	.contact-form__form .form-control {
 		padding: 0.68rem 0.72rem;
 		font-size: 0.9rem;
-	}
-
-	.contact-form__form .contact-form__captcha {
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 	}
 }

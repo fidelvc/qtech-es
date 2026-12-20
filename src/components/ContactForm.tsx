@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { buildWhatsAppUrl } from '../config/contact';
 import './ContactForm.css';
 
@@ -22,17 +22,8 @@ export default function ContactForm() {
 	const [form, setForm] = useState<FormData>(initialForm);
 	const [consent, setConsent] = useState(false);
 	const [honeypot, setHoneypot] = useState('');
-	const [challenge, setChallenge] = useState({ a: 3, b: 4 });
-	const [captchaAnswer, setCaptchaAnswer] = useState('');
 	const [error, setError] = useState('');
 	const [preparedUrl, setPreparedUrl] = useState('');
-
-	useEffect(() => {
-		setChallenge({
-			a: 2 + Math.floor(Math.random() * 8),
-			b: 1 + Math.floor(Math.random() * 8),
-		});
-	}, []);
 
 	const updateField = (field: keyof FormData, value: string) => {
 		setForm((current) => ({ ...current, [field]: value }));
@@ -53,11 +44,6 @@ export default function ContactForm() {
 
 		if (!consent) {
 			setError('Debes aceptar la política de privacidad para continuar.');
-			return;
-		}
-
-		if (captchaAnswer.trim() === '' || Number(captchaAnswer) !== challenge.a + challenge.b) {
-			setError('La respuesta a la comprobación anti-spam no es correcta.');
 			return;
 		}
 
@@ -82,13 +68,8 @@ export default function ContactForm() {
 		setForm(initialForm);
 		setConsent(false);
 		setHoneypot('');
-		setCaptchaAnswer('');
 		setPreparedUrl('');
 		setError('');
-		setChallenge({
-			a: 2 + Math.floor(Math.random() * 8),
-			b: 1 + Math.floor(Math.random() * 8),
-		});
 	};
 
 	if (preparedUrl) {
@@ -207,25 +188,6 @@ export default function ContactForm() {
 					/>
 				</label>
 			</div>
-
-			<label className="form-field contact-form__captcha">
-				<span>
-					Comprobación anti-spam: ¿cuánto es {challenge.a} + {challenge.b}? *
-				</span>
-				<input
-					className="form-control"
-					type="text"
-					inputMode="numeric"
-					name="captcha"
-					autoComplete="off"
-					value={captchaAnswer}
-					onChange={(event) => {
-						setCaptchaAnswer(event.target.value);
-						if (error) setError('');
-					}}
-					required
-				/>
-			</label>
 
 			<label className="contact-form__consent">
 				<input
