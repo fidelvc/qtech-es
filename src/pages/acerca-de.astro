@@ -1,69 +1,138 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const milestones = [
+	{
+		number: '01',
+		eyebrow: 'El origen',
+		title: 'Escuchar primero',
+		text: 'El punto de partida fue sencillo: los centros de estética necesitaban un servicio técnico que conociera de verdad la aparatología estética y que explicara cada intervención con claridad.',
+	},
+	{
+		number: '02',
+		eyebrow: 'La especialización',
+		title: 'Conocer cada equipo',
+		text: 'El trabajo diario con equipos multimarca nos permitió afinar diagnósticos, anticipar averías habituales y tratar cada máquina según sus particularidades.',
+	},
+	{
+		number: '03',
+		eyebrow: 'El método',
+		title: 'Prevenir y reparar',
+		text: 'Hoy trabajamos con revisiones preventivas, reparaciones y sustitución de recambios, siempre con presupuesto previo y comprobación final para que el equipo vuelva a rendir como debe.',
+	},
+	{
+		number: '04',
+		eyebrow: 'El compromiso',
+		title: 'Seguir cerca',
+		text: 'Lo que no cambia es la forma de trabajar: trato directo, soluciones a medida y el objetivo de que tus equipos trabajen en las mejores condiciones el mayor tiempo posible.',
+	},
+];
+
+const manifesto = [
+	{
+		number: '01',
+		title: 'La claridad va primero',
+		text: 'Nos cuentas qué ocurre, explicamos qué falla y qué solución proponemos. Diagnóstico comprensible y presupuesto claro antes de tocar nada.',
+	},
+	{
+		number: '02',
+		title: 'Cada equipo importa',
+		text: 'Trabajamos específicamente con aparatología de estética y conocemos los detalles que marcan la diferencia entre reparar y cuidar.',
+	},
+	{
+		number: '03',
+		title: 'Prevenir también es reparar',
+		text: 'Un mantenimiento a tiempo evita paradas, alarga la vida del equipo y protege la inversión de tu centro.',
+	},
+	{
+		number: '04',
+		title: 'Cercanía sin complicaciones',
+		text: 'Atención directa, respuestas claras y soluciones ajustadas al ritmo y a las necesidades reales de tu centro.',
+	},
+];
 ---
 
 <Layout
 	title="Acerca de | Qtech"
-	description="Conoce Qtech, servicio técnico especializado en el mantenimiento de equipos para centros de estética."
+	description="Conoce Qtech, servicio técnico especializado en el mantenimiento de equipos para centros de estética: nuestra historia y nuestro manifiesto."
 >
 	<header class="page-header">
-		<div class="container">
-			<p class="page-header__eyebrow">Acerca de</p>
-			<h1 class="page-header__title">Servicio técnico experto en aparatología estética</h1>
-			<p class="page-header__text">
-				Qtech nace para dar respuesta a las necesidades de mantenimiento de los centros de estética:
-				equipos en buen estado, intervenciones claras y un trato cercano.
-			</p>
+		<div class="container about-hero">
+			<div class="about-hero__copy">
+				<p class="page-header__eyebrow">Acerca de Qtech</p>
+				<h1 class="page-header__title">Cuidamos la tecnología que hace crecer tu centro</h1>
+				<p class="page-header__text">
+					Qtech es un servicio técnico especializado en aparatología estética. Detrás hay un
+					equipo que entiende cómo trabajan los centros, qué necesitan sus equipos y cuánto
+					importa que todo funcione cuando llega un paciente.
+				</p>
+			</div>
+
+			<aside class="about-hero__panel card" aria-label="Nuestro día a día">
+				<p class="eyebrow">Nuestro día a día</p>
+				<ul class="highlight-list about-hero__list">
+					<li>Soporte y asistencia directa</li>
+					<li>Soluciones eficaces y a medida</li>
+					<li>Transparencia y garantía</li>
+				</ul>
+				<p class="about-hero__claim">Equipos en buen estado. Intervenciones claras. Trato cercano.</p>
+			</aside>
 		</div>
 	</header>
 
-	<section class="section">
-		<div class="container split-layout">
-			<div class="about-copy">
-				<h2 class="section__title">Nuestro enfoque</h2>
-			</div>
-			<div class="about-copy">
+	<section class="section" aria-labelledby="history-title">
+		<div class="container about-story">
+			<div class="about-story__intro">
+				<p class="section__eyebrow">Presentación e historia</p>
+				<h2 id="history-title" class="section__title">Una historia de especialización y trato cercano</h2>
 				<p class="lead">
-					Nos especializamos en el mantenimiento de equipos para centros de estética, desde
-					revisiones preventivas hasta la reparación de averías y la sustitución de recambios.
+					Qtech nace para dar respuesta a las necesidades de mantenimiento de los centros de
+					estética: equipos en buen estado, intervenciones claras y un trato cercano.
 				</p>
 				<p class="section__text">
+					Nos especializamos en el mantenimiento de equipos para centros de estética, desde
+					revisiones preventivas hasta la reparación de averías y la sustitución de recambios.
 					Trabajamos para que la tecnología de tu centro esté disponible cuando la necesitas,
-					ofreciendo un servicio técnico especializado y adaptado a las necesidades de cada equipo.
+					con un servicio técnico adaptado a cada equipo.
 				</p>
 			</div>
+
+			<ol class="timeline">
+				{milestones.map((milestone) => (
+					<li class="timeline__item">
+						<span class="leaf-number timeline__marker">{milestone.number}</span>
+						<article class="card card--compact timeline__card">
+							<p class="eyebrow timeline__eyebrow">{milestone.eyebrow}</p>
+							<h3 class="timeline__title">{milestone.title}</h3>
+							<p class="timeline__text">{milestone.text}</p>
+						</article>
+					</li>
+				))}
+			</ol>
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section" aria-labelledby="manifesto-title">
 		<div class="container">
-			<div class="section__header">
-				<h2 class="section__title">Lo que nos define</h2>
-			</div>
-			<div class="card-grid card-grid--three">
-				<article class="service-card">
-					<span class="service-card__number">01</span>
-					<h3 class="service-card__title">Especialización</h3>
-					<p class="service-card__text">
-						Conocemos los equipos de estética y trabajamos específicamente con este tipo de
-						tecnología.
+			<div class="manifesto">
+				<header class="manifesto__header">
+					<p class="section__eyebrow">Manifiesto</p>
+					<h2 id="manifesto-title" class="section__title">Lo que defendemos</h2>
+					<p class="manifesto__lead">
+						No somos solo un taller de reparaciones. Somos el aliado técnico que mantiene tu
+						centro operativo. Estas son las ideas que guían cada intervención.
 					</p>
-				</article>
-				<article class="service-card">
-					<span class="service-card__number">02</span>
-					<h3 class="service-card__title">Cercanía</h3>
-					<p class="service-card__text">
-						Atención directa y soluciones claras, sin complicaciones innecesarias.
-					</p>
-				</article>
-				<article class="service-card">
-					<span class="service-card__number">03</span>
-					<h3 class="service-card__title">Cuidado del equipo</h3>
-					<p class="service-card__text">
-						Buscamos que tus equipos trabajen en las mejores condiciones el mayor tiempo
-						posible.
-					</p>
-				</article>
+				</header>
+
+				<ol class="manifesto__list">
+					{manifesto.map((item) => (
+						<li class="manifesto__item">
+							<span class="leaf-number manifesto__number">{item.number}</span>
+							<h3 class="manifesto__title">{item.title}</h3>
+							<p class="manifesto__text">{item.text}</p>
+						</li>
+					))}
+				</ol>
 			</div>
 		</div>
 	</section>
@@ -73,7 +142,10 @@ import Layout from '../layouts/Layout.astro';
 			<div class="cta-band">
 				<div>
 					<h2>¿Quieres conocer más sobre nuestro servicio?</h2>
-					<p>Estamos a tu disposición para resolver cualquier duda sobre el mantenimiento de tus equipos.</p>
+					<p>
+						Estamos a tu disposición para resolver cualquier duda sobre el mantenimiento de
+						tus equipos.
+					</p>
 				</div>
 				<a class="btn btn--primary" href="/contacto">Contactar</a>
 			</div>
@@ -82,53 +154,216 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-	.about-copy {
+	.about-hero {
+		gap: clamp(1.5rem, 4cqi, 2.5rem);
+	}
+
+	.about-hero__copy {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.about-hero__panel {
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+		padding: clamp(1.25rem, 3.5cqi, 1.75rem);
+		background:
+			linear-gradient(
+				145deg,
+				color-mix(in srgb, var(--color-primary-soft) 75%, transparent),
+				transparent 65%
+			),
+			var(--color-surface);
+	}
+
+	.about-hero__list {
+		padding-top: 0;
+		border-top: 0;
+		font-size: 0.95rem;
+	}
+
+	.about-hero__claim {
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--color-border);
+		font-size: 0.94rem;
+		font-weight: 600;
+		color: var(--color-text);
+		text-wrap: pretty;
+	}
+
+	.about-story {
+		display: grid;
+		gap: clamp(1.75rem, 4cqi, 3.5rem);
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.about-story__intro {
+		display: grid;
+		gap: 1rem;
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.timeline {
 		display: grid;
 		gap: 1rem;
 		min-width: 0;
 	}
 
-	.service-card {
+	.timeline__item {
+		position: relative;
 		display: grid;
-		grid-row: span 3;
-		grid-template-rows: subgrid;
-		row-gap: 0.7rem;
-		padding: 1.5rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-soft);
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1rem;
+		align-items: start;
+	}
+
+	.timeline__item:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 2.5rem;
+		bottom: -1rem;
+		left: 1.25rem;
+		width: 1px;
+		transform: translateX(-50%);
+		background: linear-gradient(
+			to bottom,
+			var(--color-primary-soft-strong),
+			color-mix(in srgb, var(--color-border) 40%, transparent)
+		);
+	}
+
+	.timeline__marker {
+		position: relative;
+		z-index: 1;
+		justify-self: center;
+	}
+
+	.timeline__card {
+		display: grid;
+		gap: 0.35rem;
+		padding: clamp(1rem, 3cqi, 1.35rem);
 		transition:
-			transform 0.18s ease,
-			box-shadow 0.18s ease,
-			border-color 0.18s ease;
+			border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+			box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 	}
 
-	.service-card:hover {
-		transform: translateY(-3px);
+	.timeline__card:hover {
 		border-color: var(--color-primary-soft-strong);
-		box-shadow: var(--shadow);
+		box-shadow: var(--shadow-soft);
 	}
 
-	.service-card__number {
-		display: inline-grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: 14px 14px 3px 14px;
-		font-size: 0.85rem;
-		font-weight: 700;
+	.timeline__eyebrow {
 		color: var(--color-primary-dark);
-		background: var(--color-primary-soft);
 	}
 
-	.service-card__title {
+	.timeline__title {
+		font-size: 1.15rem;
+	}
+
+	.timeline__text {
+		color: var(--color-muted);
+		font-size: 0.95rem;
+		text-wrap: pretty;
+	}
+
+	.manifesto {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		display: grid;
+		gap: clamp(1.75rem, 4cqi, 3rem);
+		padding: clamp(1.5rem, 5cqi, 3.25rem);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-leaf);
+		background:
+			radial-gradient(
+				circle at 92% 8%,
+				color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent),
+				transparent 38%
+			),
+			linear-gradient(145deg, var(--md-sys-color-surface-container-low), var(--color-surface));
+		box-shadow: var(--shadow-soft);
+	}
+
+	.manifesto::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		right: -3.5rem;
+		bottom: -4rem;
+		width: 13rem;
+		height: 13rem;
+		background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+		clip-path: var(--clip-star);
+	}
+
+	.manifesto__header {
+		display: grid;
+		gap: 0.75rem;
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.manifesto__lead {
+		max-width: 60ch;
+		color: var(--color-muted);
+		font-size: var(--md-sys-typescale-body-large);
+		text-wrap: pretty;
+	}
+
+	.manifesto__list {
+		display: grid;
+		gap: 1.5rem 2.5rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.manifesto__item {
+		display: grid;
+		gap: 0.5rem;
+		align-content: start;
+		padding-top: 1.35rem;
+		border-top: 1px solid var(--color-border);
+	}
+
+	.manifesto__number {
+		margin-bottom: 0.15rem;
+	}
+
+	.manifesto__title {
 		font-size: 1.18rem;
+		text-wrap: balance;
 	}
 
-	.service-card__text {
+	.manifesto__text {
 		color: var(--color-muted);
 		font-size: 0.96rem;
+		text-wrap: pretty;
 	}
 
+	@container page (min-width: 48rem) {
+		.about-hero {
+			grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+			align-items: end;
+		}
+
+		.manifesto__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@container page (min-width: 56rem) {
+		.about-story {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		}
+
+		.about-story__intro {
+			position: sticky;
+			top: 6.5rem;
+		}
+	}
 </style>
