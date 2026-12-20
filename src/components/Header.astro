@@ -155,10 +155,10 @@ const pathname = Astro.url.pathname;
 
 	.site-header__brand {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		min-height: 2.5rem;
-		font-size: 1.28rem;
+		align-items: baseline;
+		gap: 0.6rem;
+		min-height: 2.8rem;
+		font-size: 1.5rem;
 		font-weight: 700;
 		letter-spacing: -0.03em;
 		text-decoration: none;
@@ -166,15 +166,17 @@ const pathname = Astro.url.pathname;
 	}
 
 	:global(.site-header__mark) {
-		width: 2.15rem;
-		height: 2.15rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		flex: 0 0 auto;
+		/* El trazado del icono deja un 12,5 % de margen inferior en su viewBox */
+		transform: translateY(0.3125rem);
 		color: var(--color-primary);
 		transition: transform 0.25s ease;
 	}
 
 	.site-header__brand:hover :global(.site-header__mark) {
-		transform: rotate(-12deg);
+		transform: translateY(0.3125rem) rotate(-12deg);
 	}
 
 	/* En móvil la navegación ocupa su propia fila y se desplaza horizontalmente */
