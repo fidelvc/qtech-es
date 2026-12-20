@@ -70,13 +70,22 @@ import RecentSolutions from '../components/RecentSolutions';
 							/>
 						</svg>
 					</span>
-					<div class="hero__chip" style="--orbit-start: 0%; --orbit-factor: 1">
+					<div
+						class="hero__chip"
+						style="--orbit-start: 0%; --orbit-factor: 1; --orbit-duration: 220s"
+					>
 						<span>Centros médicos</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 33.333%; --orbit-factor: 0.63">
+					<div
+						class="hero__chip"
+						style="--orbit-start: 33.333%; --orbit-factor: 0.63; --orbit-duration: 300s"
+					>
 						<span>Centros de estética</span>
 					</div>
-					<div class="hero__chip" style="--orbit-start: 66.667%; --orbit-factor: 0.02">
+					<div
+						class="hero__chip"
+						style="--orbit-start: 66.667%; --orbit-factor: 0.02; --orbit-duration: 400s"
+					>
 						<span>Esteticistas</span>
 					</div>
 				</div>
@@ -469,6 +478,16 @@ import RecentSolutions from '../components/RecentSolutions';
 		color: var(--color-accent);
 		opacity: 0.55;
 		white-space: nowrap;
+		animation: hero-orbit var(--orbit-duration, 240s) linear infinite;
+	}
+
+	@keyframes hero-orbit {
+		from {
+			offset-distance: var(--orbit-start, 0%);
+		}
+		to {
+			offset-distance: calc(var(--orbit-start, 0%) + 100%);
+		}
 	}
 
 	@keyframes hero-float {
@@ -482,7 +501,8 @@ import RecentSolutions from '../components/RecentSolutions';
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		:global(.hero__mark) {
+		:global(.hero__mark),
+		.hero__chip {
 			animation: none;
 		}
 	}
