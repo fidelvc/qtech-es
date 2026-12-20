@@ -1,10 +1,28 @@
 -- Datos de prueba para el catálogo de Qtech.
 -- Se ejecuta con: aws amplifygen3 backend seed --file packages/db/seed.sql --env production
 
+insert into public.device_types (slug, name, description, sort_order)
+values
+	('ipl', 'IPL', 'Equipos de luz pulsada intensa para depilación y tratamientos cutáneos.', 1),
+	('picosecond', 'Picosecond', 'Equipos láser de picosegundos para pigmentación, tatuajes y renovación dérmica.', 2),
+	('emsculpt', 'EMSculpt', 'Equipos de estimulación electromagnética para tonificación y recuperación muscular.', 3),
+	('laser-diodo', 'Diodo láser', 'Equipos de láser de diodo para depilación y tratamientos dérmicos.', 4),
+	('combinados', 'Combinados', 'Plataformas que integran varias tecnologías en un mismo equipo.', 5),
+	('cryo', 'Cryo', 'Equipos de criolipólisis y frío controlado para tratamientos corporales.', 6),
+	('radiofrecuencia', 'Radiofrecuencia', 'Equipos de radiofrecuencia y diatermia para firmeza y remodelado.', 7),
+	('otros', 'Otros equipos', 'Soluciones técnicas para otras tecnologías de aparatología estética.', 8)
+on conflict (slug) do update
+set name = excluded.name,
+	description = excluded.description,
+	sort_order = excluded.sort_order,
+	updated_at = now();
+
 insert into public.categories (slug, name)
 values
 	('lamparas', 'Lámparas'),
-	('manipulos', 'Manípulos'),
+	('filtros', 'Filtros'),
+	('embudos', 'Embudos'),
+	('manipulos', 'Manípulos enchufables'),
 	('pedales', 'Pedales')
 on conflict (slug) do update
 set name = excluded.name,
@@ -14,6 +32,7 @@ insert into public.products (
 	slug,
 	name,
 	category_id,
+	device_type_id,
 	description,
 	model,
 	sku,
@@ -26,6 +45,7 @@ select
 	v.slug,
 	v.name,
 	c.id,
+	dt.id,
 	v.description,
 	v.model,
 	v.sku,
@@ -39,6 +59,7 @@ from (
 			'lampara-ipl-400k',
 			'Lámpara IPL 400.000 disparos',
 			'lamparas',
+			'ipl',
 			'Lámpara de recambio IPL de 400.000 disparos compatible con equipos de depilación IPL.',
 			'IPL-400K',
 			'QT-LAM-IPL400',
@@ -51,6 +72,7 @@ from (
 			'lampara-shr-300k',
 			'Lámpara SHR 300.000 disparos',
 			'lamparas',
+			'ipl',
 			'Lámpara de recambio SHR de 300.000 disparos para equipos de luz pulsada intensa.',
 			'SHR-300K',
 			'QT-LAM-SHR300',
@@ -63,6 +85,7 @@ from (
 			'lampara-laser-diodo-808nm',
 			'Lámpara láser de diodo 808 nm',
 			'lamparas',
+			'laser-diodo',
 			'Lámpara de recambio para equipos de láser de diodo de 808 nm.',
 			'DIO-808NM',
 			'QT-LAM-DIO808',
@@ -73,9 +96,10 @@ from (
 		),
 		(
 			'manipulo-ipl',
-			'Manípulo IPL',
+			'Manípulo enchufable IPL',
 			'manipulos',
-			'Manípulo de recambio con cable y conector para equipos IPL de centro de estética.',
+			'ipl',
+			'Manípulo enchufable de recambio con cable y conector para equipos IPL de centro de estética.',
 			'IPL-01',
 			'QT-MAN-IPL01',
 			null::numeric,
@@ -87,6 +111,7 @@ from (
 			'manipulo-laser-diodo',
 			'Manípulo láser de diodo',
 			'manipulos',
+			'laser-diodo',
 			'Manípulo completo de recambio para equipos de láser de diodo.',
 			'DIO-01',
 			'QT-MAN-DIO01',
@@ -99,6 +124,7 @@ from (
 			'manipulo-emsculpt',
 			'Manípulo EMSculpt',
 			'manipulos',
+			'emsculpt',
 			'Manípulo de tratamiento de recambio para equipos EMSculpt.',
 			'EMSC-01',
 			'QT-MAN-EMSC01',
@@ -111,6 +137,7 @@ from (
 			'pedal-neumatico',
 			'Pedal de control neumático',
 			'pedales',
+			'otros',
 			'Pedal de control por aire para equipos de estética, con conexión neumática.',
 			'NEU-01',
 			'QT-PED-AIR01',
@@ -123,6 +150,7 @@ from (
 			'pedal-doble-pulsador',
 			'Pedal de control de doble pulsador',
 			'pedales',
+			'otros',
 			'Pedal de doble pulsador compatible con equipos de estética y aparatología.',
 			'DUAL-01',
 			'QT-PED-DUAL01',
@@ -130,12 +158,53 @@ from (
 			'agotado',
 			false,
 			8
+		),
+		(
+			'filtro-agua-ipl',
+			'Filtro de agua IPL',
+			'filtros',
+			'ipl',
+			'Filtro de agua para el circuito de refrigeración de equipos IPL, con conexiones estándar.',
+			'FIL-IPL-01',
+			'QT-FIL-AGUA01',
+			null::numeric,
+			'disponible',
+			false,
+			9
+		),
+		(
+			'filtro-optico-ipl',
+			'Filtro óptico IPL',
+			'filtros',
+			'ipl',
+			'Filtro óptico de recambio para manípulos IPL, pensado para proteger la lámpara y mantener la calidad del haz.',
+			'FIL-IPL-OPT',
+			'QT-FIL-OPT01',
+			null::numeric,
+			'consultar',
+			false,
+			10
+		),
+		(
+			'embudo-ipl',
+			'Embudo de refrigeración IPL',
+			'embudos',
+			'ipl',
+			'Embudo de llenado y reposición de agua para el depósito de equipos IPL.',
+			'EMB-IPL-01',
+			'QT-EMB-IPL01',
+			null::numeric,
+			'bajo-pedido',
+			false,
+			11
 		)
-) as v(slug, name, category_slug, description, model, sku, price, availability, featured, sort_order)
+) as v(slug, name, category_slug, device_type_slug, description, model, sku, price, availability, featured, sort_order)
 join public.categories c on c.slug = v.category_slug
+left join public.device_types dt on dt.slug = v.device_type_slug
 on conflict (slug) do update
 set name = excluded.name,
 	category_id = excluded.category_id,
+	device_type_id = excluded.device_type_id,
 	description = excluded.description,
 	model = excluded.model,
 	sku = excluded.sku,
@@ -156,7 +225,10 @@ where product_id in (
 		'manipulo-laser-diodo',
 		'manipulo-emsculpt',
 		'pedal-neumatico',
-		'pedal-doble-pulsador'
+		'pedal-doble-pulsador',
+		'filtro-agua-ipl',
+		'filtro-optico-ipl',
+		'embudo-ipl'
 	)
 );
 
@@ -168,28 +240,15 @@ join (
 		('lampara-ipl-400k', '/images/products/lampara-ipl-400k.svg', 'Lámpara IPL 400.000 disparos', 0),
 		('lampara-shr-300k', '/images/products/lampara-shr-300k.svg', 'Lámpara SHR 300.000 disparos', 0),
 		('lampara-laser-diodo-808nm', '/images/products/lampara-laser-diodo-808nm.svg', 'Lámpara láser de diodo 808 nm', 0),
-		('manipulo-ipl', '/images/products/manipulo-ipl.svg', 'Manípulo IPL', 0),
+		('manipulo-ipl', '/images/products/manipulo-ipl.svg', 'Manípulo enchufable IPL', 0),
 		('manipulo-laser-diodo', '/images/products/manipulo-laser-diodo.svg', 'Manípulo láser de diodo', 0),
 		('manipulo-emsculpt', '/images/products/manipulo-emsculpt.svg', 'Manípulo EMSculpt', 0),
 		('pedal-neumatico', '/images/products/pedal-neumatico.svg', 'Pedal de control neumático', 0),
-		('pedal-doble-pulsador', '/images/products/pedal-doble-pulsador.svg', 'Pedal de control de doble pulsador', 0)
+		('pedal-doble-pulsador', '/images/products/pedal-doble-pulsador.svg', 'Pedal de control de doble pulsador', 0),
+		('filtro-agua-ipl', '/images/products/filtro-agua-ipl.svg', 'Filtro de agua IPL', 0),
+		('filtro-optico-ipl', '/images/products/filtro-optico-ipl.svg', 'Filtro óptico IPL', 0),
+		('embudo-ipl', '/images/products/embudo-ipl.svg', 'Embudo de refrigeración IPL', 0)
 ) as v(slug, url, alt, sort_order) on v.slug = p.slug;
-
-insert into public.device_types (slug, name, description, sort_order)
-values
-	('ipl', 'IPL', 'Equipos de luz pulsada intensa para depilación y tratamientos cutáneos.', 1),
-	('picosecond', 'Picosecond', 'Equipos láser de picosegundos para pigmentación, tatuajes y renovación dérmica.', 2),
-	('emsculpt', 'EMSculpt', 'Equipos de estimulación electromagnética para tonificación y recuperación muscular.', 3),
-	('laser-diodo', 'Diodo láser', 'Equipos de láser de diodo para depilación y tratamientos dérmicos.', 4),
-	('combinados', 'Combinados', 'Plataformas que integran varias tecnologías en un mismo equipo.', 5),
-	('cryo', 'Cryo', 'Equipos de criolipólisis y frío controlado para tratamientos corporales.', 6),
-	('radiofrecuencia', 'Radiofrecuencia', 'Equipos de radiofrecuencia y diatermia para firmeza y remodelado.', 7),
-	('otros', 'Otros equipos', 'Soluciones técnicas para otras tecnologías de aparatología estética.', 8)
-on conflict (slug) do update
-set name = excluded.name,
-	description = excluded.description,
-	sort_order = excluded.sort_order,
-	updated_at = now();
 
 insert into public.services (
 	slug,

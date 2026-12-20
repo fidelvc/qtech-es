@@ -19,6 +19,16 @@ export const categories = pgTable('categories', {
 	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const deviceTypes = pgTable('device_types', {
+	id: serial('id').primaryKey(),
+	slug: varchar('slug', { length: 120 }).notNull().unique(),
+	name: varchar('name', { length: 160 }).notNull(),
+	description: text('description').notNull().default(''),
+	sortOrder: integer('sort_order').notNull().default(0),
+	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
 export const products = pgTable(
 	'products',
 	{
@@ -26,6 +36,9 @@ export const products = pgTable(
 		slug: varchar('slug', { length: 160 }).notNull().unique(),
 		name: varchar('name', { length: 200 }).notNull(),
 		categoryId: integer('category_id').references(() => categories.id, {
+			onDelete: 'set null',
+		}),
+		deviceTypeId: integer('device_type_id').references(() => deviceTypes.id, {
 			onDelete: 'set null',
 		}),
 		description: text('description').notNull(),
@@ -40,6 +53,7 @@ export const products = pgTable(
 	},
 	(table) => [
 		index('products_category_id_idx').on(table.categoryId),
+		index('products_device_type_id_idx').on(table.deviceTypeId),
 		index('products_name_idx').on(table.name),
 	],
 );
@@ -58,16 +72,6 @@ export const productImages = pgTable(
 	},
 	(table) => [index('product_images_product_id_idx').on(table.productId)],
 );
-
-export const deviceTypes = pgTable('device_types', {
-	id: serial('id').primaryKey(),
-	slug: varchar('slug', { length: 120 }).notNull().unique(),
-	name: varchar('name', { length: 160 }).notNull(),
-	description: text('description').notNull().default(''),
-	sortOrder: integer('sort_order').notNull().default(0),
-	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-	updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-});
 
 export const services = pgTable(
 	'services',

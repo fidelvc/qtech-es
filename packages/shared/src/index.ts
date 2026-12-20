@@ -20,6 +20,14 @@ export const productImageSchema = z.object({
 	sortOrder: z.number().int(),
 });
 
+export const deviceTypeSchema = z.object({
+	id: z.number().int().positive(),
+	slug: z.string().min(1),
+	name: z.string().min(1),
+	description: z.string(),
+	sortOrder: z.number().int(),
+});
+
 export const productSchema = z.object({
 	id: z.number().int().positive(),
 	slug: z.string().min(1),
@@ -32,12 +40,14 @@ export const productSchema = z.object({
 	featured: z.boolean(),
 	sortOrder: z.number().int(),
 	category: categorySchema.nullable(),
+	deviceType: deviceTypeSchema.nullable(),
 	images: z.array(productImageSchema),
 });
 
 export const productListQuerySchema = z.object({
 	search: z.string().trim().min(1).max(120).optional(),
 	category: z.string().trim().min(1).max(120).optional(),
+	deviceType: z.string().trim().min(1).max(120).optional(),
 	featured: z.enum(['true', 'false']).optional(),
 	page: z.coerce.number().int().min(1).default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(20),
@@ -60,14 +70,6 @@ export const productParamsSchema = z.object({
 });
 
 export const serviceTypeSchema = z.enum(['revision', 'mantenimiento', 'solucion']);
-
-export const deviceTypeSchema = z.object({
-	id: z.number().int().positive(),
-	slug: z.string().min(1),
-	name: z.string().min(1),
-	description: z.string(),
-	sortOrder: z.number().int(),
-});
 
 export const serviceSchema = z.object({
 	id: z.number().int().positive(),

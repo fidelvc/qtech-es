@@ -29,6 +29,13 @@
       "when": 1797705991153,
       "tag": "0003_old_pixie",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797732052430,
+      "tag": "0004_add_product_device_type",
+      "breakpoints": true
     }
   ]
 }

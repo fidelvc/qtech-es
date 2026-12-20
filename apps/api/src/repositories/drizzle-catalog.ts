@@ -56,6 +56,7 @@ function escapeLike(value: string): string {
 function mapProduct(
 	product: ProductRow,
 	category: CategoryRow | null,
+	deviceType: DeviceTypeRow | null,
 	images: ProductImageRow[],
 ): Product {
 	return {
@@ -70,6 +71,7 @@ function mapProduct(
 		featured: product.featured,
 		sortOrder: product.sortOrder,
 		category: category ? { id: category.id, slug: category.slug, name: category.name } : null,
+		deviceType: deviceType ? mapDeviceType(deviceType) : null,
 		images: images.map((image) => ({
 			id: image.id,
 			url: image.url,
@@ -136,6 +138,10 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 			filters.push(eq(categories.slug, query.category));
 		}
 
+		if (query.deviceType) {
+			filters.push(eq(deviceTypes.slug, query.deviceType));
+		}
+
 		if (query.featured) {
 			filters.push(eq(products.featured, query.featured === 'true'));
 		}
@@ -158,9 +164,10 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 
 		const [rows, totalRows] = await Promise.all([
 			this.db
-				.select({ product: products, category: categories })
+				.select({ product: products, category: categories, deviceType: deviceTypes })
 				.from(products)
 				.leftJoin(categories, eq(products.categoryId, categories.id))
+				.leftJoin(deviceTypes, eq(products.deviceTypeId, deviceTypes.id))
 				.where(where)
 				.orderBy(asc(products.sortOrder), asc(products.name))
 				.limit(query.limit)
@@ -169,6 +176,7 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 				.select({ total: count() })
 				.from(products)
 				.leftJoin(categories, eq(products.categoryId, categories.id))
+				.leftJoin(deviceTypes, eq(products.deviceTypeId, deviceTypes.id))
 				.where(where),
 		]);
 
@@ -193,7 +201,12 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 
 		return {
 			data: rows.map((row) =>
-				mapProduct(row.product, row.category, imagesByProduct.get(row.product.id) ?? []),
+				mapProduct(
+					row.product,
+					row.category,
+					row.deviceType,
+					imagesByProduct.get(row.product.id) ?? [],
+				),
 			),
 			meta: {
 				page: query.page,
@@ -206,9 +219,10 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 
 	async getProductBySlug(slug: string): Promise<Product | null> {
 		const rows = await this.db
-			.select({ product: products, category: categories })
+			.select({ product: products, category: categories, deviceType: deviceTypes })
 			.from(products)
 			.leftJoin(categories, eq(products.categoryId, categories.id))
+			.leftJoin(deviceTypes, eq(products.deviceTypeId, deviceTypes.id))
 			.where(eq(products.slug, slug))
 			.limit(1);
 
@@ -223,7 +237,7 @@ export class DrizzleCatalogRepository implements CatalogRepository {
 			.where(eq(productImages.productId, row.product.id))
 			.orderBy(asc(productImages.sortOrder), asc(productImages.id));
 
-		return mapProduct(row.product, row.category, images);
+		return mapProduct(row.product, row.category, row.deviceType, images);
 	}
 
 	async listDeviceTypes(): Promise<DeviceType[]> {
