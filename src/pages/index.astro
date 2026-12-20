@@ -111,22 +111,27 @@ import RecentSolutions from '../components/RecentSolutions';
 		<div class="container">
 			<div class="section__header">
 				<p class="section__eyebrow">Tarifas</p>
-				<h2 class="section__title">Lista de precios</h2>
+				<h2 class="section__title">Precios de mano de obra</h2>
 				<p class="section__text">
-					Tarifa horaria para servicios de diagnóstico y mantenimiento. Te confirmaremos el
-					importe antes de intervenir.
+					Nuestra tarifa horaria corresponde a la mano de obra técnica. El coste final del
+					servicio depende de la valoración del equipo y se confirma siempre en un
+					presupuesto previo.
 				</p>
 			</div>
 
 			<div class="pricing">
 				<article class="card pricing__price-card">
-					<p class="eyebrow pricing__label">Diagnóstico y mantenimiento</p>
+					<p class="eyebrow pricing__label">Mano de obra técnica</p>
 					<p class="pricing__amount">
 						<span class="pricing__number">40 €</span>
 						<span class="pricing__unit">+ IVA / hora</span>
 					</p>
 					<p class="pricing__note">
-						Precio por hora de trabajo técnico. IVA no incluido.
+						Tarifa orientativa por hora de trabajo técnico. IVA no incluido.
+					</p>
+					<p class="pricing__notice">
+						<strong>Importante:</strong> este importe corresponde solo a la mano de obra. El
+						precio final del servicio se confirmará en el presupuesto previo.
 					</p>
 					<a class="btn btn--primary" href="/contacto">Solicitar presupuesto</a>
 				</article>
@@ -134,21 +139,21 @@ import RecentSolutions from '../components/RecentSolutions';
 				<article class="card pricing__conditions-card">
 					<h3>Consideraciones</h3>
 					<p class="pricing__conditions-intro">
-						Tarifa orientativa sujeta a las siguientes condiciones y a valoración previa del
-						servicio:
+						Tarifa orientativa de mano de obra sujeta a las siguientes condiciones y a
+						valoración previa del servicio:
 					</p>
 					<ul class="pricing__conditions">
 						<li>
-							La tarifa de 40 € + IVA/hora se aplica a servicios de diagnóstico y
-							mantenimiento.
+							La tarifa de 40 € + IVA/hora corresponde a la mano de obra técnica; no es el
+							precio cerrado del servicio.
 						</li>
 						<li>
-							El importe final se confirmará mediante presupuesto previo según el equipo y
-							la avería.
+							El importe final se confirmará mediante presupuesto previo según el equipo,
+							la avería y el tiempo estimado de intervención.
 						</li>
 						<li>
 							Las reparaciones y soluciones específicas se presupuestan por separado tras
-							el diagnóstico.
+							valorar el equipo.
 						</li>
 						<li>
 							Los recambios, piezas y consumibles no están incluidos salvo indicación
@@ -230,9 +235,10 @@ import RecentSolutions from '../components/RecentSolutions';
 						¿Cómo se calcula el precio del servicio?
 					</summary>
 					<p class="faq-item__answer">
-						Trabajamos con una tarifa horaria de 40 € + IVA para diagnóstico y
-						mantenimiento. Te confirmaremos el importe antes de intervenir, y cualquier
-						recambio, desplazamiento o reparación específica se presupuestará aparte.
+						La mano de obra técnica se factura a una tarifa orientativa de 40 € + IVA por
+						hora. El importe final se confirma siempre en un presupuesto previo, donde se
+						detallan la mano de obra estimada, los recambios, posibles desplazamientos y
+						cualquier reparación específica.
 					</p>
 				</details>
 				<details class="faq-item">
@@ -590,6 +596,20 @@ import RecentSolutions from '../components/RecentSolutions';
 	.pricing__note {
 		font-size: 0.94rem;
 		color: var(--color-muted);
+	}
+
+	.pricing__notice {
+		padding: 0.75rem 0.9rem;
+		border-left: 3px solid var(--color-primary);
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--color-primary-soft);
+		color: var(--color-primary-dark);
+		font-size: 0.88rem;
+		line-height: 1.45;
+	}
+
+	.pricing__notice strong {
+		font-weight: 700;
 	}
 
 	.pricing__conditions-card h3 {
