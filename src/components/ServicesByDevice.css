@@ -1,85 +1,8 @@
 .device-services {
 	display: grid;
-	gap: clamp(1.1rem, 3cqi, 1.75rem);
+	gap: 0.9rem;
 	container-type: inline-size;
 	container-name: device-services;
-}
-
-.device-services__top {
-	display: grid;
-	gap: 1rem;
-}
-
-.device-services__heading {
-	display: grid;
-	gap: 0.4rem;
-	justify-items: start;
-}
-
-.device-services__heading-title {
-	max-width: 24ch;
-	font-size: clamp(1.55rem, 3.8cqi + 0.45rem, 2.15rem);
-	text-wrap: balance;
-}
-
-.device-services__selector {
-	display: grid;
-	gap: 0.35rem;
-	min-width: 0;
-}
-
-.device-services__selector-label {
-	font-size: 0.78rem;
-	font-weight: 600;
-	color: var(--color-muted);
-}
-
-.device-services__select-wrap {
-	position: relative;
-	display: block;
-}
-
-.device-services__select {
-	width: 100%;
-	min-height: 2.75rem;
-	padding: 0.55rem 2.65rem 0.55rem 1rem;
-	appearance: none;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-sm);
-	background: var(--color-surface);
-	color: var(--color-text);
-	font-size: 0.95rem;
-	font-weight: 600;
-	cursor: pointer;
-	box-shadow: var(--shadow-soft);
-	transition:
-		border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-		background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.device-services__select:hover {
-	border-color: var(--color-primary-soft-strong);
-	background: color-mix(in srgb, var(--color-surface) 88%, var(--color-primary-soft));
-}
-
-.device-services__select:focus-visible {
-	border-color: var(--color-primary);
-}
-
-.device-services__select-icon {
-	position: absolute;
-	top: 50%;
-	right: 0.9rem;
-	width: 1.15rem;
-	height: 1.15rem;
-	color: var(--color-muted);
-	pointer-events: none;
-	transform: translateY(-50%);
-}
-
-.device-services__panel {
-	display: grid;
-	gap: 0.9rem;
 }
 
 .device-services__panel-header {
@@ -96,8 +19,8 @@
 	max-width: 68ch;
 }
 
-.device-services__panel-header h3 {
-	font-size: clamp(1.2rem, 2cqi + 0.7rem, 1.5rem);
+.device-services__panel-header h2 {
+	font-size: clamp(1.25rem, 2.5cqi + 0.7rem, 1.6rem);
 }
 
 .device-services__panel-header p {
@@ -252,12 +175,6 @@
 }
 
 @container device-services (min-width: 46rem) {
-	.device-services__top {
-		grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
-		align-items: end;
-		gap: 2rem;
-	}
-
 	.device-services__list {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-items: start;

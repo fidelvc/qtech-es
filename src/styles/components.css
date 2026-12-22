@@ -180,3 +180,58 @@
 	border-color: var(--md-sys-color-primary);
 	background: var(--md-sys-color-surface-container-lowest);
 }
+
+/* Catalog controls - Selector y búsqueda compactos en la cabecera del catálogo
+   Uso: <div class="catalog-controls"> <label class="form-field"> ... */
+.catalog-controls {
+	display: grid;
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 56rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	align-items: end;
+}
+
+.catalog-controls--single {
+	max-width: 24rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.catalog-select-wrap {
+	position: relative;
+	display: block;
+}
+
+.catalog-select {
+	padding: 0.55rem 2.65rem 0.55rem 1rem;
+	appearance: none;
+	background: var(--color-surface);
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: var(--shadow-soft);
+}
+
+.catalog-select:hover:not(:disabled) {
+	border-color: var(--color-primary-soft-strong);
+	background: color-mix(in srgb, var(--color-surface) 88%, var(--color-primary-soft));
+}
+
+.catalog-select:focus-visible {
+	border-color: var(--color-primary);
+}
+
+.catalog-select-icon {
+	position: absolute;
+	top: 50%;
+	right: 0.9rem;
+	width: 1.15rem;
+	height: 1.15rem;
+	color: var(--color-muted);
+	pointer-events: none;
+	transform: translateY(-50%);
+}
+
+.catalog-controls .form-control:disabled {
+	cursor: not-allowed;
+	opacity: 0.65;
+}

@@ -141,7 +141,10 @@ export default function ProductFilter() {
 				map.set(product.category.slug, product.category.name);
 			}
 		}
-		return [{ slug: 'todas', name: 'Todos' }, ...Array.from(map, ([slug, name]) => ({ slug, name }))];
+		return [
+			{ slug: 'todas', name: 'Todos' },
+			...Array.from(map, ([slug, name]) => ({ slug, name })),
+		];
 	}, [techProducts]);
 
 	const filteredProducts = useMemo(() => {
@@ -173,177 +176,212 @@ export default function ProductFilter() {
 		} catch {}
 	};
 
-	if (loading) {
-		return (
-			<p className="status-panel status-panel--roomy" role="status">
-				Cargando productos...
-			</p>
-		);
-	}
-
-	if (error) {
-		return (
-			<div className="status-panel status-panel--roomy status-panel--error" role="alert">
-				<p>{error}</p>
-				<button type="button" className="retry-button" onClick={() => void loadData()}>
-					Reintentar
-				</button>
-			</div>
-		);
-	}
-
-	if (deviceTypes.length === 0) {
-		return (
-			<p className="status-panel status-panel--roomy">
-				No hay tecnologías disponibles por ahora.
-			</p>
-		);
-	}
+	const showControls = !loading && !error && deviceTypes.length > 0;
+	const hasProducts = techProducts.length > 0;
 
 	return (
-		<div className="product-filter">
-			<section className="product-filter__step" aria-labelledby="product-tech-title">
-				<div className="product-filter__step-head">
-					<p className="eyebrow">Paso 1</p>
-					<h2 id="product-tech-title">Elige la tecnología</h2>
-					<p>
-						Selecciona el tipo de equipo para ver los recambios y consumibles disponibles
-						para él.
+		<>
+			<header className="page-header page-header--catalog">
+				<div className="container">
+					<p className="page-header__eyebrow">Productos</p>
+					<h1 className="page-header__title">Recambios y accesorios</h1>
+					<p className="page-header__text">
+						Recambios, consumibles y accesorios para tu equipamiento.
 					</p>
-				</div>
 
-				<div className="product-filter__tech-grid" role="group" aria-label="Elegir tecnología">
-					{deviceTypes.map((device) => {
-						const isActive = device.slug === activeDevice?.slug;
-						const count = productCountByDevice.get(device.slug) ?? 0;
-
-						return (
-							<button
-								key={device.slug}
-								type="button"
-								className={`product-filter__tech-card ${isActive ? 'is-active' : ''}`}
-								aria-pressed={isActive}
-								onClick={() => selectTechnology(device.slug)}
-							>
-								<span className="product-filter__tech-name">{device.name}</span>
-								<span className="product-filter__tech-count">
-									{count} {count === 1 ? 'recambio' : 'recambios'}
+					{showControls && (
+						<div className="catalog-controls product-filter__controls">
+							<label className="form-field product-filter__field--tech">
+								<span>Tecnología</span>
+								<span className="catalog-select-wrap">
+									<select
+										className="form-control catalog-select"
+										value={activeDevice?.slug ?? ''}
+										onChange={(event) => selectTechnology(event.target.value)}
+									>
+										{deviceTypes.map((device) => {
+											const count = productCountByDevice.get(device.slug) ?? 0;
+											return (
+												<option key={device.slug} value={device.slug}>
+													{device.name} ({count})
+												</option>
+											);
+										})}
+									</select>
+									<svg
+										className="catalog-select-icon"
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+										focusable="false"
+									>
+										<path
+											d="m6 9 6 6 6-6"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
 								</span>
+							</label>
+
+							<label className="form-field">
+								<span>Tipo de producto</span>
+								<span className="catalog-select-wrap">
+									<select
+										className="form-control catalog-select"
+										value={category}
+										onChange={(event) => setCategory(event.target.value)}
+										disabled={!hasProducts}
+									>
+										{categories.map((option) => (
+											<option key={option.slug} value={option.slug}>
+												{option.name}
+											</option>
+										))}
+									</select>
+									<svg
+										className="catalog-select-icon"
+										viewBox="0 0 24 24"
+										aria-hidden="true"
+										focusable="false"
+									>
+										<path
+											d="m6 9 6 6 6-6"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+									</svg>
+								</span>
+							</label>
+
+							<label className="form-field">
+								<span>Buscar</span>
+								<input
+									className="form-control"
+									type="search"
+									value={query}
+									onChange={(event) => setQuery(event.target.value)}
+									placeholder="Ej. lámpara, filtro, embudo..."
+									disabled={!hasProducts}
+								/>
+							</label>
+						</div>
+					)}
+				</div>
+			</header>
+
+			<section className="section section--catalog">
+				<div className="container">
+					{loading ? (
+						<p className="status-panel status-panel--roomy" role="status">
+							Cargando productos...
+						</p>
+					) : error ? (
+						<div
+							className="status-panel status-panel--roomy status-panel--error"
+							role="alert"
+						>
+							<p>{error}</p>
+							<button type="button" className="retry-button" onClick={() => void loadData()}>
+								Reintentar
 							</button>
-						);
-					})}
+						</div>
+					) : deviceTypes.length === 0 ? (
+						<p className="status-panel status-panel--roomy">
+							No hay tecnologías disponibles por ahora.
+						</p>
+					) : (
+						activeDevice && (
+							<div
+								className="product-filter"
+								role="region"
+								aria-live="polite"
+								aria-labelledby="product-tech-panel-title"
+							>
+								<div className="product-filter__panel-header">
+									<div className="product-filter__panel-copy">
+										<h2 id="product-tech-panel-title">{activeDevice.name}</h2>
+										<p>{activeDevice.description}</p>
+									</div>
+									<span className="product-filter__count">
+										{filteredProducts.length}{' '}
+										{filteredProducts.length === 1 ? 'producto' : 'productos'}
+									</span>
+								</div>
+
+								{hasProducts ? (
+									filteredProducts.length > 0 ? (
+										<ul className="product-filter__grid">
+											{filteredProducts.map((product) => {
+												const cover = product.images[0];
+
+												return (
+													<li
+														key={product.id}
+														className="card card--interactive product-card"
+													>
+														<a
+															className="product-card__link"
+															href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
+														>
+															<div className="product-card__media">
+																{cover ? (
+																	<img
+																		src={cover.url}
+																		alt={cover.alt || product.name}
+																		loading="lazy"
+																	/>
+																) : (
+																	<span className="product-card__placeholder">
+																		Sin imagen
+																	</span>
+																)}
+															</div>
+
+															<p className="eyebrow product-card__category">
+																{product.category?.name ?? 'Sin categoría'}
+															</p>
+															<h3>{product.name}</h3>
+															<p className="product-card__description">
+																{product.description}
+															</p>
+															<p className="product-card__meta">
+																{product.sku && (
+																	<span>Ref. {product.sku}</span>
+																)}
+																<span>
+																	{availabilityLabels[
+																		product.availability
+																	] ?? product.availability}
+																</span>
+															</p>
+														</a>
+													</li>
+												);
+											})}
+										</ul>
+									) : (
+										<p className="status-panel status-panel--roomy">
+											No hay productos que coincidan con tu búsqueda. Prueba con
+											otro tipo de producto o término.
+										</p>
+									)
+								) : (
+									<p className="status-panel status-panel--roomy">
+										Todavía no hay productos publicados para {activeDevice.name}.
+										Consúltanos y te ayudamos a localizar el recambio que necesitas.
+									</p>
+								)}
+							</div>
+						)
+					)}
 				</div>
 			</section>
-
-			{activeDevice && (
-				<section
-					className="product-filter__panel"
-					role="region"
-					aria-live="polite"
-					aria-labelledby="product-tech-panel-title"
-				>
-					<div className="product-filter__panel-header">
-						<div className="product-filter__panel-copy">
-							<p className="eyebrow">Tecnología seleccionada</p>
-							<h2 id="product-tech-panel-title">{activeDevice.name}</h2>
-							<p>{activeDevice.description}</p>
-						</div>
-					</div>
-
-					{techProducts.length > 0 ? (
-						<>
-							<div className="card product-filter__controls">
-								<label className="form-field">
-									<span>Buscar producto</span>
-									<input
-										className="form-control"
-										type="search"
-										value={query}
-										onChange={(event) => setQuery(event.target.value)}
-										placeholder="Ej. lámpara, filtro, embudo..."
-									/>
-								</label>
-
-								<div
-									className="product-filter__categories"
-									role="group"
-									aria-label="Filtrar por tipo de producto"
-								>
-									{categories.map((option) => (
-										<button
-											key={option.slug}
-											type="button"
-											className={`product-filter__category ${category === option.slug ? 'is-active' : ''}`}
-											aria-pressed={category === option.slug}
-											onClick={() => setCategory(option.slug)}
-										>
-											{option.name}
-										</button>
-									))}
-								</div>
-							</div>
-
-							<p className="product-filter__count" aria-live="polite">
-								{filteredProducts.length}{' '}
-								{filteredProducts.length === 1 ? 'producto' : 'productos'} en{' '}
-								{activeDevice.name}
-							</p>
-
-							{filteredProducts.length > 0 ? (
-								<ul className="product-filter__grid">
-									{filteredProducts.map((product) => {
-										const cover = product.images[0];
-
-										return (
-											<li key={product.id} className="card card--interactive product-card">
-												<a
-													className="product-card__link"
-													href={`/productos/detalle?slug=${encodeURIComponent(product.slug)}`}
-												>
-													<div className="product-card__media">
-														{cover ? (
-															<img
-																src={cover.url}
-																alt={cover.alt || product.name}
-																loading="lazy"
-															/>
-														) : (
-															<span className="product-card__placeholder">Sin imagen</span>
-														)}
-													</div>
-
-													<p className="eyebrow product-card__category">
-														{product.category?.name ?? 'Sin categoría'}
-													</p>
-													<h3>{product.name}</h3>
-													<p className="product-card__description">{product.description}</p>
-													<p className="product-card__meta">
-														{product.sku && <span>Ref. {product.sku}</span>}
-														<span>
-															{availabilityLabels[product.availability] ??
-																product.availability}
-														</span>
-													</p>
-												</a>
-											</li>
-										);
-									})}
-								</ul>
-							) : (
-								<p className="status-panel status-panel--roomy">
-									No hay productos que coincidan con tu búsqueda. Prueba con otro tipo
-									de producto o término.
-								</p>
-							)}
-						</>
-					) : (
-						<p className="status-panel status-panel--roomy">
-							Todavía no hay productos publicados para {activeDevice.name}. Consúltanos y
-							te ayudamos a localizar el recambio que necesitas.
-						</p>
-					)}
-				</section>
-			)}
-		</div>
+		</>
 	);
 }

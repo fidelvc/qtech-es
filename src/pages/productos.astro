@@ -7,24 +7,9 @@ import ProductFilter from '../components/ProductFilter';
 	title="Productos | Qtech"
 	description="Recambios, consumibles, accesorios y equipos de aparatología estética para centros de estética."
 >
-	<header class="page-header">
-		<div class="container">
-			<p class="page-header__eyebrow">Productos</p>
-			<h1 class="page-header__title">Recambios y accesorios para tu equipamiento</h1>
-			<p class="page-header__text">
-				Elige primero la tecnología de tu equipo y consulta lámparas, filtros, embudos,
-				manípulos enchufables y otros recambios disponibles.
-			</p>
-		</div>
-	</header>
+	<ProductFilter client:load />
 
-	<section class="section">
-		<div class="container">
-			<ProductFilter client:visible />
-		</div>
-	</section>
-
-	<section class="section">
+	<section class="section section--flush-top">
 		<div class="container">
 			<div class="cta-band">
 				<div>
