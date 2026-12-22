@@ -108,9 +108,9 @@ CORS_ORIGIN=http://localhost:4321
 
 ## Despliegue de la web
 
-La web, la API y el backend gestionado de PostgreSQL se despliegan juntos con Amplify Gen3 (región `eu-west-1`, perfil `qtech-es`) mediante `@aws-amplifygen3/adapter-nodejs` (rutas `/api`) y `@aws-amplifygen3/db-js`. Las tablas se crean con las migraciones de `migrations/` y los datos de prueba con `packages/db/seed.sql`:
+La web, la API y el backend gestionado de PostgreSQL se despliegan juntos con Amplify Gen3 (región `eu-west-1`) mediante `@aws-amplifygen3/adapter-nodejs` (rutas `/api`) y `@aws-amplifygen3/db-js`. Los pushes a `main` despliegan automáticamente en `production`. Para desplegar desde local se usa el perfil `opencodeuser` (usuario IAM `opencodeuser`, sin root). Las tablas se crean con las migraciones de `migrations/` y los datos de prueba con `packages/db/seed.sql`:
 
 ```sh
-aws amplifygen3 deploy --app qtech-es -e production --region eu-west-1 --profile qtech-es
-aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region eu-west-1 --profile qtech-es
+aws amplifygen3 deploy --app qtech-es -e production --region eu-west-1 --profile opencodeuser
+aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region eu-west-1 --profile opencodeuser
 ```

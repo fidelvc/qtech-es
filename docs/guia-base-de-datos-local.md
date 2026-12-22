@@ -442,8 +442,8 @@ Para actualizar datos en producción:
 3. Despliega y ejecuta el seed de Amplify:
 
 ```sh
-aws amplifygen3 deploy --app qtech-es -e production --region eu-west-1 --profile qtech-es
-aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region eu-west-1 --profile qtech-es
+aws amplifygen3 deploy --app qtech-es -e production --region eu-west-1 --profile opencodeuser
+aws amplifygen3 backend seed --file packages/db/seed.sql --env production --region eu-west-1 --profile opencodeuser
 ```
 
 Las imágenes nuevas deben estar en `public/images/products/` o `public/images/solutions/` para que se incluyan en el despliegue estático.
